@@ -5,7 +5,7 @@ description: 从模糊需求推导 Luz 系统的业务模块、角色、规则�
 
 # Luz 系统
 
-把需求写成可检查的业务模块、功能入口、角色权限、动作和状态。按[交接分工](../Luz-Design/references/ui-ownership.md)把界面功能合同交给 Luz-Design，把已批准的业务规则交给 Luz-Dev。
+把需求写成可检查的业务模块、功能入口、角色权限、动作和状态。按[交接分工](../Luz-Design/docs/workflow/ui-ownership.md)把界面功能合同交给 Luz-Design，把已批准的业务规则交给 Luz-Dev。
 
 用户只有一个想法时，先读 `context.py business-discovery`，从一件事的开始、办理、结果与恢复推导候选模块。做界面功能设计时，同读这张卡，按[页面模块与控件](references/system-design.html#page-structure)逐页确定内容、动作、主次与上下顺序。在业务方确认范围后进入正式会话。可运行[预约改期合同示例](examples/booking-change.ui.json)，参考[功能清单设计](references/function-list-design.html)。
 
@@ -27,7 +27,7 @@ description: 从模糊需求推导 Luz 系统的业务模块、角色、规则�
 2. 按[阶段依据](../Luz-Crawl/references/evidence-policy.md)和[调用方法](../Luz-Crawl/references/preflight.md)运行 `crawl_preflight.py run --caller luz-system`。本地依据登记后 `check`。联网依据读正文、`conclude` 后 `check`。
 3. 按手册为该阶段和准确产出路径绑定 Design 模板。使用对应生成器登记哈希，运行 `validate_session.py --strict-production` 与 Design 的 `check_document.py`，再实看桌面与 390 px 手机。硬件清单另用 `hw_build.py`。
 4. 独立会话按[审批](WORKFLOW.md#审批)逐个确认模块范围、架构、系统设计、视觉、原型和硬件清单。独立会话批准绑定文件哈希。平台销售演示可按手册在生成前取得单次授权，各阶段照常产出和复核。
-5. `experience.py note` 写入或确认实践，BRIEF 写“采用的规则”和“本次沉淀”，`publish.py` 在阶段条件满足后发布。正式成果按[文档验收](../Luz-Design/references/document-evidence.md)复核。
+5. `experience.py note` 写入或确认实践，BRIEF 写“采用的规则”和“本次沉淀”，`publish.py` 在阶段条件满足后发布。正式成果按[文档验收](../Luz-Design/docs/workflow/document-evidence.md)复核。
 
 ## 规则页
 
@@ -41,7 +41,7 @@ description: 从模糊需求推导 Luz 系统的业务模块、角色、规则�
 ## 硬边界
 
 - 改版保留现有功能集合，建议在界面之外交给用户。真实系统使用实际品牌、范围、登录方式和后端数据。原型演示条件按 [WORKFLOW.md](WORKFLOW.md#视觉与原型)。
-- 产品主题与外观开关仅在已批准任务要求时提供。页面组件语义、状态与动作按本技能规则页，视觉和文档样式按 Luz-Design 的[组件复用](../Luz-Design/references/component-reuse.md)和[文件设计](../Luz-Design/references/file-design.html)。
+- 产品主题与外观开关仅在已批准任务要求时提供。页面组件语义、状态与动作按本技能规则页，视觉和文档样式按 Luz-Design 的[组件复用](../Luz-Design/docs/workflow/component-reuse.md)和[文件设计](../Luz-Design/references/file-design.html)。
 - 联系方式和未获公开授权的第三方素材仅保存在本地。
 
 ## 项目与经验
@@ -50,4 +50,4 @@ description: 从模糊需求推导 Luz 系统的业务模块、角色、规则�
 
 经验沿用同一个键确认。项目经验用 `--scope project`，维护经验用 `--scope maintenance`，已写入规则页的加 `--codified`。硬件样本用 `hw_experience.py add`。修改技能后用 `context.py check` 与 `validate_skill.py --package-only`。
 
-界面合同登记动作所属页面、受控内容、结果容器和返回位置。导航、选择器及填写页服从 [Design 成品要求](../Luz-Design/references/design/hard-rules.md)，颜色与具体组件由 Design 决定。
+界面合同登记动作所属页面、受控内容、结果容器和返回位置。导航、选择器及填写页服从 [Design 成品要求](../Luz-Design/docs/design/hard-rules.md)，颜色与具体组件由 Design 决定。

@@ -131,7 +131,7 @@
       "uses": 1,
       "first_seen": "2026-10-30",
       "last_confirmed": "2026-10-30",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "b2b-status-text-and-surface",
@@ -141,7 +141,7 @@
       "uses": 1,
       "first_seen": "2026-10-30",
       "last_confirmed": "2026-10-30",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "b2b-tool-graphite",
@@ -151,7 +151,7 @@
       "uses": 3,
       "first_seen": "2026-10-29",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "backend-workbench-noise-reduction",
@@ -161,7 +161,7 @@
       "uses": 1,
       "first_seen": "2026-11-04",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "business-logic-propose-then-confirm",
@@ -222,7 +222,7 @@
       "uses": 4,
       "first_seen": "2026-10-29",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "default-view-important-first",
@@ -327,7 +327,7 @@
         "text": "历史规则限定：旧“新UI只改文字/保留整页原件”的要求仅用于显式 source-locked；旧独立定制中的装饰、主题和字号要求仅用于原授权范围。默认新项目执行组件复用合同：System先定行为，Design先选统一来源框架，本地组件优先、Crawl补缺，允许统一适配文字/颜色/图表配置；缺来源的新组件具体人批，完整任务和整页审阅。主题及装饰按需求，简洁优先。",
         "replaced_at": "2026-11-07"
       },
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "interaction-closure",
@@ -360,7 +360,7 @@
       "uses": 1,
       "first_seen": "2026-11-04",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "ops017-agent-separate-fifo-stop",
@@ -504,7 +504,7 @@
         "text": "前端要稳定显示，不跳屏、不闪烁：图片与异步块先占位且同尺寸，新内容不推开已有内容，主滚动区保留滚动条槽，外观在绘制前设好，骨架屏出现后至少停留 500 毫秒，动画只用透明度与位移；用 audit_stability.py 在真实浏览器里量累计布局偏移（不超过 0.05）、底色闪烁与可视宽度变化，浅色深色各一遍",
         "replaced_at": "2026-11-07"
       },
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "stage-research-template-evidence",
@@ -537,7 +537,7 @@
         "text": "新产品UI保持已核验原件的字阶与响应式，只改允许文案；长文先缩短原意不变的允许文字，仍不适合则换完整来源。另有明确授权的独立设计/原稿维护才采用后台正文14、小程序正文16和描述14、手机框适配与微信字号档位。阅读HTML桌面18、手机16。",
         "replaced_at": "2026-11-07"
       },
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "ui-decisions-follow-function",
@@ -584,7 +584,7 @@
         "text": "不同对象不共用同一个图标，同一对象在全系统用同一个图标；菜单与功能按钮配线性图标",
         "replaced_at": "2026-11-07"
       },
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "低操作成本",
@@ -603,7 +603,7 @@
       "uses": 1,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-28",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "卡片等高",
@@ -613,7 +613,7 @@
       "uses": 1,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-28",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "后台浅底",
@@ -623,7 +623,7 @@
       "uses": 1,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-28",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "居中悬浮面板",
@@ -637,7 +637,7 @@
         "text": "详情、编辑、确认用居中悬浮面板，不用贴右侧的抽屉，视觉重心在中间",
         "replaced_at": "2026-11-11"
       },
-      "codified": "Luz-Design/references/design/hard-rules.md › 界面交互"
+      "codified": "Luz-Design/docs/design/hard-rules.md › 界面交互"
     },
     {
       "key": "扁平线性风格",
@@ -647,7 +647,7 @@
       "uses": 3,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-29",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "模块-模块设计-流程-五项逐项回查",
@@ -668,7 +668,7 @@
       "uses": 2,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-10-28",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "配置闭环",
@@ -696,7 +696,7 @@
       "uses": 2,
       "first_seen": "2026-10-28",
       "last_confirmed": "2026-11-04",
-      "codified": "Luz-Design/references/ui-ownership.md"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md"
     },
     {
       "key": "admin-prototype-page-structure",
@@ -1098,7 +1098,7 @@
         "text": "entrances_check 的标签栏限 2 到 5 项且偏向手机；网页后台的侧栏有八个入口时，只把最常用的 5 项登记为 tab，其余登记为 home 或 mine，同一页面多个功能共用目的地只是警告，并在决定记录里写明接受理由。",
         "replaced_at": "2026-11-18"
       },
-      "codified": "Luz-Design/references/ui-ownership.md › 交接物"
+      "codified": "Luz-Design/docs/workflow/ui-ownership.md › 交接物"
     },
     {
       "key": "estimate-policy-human-quote",
