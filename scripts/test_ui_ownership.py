@@ -43,14 +43,22 @@ class OwnershipTests(unittest.TestCase):
         booking, form, staff = data['pages']
         booking['tab_root_id'] = form['tab_root_id'] = booking['id']
         staff['tab_root_id'] = staff['id']
-        help_page = dict(booking, id='P-help', tab_root_id='P-help', title='预约须知', route='/booking-help',
+        booking['tab_feature_ids'] = ['F-booking', 'F-request']
+        staff['tab_feature_ids'] = ['F-booking', 'F-review']
+        data['features'].append(dict(data['features'][0], id='F-help', need='查看到店要求',
+                                     acceptance='能查到当前门店的到店须知。'))
+        help_page = dict(booking, tab_feature_ids=['F-help'], id='P-help', tab_root_id='P-help', title='预约须知', route='/booking-help',
                          goal='查看预约须知', focus='提前多久到店', primary_action=None,
-                         read_only_reason='仅查阅说明', feature_ids=['F-booking'], component_ids=['C-help'],
+                         read_only_reason='仅查阅说明', feature_ids=['F-help'], component_ids=['C-help'],
                          sections=[dict(id='help', goal='说明到店要求', component_ids=['C-help'])])
         data['pages'].append(help_page)
         time = next(c for c in data['components'] if c['id'] == 'C-time')
-        data['components'].append(dict(time, id='C-help', label='到店时间说明', page_ids=['P-help']))
-        data['entries'].append(dict(id='E-help', label='须知', source='顾客端一级标签', context='当前门店',
+        data['components'].append(dict(time, id='C-help', label='到店时间说明', feature_ids=['F-help'], page_ids=['P-help']))
+        for page, label in ((booking, '我的预约'), (staff, '改期待办')):
+            data['entries'].append(dict(id='E-tab-' + page['id'], label=label, source='工作区标签导航',
+                                        source_kind='tab-navigation', context='该角色的工作区', page_id=page['id'],
+                                        return_to=label, paths=[dict(when='选择标签', steps=[], result=page['goal'])]))
+        data['entries'].append(dict(id='E-help', label='须知', source='顾客端标签导航', source_kind='tab-navigation', context='当前门店',
                                     page_id='P-help', return_to='须知标签根页',
                                     paths=[dict(when='打开须知', steps=[], result='读到到店要求')]))
         data['journeys'].append(dict(id='J-help', module_ids=['M-booking'], page_ids=['P-help'], action_ids=[],
@@ -84,6 +92,74 @@ class OwnershipTests(unittest.TestCase):
         self.assertIn('A-open: action crosses tab roots', messages)
         self.assertIn('E-customer-record: path crosses tab roots', messages)
         self.assertIn('journey spans multiple tab roots in customer', messages)
+
+    def test_a_second_tabs_child_cannot_be_a_shortcut_or_a_return_destination(self):
+        data = self.tab_contract()
+        # P-change is a real detail page below P-booking, not a tab root.
+        action = next(item for item in data['actions'] if item['id'] == 'A-open')
+        action['page_id'] = 'P-help'
+        self.assertEqual(action['target_page_id'], 'P-change')
+        help_entry = next(item for item in data['entries'] if item['id'] == 'E-help')
+        help_entry['paths'][0]['steps'] = [{'back': True, 'page_id': 'P-change'}]
+        errors = validate(data)
+        self.assertIn('A-open: action crosses tab roots', errors)
+        self.assertTrue(any('E-help: path crosses tab roots' in message for message in errors))
+
+    def test_a_foreign_feature_fails_even_without_a_link(self):
+        data = self.tab_contract()
+        help_page = data['pages'][-1]
+        # A passive card can expose another tab’s function without navigating anywhere.
+        help_page['feature_ids'].append('F-booking')
+        data['components'][-1]['feature_ids'].append('F-booking')
+        self.assertIn('P-help: F-booking belongs to tab P-booking', '\n'.join(validate(data)))
+        help_page['feature_ids'].remove('F-booking')
+        self.assertIn('C-help: component features are not covered by P-help', '\n'.join(validate(data)))
+        data['components'][-1]['feature_ids'].remove('F-booking')
+        # A feature displayed once can still be in the wrong tab.
+        help_page['tab_feature_ids'] = []
+        data['pages'][0]['tab_feature_ids'].append('F-help')
+        self.assertIn('P-help: F-help belongs to tab P-booking', '\n'.join(validate(data)))
+
+    def test_old_tab_contract_detects_duplicates_and_new_handoffs_require_ownership(self):
+        data = self.tab_contract()
+        for page in data['pages']:
+            page.pop('tab_feature_ids', None)
+        self.assertEqual(validate(data), [])
+        self.assertIn('P-help: tab_feature_ids must list', '\n'.join(validate(data, require_module_details=True)))
+        data['pages'][-1]['feature_ids'].append('F-booking')
+        self.assertIn('P-help: F-booking belongs to tab P-booking', '\n'.join(validate(data)))
+
+    def test_nested_tabs_have_their_own_content_and_only_navigation_selects_them(self):
+        data = self.tab_contract()
+        nested = data['pages'][-1]
+        nested['parent_tab_id'] = 'P-booking'
+        self.assertEqual(validate(data), [])
+        self.assertEqual(entry_view(data, 'E-help')['parent_tab_id'], 'P-booking')
+        self.assertEqual(entry_view(data, 'E-help')['tab_feature_ids'], ['F-help'])
+        data['entries'][0]['paths'][0]['steps'].append({'event':'自动切换', 'page_id':'P-help'})
+        self.assertIn('path crosses tab roots', '\n'.join(validate(data)))
+        nested['parent_tab_id'] = 'P-request'
+        self.assertIn('parent_tab_id must join tab roots', '\n'.join(validate(data)))
+        nested['parent_tab_id'] = 'P-booking'
+        data['pages'][0]['parent_tab_id'] = 'P-help'
+        self.assertIn('parent_tab_id cycle', '\n'.join(validate(data)))
+
+    def test_a_business_button_or_external_entry_cannot_stand_in_for_tab_navigation(self):
+        data = self.tab_contract()
+        nav_entry = next(item for item in data['entries'] if item.get('source_kind') == 'tab-navigation'
+                         and item['page_id'] == 'P-booking')
+        data['entries'].remove(nav_entry)
+        self.assertIn('P-booking: tab root needs an explicit tab-navigation entry', validate(data))
+        nav_entry['source_action_id'] = 'A-open'
+        data['entries'].append(nav_entry)
+        self.assertIn(f"{nav_entry['id']}: tab-navigation must select a tab root without a source_action_id",
+                      validate(data))
+
+    def test_a_function_has_one_owner_in_each_workspace(self):
+        data = self.tab_contract()
+        self.assertEqual(validate(data, require_tab_inventory=True), [])
+        data['pages'][-1]['tab_feature_ids'].append('F-booking')
+        self.assertIn('F-booking already assigned to tab P-booking', '\n'.join(validate(data)))
 
     def test_an_identical_operation_has_one_execution_point_per_role(self):
         data = self.tab_contract()

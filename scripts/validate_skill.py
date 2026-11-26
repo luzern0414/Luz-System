@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlparse
 
 from new_session import OUTPUT_ROOT
 from validate_session import (
+    Node,
     SESSION_RE,
     first,
     iter_nodes,
@@ -30,6 +31,11 @@ MD_START = "/* luz-md-type:start"
 MD_END = "/* luz-md-type:end */"
 MD_MASTER = ROOT.parent / "Luz-Design" / "references" / "md-type.css"
 READING_TEMPLATES = ("module-intake.html", "system-architecture.html", "system-design.html")
+COMPONENT_TEMPLATES = {
+    "template/data-foundation.html": ("luz-data-foundation", "foundation-ui", "canvas"),
+    "template/business-process.html": ("luz-business-process", "process-ui", "svg"),
+    "template/quotation-review.html": ("luz-business-process", "process-ui", "svg"),
+}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 HTML_LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
 REQUIRED = [
@@ -68,6 +74,10 @@ REQUIRED = [
     "references/hardware-design.html",
     "references/handoff.md",
     "references/handoff.schema.json",
+    "references/data-and-process-design.md",
+    "references/manufacturing-design.md",
+    "references/quotation-erp-design.md",
+    *COMPONENT_TEMPLATES,
     "references/hardware/plan-schema.md",
     "scripts/hw_build.py",
     "scripts/hw_experience.py",
@@ -112,8 +122,8 @@ RULE_PAGES = [
 ]
 TEMPLATE_NAMES = ("brief.md", "research.md", "module-intake.html", "system-architecture.html", "system-design.html", "visual-board.html", "interactive-prototype.html", "approvals.json", "manifest.json",)
 REFERENCE_SUBDIRS = {"hardware", "handbooks"}
-# The skill keeps five folders (agents, references, scripts, experience, examples); sessions are outputs and live in OUTPUT_ROOT.
-ALLOWED_TOP_LEVEL = {".git", ".gitignore", "LICENSE", "NOTICE", "README.md", "SKILL.md", "WORKFLOW.md", "agents", "references", "scripts", "experience", "examples"}
+# Reusable templates belong to the skill; project and session outputs live in OUTPUT_ROOT.
+ALLOWED_TOP_LEVEL = {".git", ".gitignore", "LICENSE", "NOTICE", "README.md", "SKILL.md", "WORKFLOW.md", "agents", "references", "scripts", "experience", "examples", "template"}
 TITLE_SEPARATOR_RE = re.compile(r"[,，:：;；|｜/／·・、\\\-–—]")
 RULE_SECTIONS = [
     "scope",
@@ -451,6 +461,45 @@ def md_type_errors() -> list[str]:
     return errors
 
 
+def check_component_template(root: Node, label: str, errors: list[str]) -> None:
+    tag, template_id, graphics = COMPONENT_TEMPLATES[label]
+    main = first(root, "main")
+    headings = [node for node in iter_nodes(root) if node.tag in {"h1", "h2", "h3", "h4", "h5", "h6"}]
+    host = first(root, tag)
+    content = meaningful_nodes(main.children) if main else []
+    single_heading = len(headings) == 1 and headings[0].tag == "h1" and normalized_visible_text(headings[0])
+    if label == "template/quotation-review.html":
+        sections = [item for item in content if isinstance(item, Node) and item.tag == "section"]
+        section_children = [meaningful_nodes(section.children) for section in sections]
+        if (not single_heading or content[0] is not headings[0] or [item.get("id") for item in sections] != ["flow","data"]
+                or any("hidden" in item.attrs for item in sections) or any(
+                    len(children) != 1 or not isinstance(children[0], Node) or children[0].tag != name
+                    for children, name in zip(section_children, ("luz-business-process","luz-data-foundation"))
+                )):
+            errors.append(f"{label} needs one title, then one workflow component and one data component")
+    elif not single_heading or len(content) < 2 or content[0] is not headings[0] or content[1] is not host:
+        errors.append(f"{label} must begin with its single h1 followed directly by {tag}")
+
+    template = next((node for node in iter_nodes(root) if node.tag == "template" and node.get("id") == template_id), None)
+    if template is None or first(template, graphics) is None or first(template, "button") is None:
+        errors.append(f"{label} is missing the {graphics} view and its component controls")
+    scripts = [node for node in iter_nodes(root) if node.tag == "script"]
+    expected_id = host.get("model-id") if host else ""
+    data = next((node for node in scripts if expected_id and node.get("id") == expected_id
+                 and node.get("type") == "application/json"), None)
+    try:
+        model = json.loads("".join(str(child) for child in data.children)) if data else None
+    except ValueError:
+        model = None
+    if not isinstance(model, dict) or not isinstance(model.get("title"), str) or not model["title"].strip():
+        errors.append(f"{label} needs embedded JSON for its component data")
+    if any(node.get("src") for node in scripts) or not any(
+        f'customElements.define("{tag}"' in part
+        for node in scripts for part in node.children if isinstance(part, str)
+    ):
+        errors.append(f"{label} needs a local, executable {tag} definition")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate the flattened Luz System skill and root-level sessions.")
     parser.add_argument("--strict-production", action="store_true", help="Require strict session structure and live source verification")
@@ -463,7 +512,7 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(f"missing required file: {rel}")
     for item in ROOT.iterdir():
         if item.name not in ALLOWED_TOP_LEVEL and item.name not in {"__pycache__", ".pytest_cache"}:
-            errors.append(f"unexpected top-level item in the skill: {item.name} (the skill keeps only LICENSE, NOTICE, README.md, SKILL.md, WORKFLOW.md, agents, references, scripts, experience, examples)")
+            errors.append(f"unexpected top-level item in the skill: {item.name}")
     for item in (ROOT / "references").iterdir() if (ROOT / "references").is_dir() else []:
         if not item.is_dir():
             continue
@@ -576,10 +625,14 @@ def main(argv: list[str] | None = None) -> int:
                 outside_dark_blocks = split_theme_blocks(inline_css)[0]
                 if "examples" not in path.relative_to(ROOT).parts or re.search(r"color-scheme\s*:\s*dark", outside_dark_blocks, re.I):
                     errors.append(f"dark color scheme is not allowed: {path.relative_to(ROOT)}")
-            if path.suffix.lower() == ".html" and "{{" not in text:
+            relative_path = path.relative_to(ROOT).as_posix()
+            if path.suffix.lower() == ".html" and (relative_path in COMPONENT_TEMPLATES or "{{" not in text):
                 root = parse_html(path, errors)
                 if root is not None:
-                    validate_html_top_contract(root, str(path.relative_to(ROOT)), errors)
+                    if relative_path in COMPONENT_TEMPLATES:
+                        check_component_template(root, relative_path, errors)
+                    else:
+                        validate_html_top_contract(root, relative_path, errors)
 
     for path in ROOT.rglob("*"):
         if not path.is_file() or any(part in skip_parts for part in path.parts):

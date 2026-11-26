@@ -94,7 +94,7 @@
 <tr><td>栈深有上限</td><td>页面栈最多 10 层，满时以替换方式打开</td><td>反复点击叠出十几层同一页面</td></tr>
 <tr><td>列表先显示要办的</td><td>按<a href="ui-standards.html">界面通用规范</a>“列表的默认视图”：“我的订单”默认“进行中”（待使用、待取餐），已完成在后，已取消、已退款排最后；“我的券”默认“可使用”</td><td>打开“我的订单”先看到“全部”，最上面是已取消的订单</td></tr>
 </tbody></table></div>
-<p>微信 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.switchTab.html"><code>wx.switchTab</code></a> 会关闭其他非标签页面。通过 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.navigateTo.html"><code>wx.navigateTo</code></a> 打开栈内非标签页，并按产品需求保存可恢复上下文。各标签的完整路径按<a href="ui-standards.html#tab-task-boundaries">一级标签与任务边界</a>设计，真机核对原生返回。</p>
+<p>微信 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.switchTab.html"><code>wx.switchTab</code></a> 会关闭其他非标签页面。通过 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.navigateTo.html"><code>wx.navigateTo</code></a> 打开栈内非标签页，并按产品需求保存可恢复上下文。各标签的完整路径按<a href="ui-standards.html#tab-task-boundaries">各级业务标签的功能与页面归属</a>设计，真机核对原生返回。</p>
 <h4>分类与多级目录</h4>
 <p>小程序的导航层级仍不超过 3 级（底部标签、二级页、详情），页面栈最多 10 层。数值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“导航与多级目录的数值”。</p>
 <div class="table-wrap"><table><thead><tr><th>项目</th><th>标准</th></tr></thead><tbody>

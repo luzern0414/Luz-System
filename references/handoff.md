@@ -1,5 +1,7 @@
 # Design handoff
 
+提供账号密码登录的新系统按[默认初始账号](system-design.html#initial-account)向 Luz-Dev 交接初始化规则、角色权限与登录入口，向 Luz-Ops 交接首次登录与改密的验收要求。
+
 `HANDOFF.json` is optional. Create it only when the design will be implemented by another team or skill (normally Luz-Dev).
 
 It must contain stable references to:
@@ -26,8 +28,11 @@ It must contain stable references to:
 | `modules[].data_objects[]` | 每个对象用合同内唯一的 `id`、业务名称 `name`、唯一标识字段名 `identity`、读写权限 `access` 和 `fields[]` 定义。逐字段写 `name, type, source, rule`。规则按需交代必填、缺失、值域、单位及更新时机，引用合同内对象用 `reference` 指向其编号，关系数量写入字段规则。只读外部信息或无业务数据的模块可列空数组，在 `data_note` 说明来源或原因。 |
 | `journeys[].module_ids` | 列出实际参与流程的模块，包含各动作的所属模块。只读模块也可以参与。纯后台模块可在 `internal_flow` 写触发、输入、业务结果和失败处理，在 `non_ui_features` 留下没有页面的原因。 |
 | `entries[]` 与 `pages[].title` | 每个入口写 `id, label, source, context, page_id, return_to`（编号、名称、来源、带入的对象或筛选、落地页、回程）。合同内跳转按钮作为入口时用 `source_action_id` 绑定真实动作。每页有可理解的名称 `title`。 |
-| 带一级标签的页面 | 同端、同角色工作区内共用一个 `entry_scope`。所有标签及其子页用 `tab_root_id` 指向所属一级页，一级页指向自身。为每个根登记独立入口，`source` 写一级导航，省略 `source_action_id`。用户主动切换标签属于导航操作，办理按钮与事件保留在当前栈。 |
-| 标签落地页首屏 | `title` 用于合同和路由识别。布局顺序从首个业务模块开始，例如搜索、导入、待办或表格。顶部禁止展示标签名称、同义标题或功能介绍。 |
+| 业务标签和内层标签 | 同端、同角色共用一个 `entry_scope`。每页用 `tab_root_id` 指向直接所属的功能标签，标签根页指向自身。内层功能标签在自己的根页用 `parent_tab_id` 指明上层标签。每个根登记独立导航入口，将 `source_kind` 设为 `tab-navigation`，省略 `source_action_id`。通知、卡片和按钮都不能冒充用户选择标签。仅过滤同一列表的选项属于页面状态。 |
+| 标签的功能清单 | 每个标签根页用 `tab_feature_ids` 列出可在本标签及其普通子页展示的功能编号。每项功能在同一工作区只归一个标签。逐页核对 `feature_ids` 和组件功能，按钮、只读卡、弹窗、“更多”菜单与空态入口均受此约束。当前任务确需的外部数据写入控件的数据来源，例如订单的收货地址。地址簿管理只在所属标签出现。 |
+| 业务页首屏 | `title` 用于路由、合同与辅助技术识别。标签落地及下一级、详情、表单都从实际操作或业务内容开始，可在首个业务组内写识别对象所需的短标题，筛选与关键事实优先。页顶、页底禁放编码、校验码和说明文字，办理所需编号归业务字段。点「记忆」先见个人设置和开关。 |
+| 工具栏归属 | 每个入口写明受控对象、用途、组内顺序和办理结果。同一结果集的搜索、下拉、查询和重置交为一个单行组。添加与配置集中到所属模块，同类动作同行，按主操作、辅助操作和配置排序。记录操作跟随记录。 |
+| 列与字段的内容依据 | 写清表格列的业务用途、数据来源、格式、典型值、最长常用值及异常长值。指出同屏必看列、可放详情的次要信息及窄屏优先级。多行字段提供真实的代表性内容和计划预览行数。只有能帮助当前动作或判断且有来源的字段才进入默认列表。Design 负责按字号量宽。 |
 | 同一路由内的不同屏 | 向导或原生应用的两个屏幕可以共用同一 `route`。若各有独立任务、内容与回退，在各页给不同的 `view_key`，沿用各自的页面编号。同页筛选、错误或短确认用所在页的状态表达。 |
 | `entries[].paths[]` | 每条分支有 `when, steps, result`。第一屏来自入口的 `page_id`。只阅读可用空步骤。每步写目标 `page_id` 和其一：本页按钮 `action_id`、`back: true` 或触发自动变化的 `event`。留在同页仍可记录错误或反馈；成功回已有页用 `history: "return"`，替换当前页用 `"replace"`，通常进入新页用默认 `"push"`。另一角色用独立入口，由业务流程衔接。 |
 | `pages[].sections[]` | 按阅读顺序排列。每组有页内唯一的 `id`、说明这组用途的 `goal` 与有序的 `component_ids`。本页全部功能控件各归一组，组内第一个对象未必最重要。用 `pages[].focus` 说明该角色第一眼要认出的事实或动作。 |
@@ -45,7 +50,9 @@ It must contain stable references to:
 
 按[入口与内容分层](ui-standards.html#entry-ownership)归组。新建 `luz-ui-requirements/2` 合同用 `action_groups` 记录组编号 `id`、主入口页 `owner_page_id` 和归属功能 `feature_ids`。同端、同角色上下文的同一功能只归一组。独立的端或角色工作区在页面写 `entry_scope`，单一上下文可省略。一个设置页可承载多组。
 
-每个动作的 `feature_id` 标识它执行或打开的功能。执行动作位于主入口页或由 `parent_page_id` 连到它的子页面。组外快捷入口的 `target_page_id` 指向主入口，组内可以继续导航到子页面。规则变更在所属功能的已确认规则处更新，引用其他功能规则时用 `rule_refs` 写其稳定功能编号。独立合同由 `features[].basis.ref` 指向规则原文。校验器核对归属、页面关系和引用，业务审阅核对两个编号是否实际描述同一操作。已有 `/1` 合同可按原版本复核。
+每个动作的 `feature_id` 标识它执行或打开的功能。执行动作位于主入口页或由 `parent_page_id` 连到它的子页面。同一标签内的组外快捷入口的 `target_page_id` 指向主入口，组内可以继续导航到子页面。规则变更在所属功能的已确认规则处更新，引用其他功能规则时用 `rule_refs` 写其稳定功能编号。独立合同由 `features[].basis.ref` 指向规则原文。校验器核对归属、页面关系和引用，业务审阅核对两个编号是否实际描述同一操作。已有 `/1` 合同可按原版本复核。
+
+有[数据底座与业务泳道](data-and-process-design.md)时，从已确认的功能编号关联步骤、规则、对象和页面。数据视图给权威来源、粒度、关系、生效与异常对账。流程视图给角色接手、触发、分支和结果证据。页面合同沿用已有入口、动作及对象字段；核查跨岗位用同一业务记录，失败和返回路径能在各自的工作区走通。
 
 The approved editable source remains authoritative for UX intent: `01-system/04-system-design.html` (architecture: `01-system/03-system-architecture.html`), the complete UI package published for the visual and prototype stages (`<stage>-source.zip` beside the summary page, built in the linked Luz-Design session; sessions made before that keep `02-visual/visual-board.html` and `03-prototype/interactive-prototype.html`), and for devices `04-hardware/plan.json`. Implementation may add technical detail, but it must return to Luz System before changing a user-visible flow, permission rule, source claim, or hierarchy.
 

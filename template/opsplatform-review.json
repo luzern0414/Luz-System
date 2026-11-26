@@ -1,0 +1,4110 @@
+{
+  "process": {
+    "title": "运营业务流程",
+    "initial": "O01",
+    "phases": [
+      "产生数据",
+      "来源平台",
+      "业务核对",
+      "经营使用"
+    ],
+    "lanes": [
+      {
+        "id": "traffic",
+        "label": "客流",
+        "system": "项目运营"
+      },
+      {
+        "id": "sales",
+        "label": "营业",
+        "system": "商户与运营"
+      },
+      {
+        "id": "rent",
+        "label": "租费",
+        "system": "项目财务"
+      },
+      {
+        "id": "lease",
+        "label": "铺位合同",
+        "system": "招商运营"
+      }
+    ],
+    "positions": {
+      "O01": [
+        0,
+        "traffic"
+      ],
+      "O02": [
+        1,
+        "traffic"
+      ],
+      "O03": [
+        2,
+        "traffic"
+      ],
+      "O04": [
+        3,
+        "traffic"
+      ],
+      "O05": [
+        0,
+        "sales"
+      ],
+      "O06": [
+        1,
+        "sales"
+      ],
+      "O07": [
+        2,
+        "sales"
+      ],
+      "O08": [
+        3,
+        "sales"
+      ],
+      "O09": [
+        0,
+        "rent"
+      ],
+      "O10": [
+        1,
+        "rent"
+      ],
+      "O11": [
+        2,
+        "rent"
+      ],
+      "O12": [
+        3,
+        "rent"
+      ],
+      "O13": [
+        0,
+        "lease"
+      ],
+      "O14": [
+        1,
+        "lease"
+      ],
+      "O15": [
+        2,
+        "lease"
+      ],
+      "O16": [
+        3,
+        "lease"
+      ]
+    },
+    "routes": [
+      {
+        "id": "all",
+        "label": "总览",
+        "start": "O01"
+      },
+      {
+        "id": "traffic",
+        "label": "客流",
+        "start": "O01",
+        "layout": {
+          "phases": [
+            "产生数据",
+            "来源平台",
+            "业务核对",
+            "经营使用"
+          ],
+          "lanes": [
+            {
+              "id": "traffic",
+              "label": "客流",
+              "system": "项目运营"
+            }
+          ],
+          "positions": {
+            "O01": [
+              0,
+              "traffic"
+            ],
+            "O02": [
+              1,
+              "traffic"
+            ],
+            "O03": [
+              2,
+              "traffic"
+            ],
+            "O04": [
+              3,
+              "traffic"
+            ]
+          }
+        }
+      },
+      {
+        "id": "sales",
+        "label": "营业",
+        "start": "O05",
+        "layout": {
+          "phases": [
+            "产生数据",
+            "来源平台",
+            "业务核对",
+            "经营使用"
+          ],
+          "lanes": [
+            {
+              "id": "sales",
+              "label": "营业",
+              "system": "商户与运营"
+            }
+          ],
+          "positions": {
+            "O05": [
+              0,
+              "sales"
+            ],
+            "O06": [
+              1,
+              "sales"
+            ],
+            "O07": [
+              2,
+              "sales"
+            ],
+            "O08": [
+              3,
+              "sales"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rent",
+        "label": "租费",
+        "start": "O09",
+        "layout": {
+          "phases": [
+            "产生数据",
+            "来源平台",
+            "业务核对",
+            "经营使用"
+          ],
+          "lanes": [
+            {
+              "id": "rent",
+              "label": "租费",
+              "system": "项目财务"
+            }
+          ],
+          "positions": {
+            "O09": [
+              0,
+              "rent"
+            ],
+            "O10": [
+              1,
+              "rent"
+            ],
+            "O11": [
+              2,
+              "rent"
+            ],
+            "O12": [
+              3,
+              "rent"
+            ]
+          }
+        }
+      },
+      {
+        "id": "lease",
+        "label": "合同",
+        "start": "O13",
+        "layout": {
+          "phases": [
+            "产生数据",
+            "来源平台",
+            "业务核对",
+            "经营使用"
+          ],
+          "lanes": [
+            {
+              "id": "lease",
+              "label": "铺位合同",
+              "system": "招商运营"
+            }
+          ],
+          "positions": {
+            "O13": [
+              0,
+              "lease"
+            ],
+            "O14": [
+              1,
+              "lease"
+            ],
+            "O15": [
+              2,
+              "lease"
+            ],
+            "O16": [
+              3,
+              "lease"
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "O01",
+        "label": "记录门区客流",
+        "channel": "客流统计设备",
+        "phase": 0,
+        "lane": "traffic",
+        "role": "现场运营",
+        "entry": "客流统计设备",
+        "when": "按当前项目与账期",
+        "action": "按门区统计进场次数，记录对应项目、点位和日期。",
+        "state": "有采集记录",
+        "primaryData": "som_report.som_report_statis_flow_data",
+        "data": [
+          {
+            "table": "som_report.som_report_statis_flow_data",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "采集异常",
+          "detail": "先核对点位覆盖和设备是否上报。"
+        }
+      },
+      {
+        "id": "O02",
+        "label": "汇集客流日报",
+        "channel": "SOM 经营报表",
+        "phase": 1,
+        "lane": "traffic",
+        "role": "数据提供方",
+        "entry": "SOM 客流日报",
+        "when": "按当前项目与账期",
+        "action": "报表按项目、楼层和店铺保留客流记录。运营平台从此报表读取。",
+        "state": "日报可读",
+        "primaryData": "som_report.som_report_statis_flow_data",
+        "data": [
+          {
+            "table": "som_report.som_report_statis_flow_data",
+            "access": "read"
+          },
+          {
+            "table": "fact_flow_day",
+            "access": "read"
+          },
+          {
+            "table": "dim_flow_point",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O03",
+        "label": "核对入口人次",
+        "channel": "项目运营",
+        "phase": 2,
+        "lane": "traffic",
+        "role": "项目运营",
+        "entry": "客流日报",
+        "when": "按当前项目与账期",
+        "action": "统一项目、日期和统计范围，只累计项目入口进入人次。",
+        "state": "入口口径已核对",
+        "primaryData": "v_project_flow_day",
+        "data": [
+          {
+            "table": "v_project_flow_day",
+            "access": "read"
+          },
+          {
+            "table": "som_report.som_report_statis_flow_data",
+            "access": "read"
+          },
+          {
+            "table": "fact_flow_day",
+            "access": "read"
+          },
+          {
+            "table": "dim_flow_point",
+            "access": "read"
+          },
+          {
+            "table": "som_ent.som_ent_project",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "缺数处理",
+          "detail": "未采集或缺日期时标明覆盖缺口，重复进场按进入人次统计。"
+        }
+      },
+      {
+        "id": "O04",
+        "label": "查看客流趋势",
+        "channel": "运营驾驶舱",
+        "phase": 3,
+        "lane": "traffic",
+        "role": "项目运营与经营负责人",
+        "entry": "运营驾驶舱 › 客流",
+        "when": "按当前项目与账期",
+        "action": "按项目和账期看入口人次及变化，向现场核对缺报时段。",
+        "state": "用于运营分析",
+        "primaryData": "v_project_flow_day",
+        "data": [
+          {
+            "table": "v_project_flow_day",
+            "access": "read"
+          },
+          {
+            "table": "fact_flow_day",
+            "access": "read"
+          },
+          {
+            "table": "som_report.som_report_statis_flow_data",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O05",
+        "label": "记录营业销售",
+        "channel": "自动采集 / 手工上报",
+        "phase": 0,
+        "lane": "sales",
+        "role": "商户门店",
+        "entry": "自动采集或商户手工填报",
+        "when": "按当前项目与账期",
+        "action": "报送营业日、店铺、销售金额和订单数。",
+        "state": "有销售报送",
+        "primaryData": "som_report.som_report_master_sale_data",
+        "data": [
+          {
+            "table": "som_report.som_report_master_sale_data",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "待确认",
+          "detail": "设备、收银产品及外部报送接口由项目确认。"
+        }
+      },
+      {
+        "id": "O06",
+        "label": "汇集销售日报",
+        "channel": "SOM 经营报表",
+        "phase": 1,
+        "lane": "sales",
+        "role": "数据提供方",
+        "entry": "SOM 销售日报",
+        "when": "按当前项目与账期",
+        "action": "销售日报承接自动和手工数据，供运营平台按店铺、日期取数。",
+        "state": "日报可读",
+        "primaryData": "som_report.som_report_master_sale_data",
+        "data": [
+          {
+            "table": "som_report.som_report_master_sale_data",
+            "access": "read"
+          },
+          {
+            "table": "fact_sales_day",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O07",
+        "label": "核对销售归属",
+        "channel": "商户运营",
+        "phase": 2,
+        "lane": "sales",
+        "role": "商户运营",
+        "entry": "销售日报与招商合同资料",
+        "when": "按当前项目与账期",
+        "action": "核对已启用的销售记录。按合同核验时，根据营业当日的有效合同确认归属。",
+        "state": "销售口径已核对",
+        "primaryData": "fact_sales_day",
+        "data": [
+          {
+            "table": "fact_sales_day",
+            "access": "read"
+          },
+          {
+            "table": "bridge_contract_space",
+            "access": "read"
+          },
+          {
+            "table": "som_report.som_report_master_sale_data",
+            "access": "read"
+          },
+          {
+            "table": "v_mapping_coverage",
+            "access": "read"
+          },
+          {
+            "table": "som_ent.som_ent_project",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "未归属处理",
+          "detail": "无法确认合同的销售仍计入项目总额，合同分析单列归属缺口。"
+        }
+      },
+      {
+        "id": "O08",
+        "label": "查看营业分析",
+        "channel": "运营驾驶舱",
+        "phase": 3,
+        "lane": "sales",
+        "role": "项目运营与经营负责人",
+        "entry": "运营驾驶舱 › 销售",
+        "when": "按当前项目与账期",
+        "action": "按项目、营业日和可用口径看销售采集额与变化。合同月汇总供合同核验。",
+        "state": "用于运营分析",
+        "primaryData": "v_contract_month",
+        "data": [
+          {
+            "table": "v_contract_month",
+            "access": "read"
+          },
+          {
+            "table": "fact_sales_day",
+            "access": "read"
+          },
+          {
+            "table": "v_mapping_coverage",
+            "access": "read"
+          },
+          {
+            "table": "som_report.som_report_master_sale_data",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O09",
+        "label": "登记应收实收",
+        "channel": "项目财务",
+        "phase": 0,
+        "lane": "rent",
+        "role": "项目财务",
+        "entry": "项目租费登记",
+        "when": "按当前项目与账期",
+        "action": "按合同、费用类型和所属账期登记应收与实收。",
+        "state": "有租费记录",
+        "primaryData": "som_rent.som_rent_fee_actual",
+        "data": [
+          {
+            "table": "som_rent.som_rent_fee_actual",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O10",
+        "label": "汇集租费台账",
+        "channel": "SOM 租费管理",
+        "phase": 1,
+        "lane": "rent",
+        "role": "数据提供方",
+        "entry": "SOM 租费台账",
+        "when": "按当前项目与账期",
+        "action": "以项目租费台账作为取数来源，区分费用项和所属账期。",
+        "state": "台账可读",
+        "primaryData": "som_rent.som_rent_fee_actual",
+        "data": [
+          {
+            "table": "som_rent.som_rent_fee_actual",
+            "access": "read"
+          },
+          {
+            "table": "fact_rent_month",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O11",
+        "label": "对账期与合同",
+        "channel": "项目财务",
+        "phase": 2,
+        "lane": "rent",
+        "role": "项目财务",
+        "entry": "租费台账与项目合同",
+        "when": "按当前项目与账期",
+        "action": "核对同一项目的合同号及账期，确认应收、已报实收和缺项。",
+        "state": "完成对账核对",
+        "primaryData": "fact_rent_month",
+        "data": [
+          {
+            "table": "fact_rent_month",
+            "access": "read"
+          },
+          {
+            "table": "dim_contract",
+            "access": "read"
+          },
+          {
+            "table": "v_mapping_coverage",
+            "access": "read"
+          },
+          {
+            "table": "som_rent.som_rent_fee_actual",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "实收缺值",
+          "detail": "缺失记录单列。应收为正且应收、实收均完整时才核算收缴率。"
+        }
+      },
+      {
+        "id": "O12",
+        "label": "查看收缴情况",
+        "channel": "运营驾驶舱",
+        "phase": 3,
+        "lane": "rent",
+        "role": "财务与经营负责人",
+        "entry": "运营驾驶舱 › 租费",
+        "when": "按当前项目与账期",
+        "action": "跟踪应收与已报实收；结合数据覆盖查找缺报账期和费用项。",
+        "state": "用于收缴跟踪",
+        "primaryData": "v_contract_month",
+        "data": [
+          {
+            "table": "v_contract_month",
+            "access": "read"
+          },
+          {
+            "table": "fact_rent_month",
+            "access": "read"
+          },
+          {
+            "table": "som_rent.som_rent_fee_actual",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O13",
+        "label": "维护铺位档案",
+        "channel": "SOM 空间管理",
+        "phase": 0,
+        "lane": "lease",
+        "role": "招商运营",
+        "entry": "SOM 铺位档案",
+        "when": "按当前项目与账期",
+        "action": "维护项目、铺位和当前经营状态，供项目运营和合同核对。",
+        "state": "铺位可查",
+        "primaryData": "som_space.som_rooms",
+        "data": [
+          {
+            "table": "som_space.som_rooms",
+            "access": "read"
+          },
+          {
+            "table": "dim_space",
+            "access": "read"
+          },
+          {
+            "table": "som_ent.som_ent_project",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O14",
+        "label": "登记合同资料",
+        "channel": "SOM 合同管理",
+        "phase": 1,
+        "lane": "lease",
+        "role": "招商运营",
+        "entry": "SOM 合同主档及租期资料",
+        "when": "按当前项目与账期",
+        "action": "登记合同号、关联铺位、租期、退铺和审批状态。",
+        "state": "合同可查",
+        "primaryData": "som_commerce.som_commerce_contract",
+        "data": [
+          {
+            "table": "som_commerce.som_commerce_contract",
+            "access": "read"
+          },
+          {
+            "table": "som_commerce.som_commerce_contract_info",
+            "access": "read"
+          },
+          {
+            "table": "dim_contract",
+            "access": "read"
+          },
+          {
+            "table": "contract_terms",
+            "access": "read"
+          }
+        ]
+      },
+      {
+        "id": "O15",
+        "label": "核对有效租期",
+        "channel": "招商运营",
+        "phase": 2,
+        "lane": "lease",
+        "role": "招商运营",
+        "entry": "合同主档与租期记录",
+        "when": "按当前项目与账期",
+        "action": "按营业日期查看当日是否在有效租期，并确认铺位和店铺关系。",
+        "state": "归属依据可用",
+        "primaryData": "contract_terms",
+        "data": [
+          {
+            "table": "contract_terms",
+            "access": "read"
+          },
+          {
+            "table": "som_commerce.som_commerce_contract_info",
+            "access": "read"
+          },
+          {
+            "table": "dim_contract",
+            "access": "read"
+          },
+          {
+            "table": "bridge_contract_space",
+            "access": "read"
+          }
+        ],
+        "exception": {
+          "label": "归属待核",
+          "detail": "缺租期、重复租期或无法核对铺位时，记录问题并保留未归属。"
+        }
+      },
+      {
+        "id": "O16",
+        "label": "复核铺位归属",
+        "channel": "招商与项目运营",
+        "phase": 3,
+        "lane": "lease",
+        "role": "招商与项目运营",
+        "entry": "铺位档案与合同资料",
+        "when": "按当前项目与账期",
+        "action": "核对有效合同与铺位关系，供营业和租费按合同复核。",
+        "state": "用于经营复核",
+        "primaryData": "bridge_contract_space",
+        "data": [
+          {
+            "table": "bridge_contract_space",
+            "access": "read"
+          },
+          {
+            "table": "dim_space",
+            "access": "read"
+          },
+          {
+            "table": "dim_contract",
+            "access": "read"
+          },
+          {
+            "table": "quality_issue",
+            "access": "read"
+          },
+          {
+            "table": "snapshot_batch",
+            "access": "read"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "O01",
+        "to": "O02",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "traffic"
+        ]
+      },
+      {
+        "from": "O02",
+        "to": "O03",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "traffic"
+        ]
+      },
+      {
+        "from": "O03",
+        "to": "O04",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "traffic"
+        ]
+      },
+      {
+        "from": "O05",
+        "to": "O06",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "sales"
+        ]
+      },
+      {
+        "from": "O06",
+        "to": "O07",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "sales"
+        ]
+      },
+      {
+        "from": "O07",
+        "to": "O08",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "sales"
+        ]
+      },
+      {
+        "from": "O09",
+        "to": "O10",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "rent"
+        ]
+      },
+      {
+        "from": "O10",
+        "to": "O11",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "rent"
+        ]
+      },
+      {
+        "from": "O11",
+        "to": "O12",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "rent"
+        ]
+      },
+      {
+        "from": "O13",
+        "to": "O14",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "lease"
+        ]
+      },
+      {
+        "from": "O14",
+        "to": "O15",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "lease"
+        ]
+      },
+      {
+        "from": "O15",
+        "to": "O16",
+        "label": "",
+        "diagramLabel": "",
+        "kind": "main",
+        "views": [
+          "all",
+          "lease"
+        ]
+      }
+    ],
+    "review": {
+      "businessFacing": true
+    }
+  },
+  "foundation": {
+    "title": "经营数据库",
+    "database": {
+      "name": "contract-mart-v1",
+      "label": "SOM 源库与 SQLite 镜像"
+    },
+    "groups": [
+      {
+        "id": "source",
+        "label": "SOM 源表",
+        "color": "#546B82"
+      },
+      {
+        "id": "dimension",
+        "label": "维表与桥接",
+        "color": "#52648B"
+      },
+      {
+        "id": "fact",
+        "label": "经营事实",
+        "color": "#685D82"
+      },
+      {
+        "id": "view",
+        "label": "核验视图",
+        "color": "#807052"
+      },
+      {
+        "id": "audit",
+        "label": "批次与质量",
+        "color": "#5D6671"
+      }
+    ],
+    "layers": [
+      {
+        "label": "SOM 源表",
+        "glyph": "source",
+        "tables": [
+          "som_report.som_report_statis_flow_data",
+          "som_report.som_report_master_sale_data",
+          "som_rent.som_rent_fee_actual",
+          "som_commerce.som_commerce_contract",
+          "som_commerce.som_commerce_contract_info",
+          "som_space.som_rooms",
+          "som_ent.som_ent_project"
+        ]
+      },
+      {
+        "label": "维表与桥接",
+        "glyph": "scope",
+        "tables": [
+          "dim_project",
+          "dim_flow_point",
+          "dim_space",
+          "dim_contract",
+          "contract_terms",
+          "bridge_contract_space"
+        ]
+      },
+      {
+        "label": "经营事实",
+        "glyph": "query",
+        "tables": [
+          "fact_flow_day",
+          "fact_sales_day",
+          "fact_rent_month"
+        ]
+      },
+      {
+        "label": "核验视图",
+        "glyph": "result",
+        "tables": [
+          "v_project_flow_day",
+          "v_contract_month",
+          "v_mapping_coverage"
+        ]
+      },
+      {
+        "label": "批次与质量",
+        "glyph": "approval",
+        "tables": [
+          "snapshot_batch",
+          "source_partition",
+          "quality_issue",
+          "metric_catalog"
+        ]
+      }
+    ],
+    "schemaRoutes": [
+      {
+        "id": "traffic",
+        "label": "客流",
+        "cells": [
+          {
+            "table": "som_report.som_report_statis_flow_data",
+            "step": "O02"
+          },
+          {
+            "table": "fact_flow_day",
+            "step": "O03"
+          },
+          {
+            "table": "v_project_flow_day",
+            "step": "O04"
+          }
+        ]
+      },
+      {
+        "id": "sales",
+        "label": "营业",
+        "cells": [
+          {
+            "table": "som_report.som_report_master_sale_data",
+            "step": "O06"
+          },
+          {
+            "table": "fact_sales_day",
+            "step": "O07"
+          },
+          {
+            "table": "v_contract_month",
+            "step": "O08"
+          }
+        ]
+      },
+      {
+        "id": "rent",
+        "label": "租费",
+        "cells": [
+          {
+            "table": "som_rent.som_rent_fee_actual",
+            "step": "O10"
+          },
+          {
+            "table": "fact_rent_month",
+            "step": "O11"
+          },
+          {
+            "table": "v_contract_month",
+            "step": "O12"
+          }
+        ]
+      },
+      {
+        "id": "lease",
+        "label": "铺位合同",
+        "cells": [
+          {
+            "table": "som_commerce.som_commerce_contract",
+            "step": "O14"
+          },
+          {
+            "table": "dim_contract",
+            "step": "O14"
+          },
+          {
+            "table": "bridge_contract_space",
+            "step": "O16"
+          }
+        ]
+      }
+    ],
+    "schemaBasis": "运营驾驶舱从 SOM 业务库只读取数。SQLite 为独立的合同核验镜像。",
+    "sampleObject": "snapshot_batch",
+    "tables": [
+      {
+        "name": "som_report.som_report_statis_flow_data",
+        "label": "客流日报",
+        "group": "source",
+        "owner": "SOM 经营报表",
+        "physical": "MySQL 源表",
+        "purpose": "记录各统计层级的进入人次。",
+        "grain": "一条统计对象在一日的一笔记录；应按项目、层级、对象与日期核对。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/metrics.toml · M12",
+          "src/backend/opsplatform/rollup.py"
+        ],
+        "previewFields": [
+          "tenant_id",
+          "statis_time"
+        ],
+        "fields": [
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "对应项目主表 id。",
+            "key": "索引首列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "statis_time",
+            "label": "统计日期",
+            "type": "date",
+            "description": "按营业统计日取左闭右开区间。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "statis_type",
+            "label": "统计层级",
+            "type": "int",
+            "description": "0 项目入口、1 楼层、2 店铺。按项目入口出数时只累计 0。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "enter_count",
+            "label": "进入人次",
+            "type": "bigint",
+            "description": "累计通过次数。重复进场可产生多次计数。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "id",
+            "label": "主键",
+            "type": "bigint",
+            "description": "",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "use_obj",
+            "label": "统计对象",
+            "type": "varchar(64)",
+            "description": "参与镜像点位分组。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "obj_code",
+            "label": "统计对象编码",
+            "type": "varchar(64)",
+            "description": "参与镜像点位分组。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "varchar(255)",
+            "description": "仅店铺层级可沿有效期尝试归合同。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "del_status",
+            "label": "删除标记",
+            "type": "int",
+            "description": "项目入口统计采用 del_status=0。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_report.som_report_master_sale_data",
+        "label": "销售日报",
+        "group": "source",
+        "owner": "SOM 经营报表",
+        "physical": "MySQL 源表",
+        "purpose": "承接自动采集及人工上报的销售记录，作为销售采集额的指标源。",
+        "grain": "源表一笔销售日报记录；镜像以项目、销售日、店铺、对象编码和统计对象分组。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/metrics.toml · M06",
+          "src/backend/opsplatform/metric_policy.py"
+        ],
+        "previewFields": [
+          "tenant_id",
+          "sale_time"
+        ],
+        "fields": [
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "对应项目主表 id。",
+            "key": "索引首列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "sale_time",
+            "label": "销售日期",
+            "type": "date",
+            "description": "只纳入统计窗口内已结束的营业日。",
+            "key": "索引首列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "varchar(255)",
+            "description": "以项目和店铺对齐，营业日还需落在唯一有效的合同区间。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "total_amount",
+            "label": "销售采集金额",
+            "type": "decimal(20,2)",
+            "description": "字段单位为元；按日报合格记录求和。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "data_status",
+            "label": "已启用口径",
+            "type": "int",
+            "description": "已确认的统计条件为 data_status<>0。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "id",
+            "label": "主键",
+            "type": "bigint",
+            "description": "",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "use_obj",
+            "label": "统计对象",
+            "type": "varchar(64)",
+            "description": "保留来源分组。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "obj_code",
+            "label": "对象编码",
+            "type": "varchar(255)",
+            "description": "保留来源分组。当前铺位号不能直接作为历史合同归属。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "total_order",
+            "label": "订单数",
+            "type": "int",
+            "description": "与金额独立累计，镜像保留订单缺值。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "del_status",
+            "label": "删除标记",
+            "type": "int",
+            "description": "已确认的统计条件为 del_status=0。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_rent.som_rent_fee_actual",
+        "label": "租费台账",
+        "group": "source",
+        "owner": "SOM 租费",
+        "physical": "MySQL 源表",
+        "purpose": "按台账账期和费用项记录应收与实收。",
+        "grain": "源表一笔租费记录。账期来自年、月字段，项目、合同和费用项先各自汇总。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "infra/runbooks/contract-mart.md",
+          "config/semantics/relations.toml · J5、J12"
+        ],
+        "previewFields": [
+          "tenant_id",
+          "contract_code"
+        ],
+        "fields": [
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "合同号仅在同一项目内匹配。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "contract_code",
+            "label": "合同号",
+            "type": "varchar(255)",
+            "description": "匹配已登记合同；无法匹配保留未归属状态。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "period_year",
+            "label": "账期年",
+            "type": "int",
+            "description": "与账期月共同定义所属账期。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "period_month",
+            "label": "账期月",
+            "type": "int",
+            "description": "格式归一为 YYYY-MM。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "fee_type",
+            "label": "费用类型",
+            "type": "varchar(255)",
+            "description": "汇总包含所选费用类型，按实际明细解释。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "receivable_amount",
+            "label": "应收金额",
+            "type": "decimal(20,2)",
+            "description": "单位元；应收空值保留。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "actual_amount",
+            "label": "实收金额",
+            "type": "decimal(20,2)",
+            "description": "单位元；缺值与真实零分开。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "id",
+            "label": "主键",
+            "type": "bigint",
+            "description": "",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "room_id",
+            "label": "来源铺位 ID",
+            "type": "bigint",
+            "description": "不是合同账期对账的唯一键。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "store_id",
+            "label": "来源店铺编号",
+            "type": "varchar(255)",
+            "description": "参与镜像源分组。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "del_status",
+            "label": "是否已删除: 0-否，1-是",
+            "type": "int",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_commerce.som_commerce_contract",
+        "label": "合同主表",
+        "group": "source",
+        "owner": "SOM 合同管理",
+        "physical": "MySQL 源表",
+        "purpose": "登记合同号、审批状态、品牌与合同所填铺位或店铺。",
+        "grain": "每行一份来源合同记录；建镜像时项目内合同号必须唯一。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/relations.toml · J3、J9、J15"
+        ],
+        "previewFields": [
+          "tenant_id",
+          "contract_code"
+        ],
+        "fields": [
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "归属项目主档。",
+            "key": "索引首列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "contract_code",
+            "label": "合同号",
+            "type": "varchar(255)",
+            "description": "同项目内与租期资料、租费台账关联。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "room_id",
+            "label": "来源铺位 ID",
+            "type": "bigint",
+            "description": "对应铺位主档 id。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "room_shop_id",
+            "label": "合同店铺编号",
+            "type": "varchar(255)",
+            "description": "形成按时间有效的铺位桥接。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "approve_status",
+            "label": "审批状态",
+            "type": "int",
+            "description": "销售镜像归属只采用审批通过的合同，代码取 approve_status=3。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "id",
+            "label": "来源合同 ID",
+            "type": "bigint",
+            "description": "镜像以源合同 ID 派生稳定的合同键。",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "brand_name",
+            "label": "签约品牌名称",
+            "type": "varchar(255)",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "del_status",
+            "label": "删除标记",
+            "type": "int",
+            "description": "删除合同不参与有效期归属。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_commerce.som_commerce_contract_info",
+        "label": "合同租期",
+        "group": "source",
+        "owner": "SOM 合同管理",
+        "physical": "MySQL 源表",
+        "purpose": "登记合同开始、结束和实际退出日期。",
+        "grain": "一条合同租期来源记录。唯一对应合同后才可形成有效区间。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/relations.toml · J15"
+        ],
+        "previewFields": [
+          "contract_code",
+          "rent_start_date"
+        ],
+        "fields": [
+          {
+            "name": "contract_code",
+            "label": "合同号",
+            "type": "varchar(255)",
+            "description": "同项目与合同主表合同号对应。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "rent_start_date",
+            "label": "租赁开始日",
+            "type": "date",
+            "description": "纳入有效期边界。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "rent_end_date",
+            "label": "租赁结束日",
+            "type": "date",
+            "description": "存在实际退铺日时取较早的结束边界。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "act_retrive_date",
+            "label": "实际退铺日",
+            "type": "date",
+            "description": "用于提前终止有效区间。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "id",
+            "label": "主键",
+            "type": "bigint",
+            "description": "",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "匹配先限当前项目。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_space.som_rooms",
+        "label": "铺位主表",
+        "group": "source",
+        "owner": "SOM 空间管理",
+        "physical": "MySQL 源表",
+        "purpose": "管理铺位编码、在营状态和当前关联信息。",
+        "grain": "一个项目的一条当前铺位记录。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/metrics.toml · M02、M03",
+          "config/semantics/relations.toml · J1、J9、J13"
+        ],
+        "previewFields": [
+          "id",
+          "tenant_id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "label": "铺位 ID",
+            "type": "bigint",
+            "description": "供合同主表 room_id 定位。",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "tenant_id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "对应项目主表 id。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "varchar(255)",
+            "description": "项目与店铺需成对核对。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "status",
+            "label": "当前铺位状态",
+            "type": "int",
+            "description": "1 空置、2 在营、3 已签约。铺位状态反映当前快照。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "fcode",
+            "label": "铺位编码",
+            "type": "varchar(64)",
+            "description": "镜像可用于查找唯一铺位，存在重号时不推定匹配。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "name",
+            "label": "房间名称",
+            "type": "varchar(255)",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "contract_code",
+            "label": "合同编号",
+            "type": "varchar(255)",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "del_status",
+            "label": "是否已删除: 0-否，1-是",
+            "type": "int",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "som_ent.som_ent_project",
+        "label": "项目主档",
+        "group": "source",
+        "owner": "SOM 项目管理",
+        "physical": "MySQL 源表",
+        "purpose": "统一确定项目和城市归属。",
+        "grain": "一条项目当前记录。经营事实通过项目标识限定范围。",
+        "constraints": [
+          "字典登记主键字段 id"
+        ],
+        "sources": [
+          "infra/runbooks/数据库字段字典与分析价值.xlsx · 字段字典",
+          "config/semantics/relations.toml · J1、J3、J5、J6、J7"
+        ],
+        "previewFields": [
+          "id",
+          "name"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "label": "项目 ID",
+            "type": "bigint",
+            "description": "客流、销售、租费和铺位以 tenant_id 对应。",
+            "key": "主键组成列",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "name",
+            "label": "项目名称",
+            "type": "varchar(500)",
+            "description": "如深圳北站。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "fcity",
+            "label": "登记城市",
+            "type": "varchar(64)",
+            "description": "城市归属由项目主表确定。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "del_status",
+            "label": "是否已删除: 0-否，1-是",
+            "type": "int",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "dim_project",
+        "label": "项目维表",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保存源项目身份，统一定位镜像经营事实。",
+        "grain": "每个来源项目一行。",
+        "constraints": [
+          "主键 key",
+          "唯一 source_id"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "key",
+          "source_id"
+        ],
+        "fields": [
+          {
+            "name": "key",
+            "label": "镜像项目键",
+            "type": "TEXT",
+            "description": "SQLite 内部主键。",
+            "key": "主键",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_id",
+            "label": "来源项目 ID",
+            "type": "TEXT",
+            "description": "对应 SOM 项目主键。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "name",
+            "label": "name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "city",
+            "label": "登记城市",
+            "type": "TEXT",
+            "description": "来自项目主档 fcity。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "code",
+            "label": "code",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "dim_flow_point",
+        "label": "客流点位",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "记录项目、点位标识与统计层级。",
+        "grain": "项目 × 统计层级 × 店铺、对象编码、统计对象。",
+        "constraints": [
+          "主键 key"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "key",
+          "project_key"
+        ],
+        "fields": [
+          {
+            "name": "key",
+            "label": "点位键",
+            "type": "TEXT",
+            "description": "聚合后的日客流以 point_key 引用。",
+            "key": "主键",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "project_key",
+            "label": "项目键",
+            "type": "TEXT",
+            "description": "外键引用 dim_project。",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "statis_type",
+            "label": "统计层级",
+            "type": "INTEGER",
+            "description": "项目入口 0，楼层 1，店铺 2。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "TEXT",
+            "description": "用于店铺点位识别。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "obj_code",
+            "label": "obj_code",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "label",
+            "label": "label",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "space_key",
+            "label": "space_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_space.key",
+            "nullable": true,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "dim_space",
+        "label": "铺位维表",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保存铺位身份及抽取时观测的店铺与合同信息。",
+        "grain": "每个项目内源铺位一行。",
+        "constraints": [
+          "主键 key",
+          "唯一 source_id"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "key",
+          "project_key"
+        ],
+        "fields": [
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "project_key",
+            "label": "project_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_id",
+            "label": "来源铺位 ID",
+            "type": "TEXT",
+            "description": "对应源铺位 id。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "observed_store_id",
+            "label": "快照店铺编号",
+            "type": "TEXT",
+            "description": "用于核对当前快照。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "code",
+            "label": "code",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "name",
+            "label": "name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "observed_contract_code",
+            "label": "快照合同号",
+            "type": "TEXT",
+            "description": "用于核对当前快照。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "dim_contract",
+        "label": "合同维表",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保存稳定合同身份及项目内合同号。",
+        "grain": "每份来源合同一行；项目与合同号联合唯一。",
+        "constraints": [
+          "主键 key",
+          "唯一 project_key + contract_code",
+          "唯一 source_id"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "key",
+          "project_key"
+        ],
+        "fields": [
+          {
+            "name": "key",
+            "label": "合同键",
+            "type": "TEXT",
+            "description": "来源系统与合同 ID 派生的稳定身份。",
+            "key": "主键",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "project_key",
+            "label": "项目键",
+            "type": "TEXT",
+            "description": "对应 dim_project。",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_id",
+            "label": "来源合同 ID",
+            "type": "TEXT",
+            "description": "对应合同主表 id。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "contract_code",
+            "label": "合同号",
+            "type": "TEXT",
+            "description": "项目内唯一。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "approve_status",
+            "label": "审批状态",
+            "type": "INTEGER",
+            "description": "核对有效归属时须通过审批。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "deleted",
+            "label": "deleted",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "brand_id",
+            "label": "brand_id",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "brand_name",
+            "label": "brand_name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "business_type",
+            "label": "business_type",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "category",
+            "label": "category",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "contract_terms",
+        "label": "合同有效期",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保存合同明细提供的租期边界；缺失或重复时标质量问题。",
+        "grain": "每条来源租期信息一行。",
+        "constraints": [
+          "主键 key",
+          "唯一 source_info_id"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "contract_key",
+          "source_info_id"
+        ],
+        "fields": [
+          {
+            "name": "contract_key",
+            "label": "contract_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_contract.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_info_id",
+            "label": "source_info_id",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "start_date",
+            "label": "开始日期",
+            "type": "TEXT",
+            "description": "取 rent_start_date。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "end_date",
+            "label": "结束日期",
+            "type": "TEXT",
+            "description": "取 rent_end_date。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "exit_date",
+            "label": "退铺日期",
+            "type": "TEXT",
+            "description": "取 act_retrive_date。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "bridge_contract_space",
+        "label": "合同铺位桥",
+        "group": "dimension",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "关联合同、铺位和店铺，保留适用区间及依据。",
+        "grain": "每份来源合同生成一条桥接记录。",
+        "constraints": [
+          "主键 key",
+          "ix_bridge_store_period (store_id, valid_from, valid_to)"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "contract_key",
+          "space_key"
+        ],
+        "fields": [
+          {
+            "name": "contract_key",
+            "label": "合同键",
+            "type": "TEXT",
+            "description": "对应 dim_contract.key。",
+            "key": "外键 → dim_contract.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "space_key",
+            "label": "铺位键",
+            "type": "TEXT",
+            "description": "存在可核对铺位时对应 dim_space.key。",
+            "key": "外键 → dim_space.key",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "TEXT",
+            "description": "取合同 room_shop_id。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "valid_from",
+            "label": "有效开始日",
+            "type": "TEXT",
+            "description": "租期起始，含当日。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "valid_to",
+            "label": "有效结束日",
+            "type": "TEXT",
+            "description": "租期结束与实际退铺日期取较早者，含当日。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "evidence",
+            "label": "归属依据",
+            "type": "TEXT",
+            "description": "来源合同与租期推断；历史移铺尚未证实。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "fact_flow_day",
+        "label": "日客流事实",
+        "group": "fact",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保留不同层级的点位日客流和原始覆盖。",
+        "grain": "一个统计点位 × 一个统计日。",
+        "constraints": [
+          "主键 key",
+          "ix_flow_point_day (point_key, day)"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "point_key",
+          "day"
+        ],
+        "fields": [
+          {
+            "name": "point_key",
+            "label": "点位键",
+            "type": "TEXT",
+            "description": "SQLite 外键关联 dim_flow_point.key。",
+            "key": "外键 → dim_flow_point.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "day",
+            "label": "统计日",
+            "type": "TEXT",
+            "description": "源 statis_time。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "enter_count",
+            "label": "进入人次",
+            "type": "INTEGER",
+            "description": "已报进入人次合计。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "missing_enter",
+            "label": "进入人次缺项",
+            "type": "INTEGER",
+            "description": "区分缺值、未覆盖与已报 0。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "contract_key",
+            "label": "contract_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_contract.key",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "mapping_status",
+            "label": "mapping_status",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "out_count",
+            "label": "out_count",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "front_count",
+            "label": "front_count",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "inshop_count",
+            "label": "inshop_count",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "missing_out",
+            "label": "missing_out",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "missing_front",
+            "label": "missing_front",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "missing_inshop",
+            "label": "missing_inshop",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "source_records",
+            "label": "源记录数",
+            "type": "INTEGER",
+            "description": "参与汇总的原始记录数。",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "fact_sales_day",
+        "label": "日销售事实",
+        "group": "fact",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保留合格销售金额和历史合同归属判断。",
+        "grain": "项目 × 营业日 × 店铺编号 × 对象编码 × 统计对象。",
+        "constraints": [
+          "主键 key",
+          "ix_sales_contract_day (contract_key, day)"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "project_key",
+          "day"
+        ],
+        "fields": [
+          {
+            "name": "project_key",
+            "label": "项目键",
+            "type": "TEXT",
+            "description": "关联 dim_project；用于项目级汇总。",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "day",
+            "label": "营业日",
+            "type": "TEXT",
+            "description": "来自 sale_time。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "store_id",
+            "label": "店铺编号",
+            "type": "TEXT",
+            "description": "按当日桥接有效期定位合同。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "amount_cents",
+            "label": "销售金额（分）",
+            "type": "INTEGER",
+            "description": "已启用且未删除记录金额转整数分。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "contract_key",
+            "label": "合同键",
+            "type": "TEXT",
+            "description": "恰有一份有效匹配时填写。",
+            "key": "外键 → dim_contract.key",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "mapping_status",
+            "label": "归属状态",
+            "type": "TEXT",
+            "description": "超期、歧义、缺店铺或未映射单列。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "missing_amount",
+            "label": "金额缺值",
+            "type": "INTEGER",
+            "description": "检查金额覆盖。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "obj_code",
+            "label": "obj_code",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "source_label",
+            "label": "source_label",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "brand_name",
+            "label": "brand_name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "space_key",
+            "label": "space_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_space.key",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "mapping_basis",
+            "label": "mapping_basis",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "orders",
+            "label": "orders",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "missing_orders",
+            "label": "missing_orders",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "source_records",
+            "label": "source_records",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "fact_rent_month",
+        "label": "月租费事实",
+        "group": "fact",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "保留费用项、应收、已报实收和金额缺项。",
+        "grain": "项目 × 账期 × 来源合同号 × 来源铺位 × 店铺 × 费用项。",
+        "constraints": [
+          "主键 key",
+          "ix_rent_contract_month (contract_key, month)"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "month",
+          "source_contract_code"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "label": "业务账期",
+            "type": "TEXT",
+            "description": "源 period_year 与 period_month 组合。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_contract_code",
+            "label": "来源合同号",
+            "type": "TEXT",
+            "description": "仅在当前项目内匹配。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "fee_type",
+            "label": "费用类型",
+            "type": "TEXT",
+            "description": "保留源分类文本。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "receivable_cents",
+            "label": "应收（分）",
+            "type": "INTEGER",
+            "description": "累加有值应收后换算为分。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "actual_cents",
+            "label": "已报实收（分）",
+            "type": "INTEGER",
+            "description": "有值金额与缺值数分别保留。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "missing_actual",
+            "label": "实收缺项",
+            "type": "INTEGER",
+            "description": "实收不完整时保留数量。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "project_key",
+            "label": "project_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "source_room_id",
+            "label": "来源铺位 ID",
+            "type": "TEXT",
+            "description": "参与来源分组。",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "store_id",
+            "label": "store_id",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "space_key",
+            "label": "space_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_space.key",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "contract_key",
+            "label": "合同键",
+            "type": "TEXT",
+            "description": "无法定位登记合同时留空。",
+            "key": "外键 → dim_contract.key",
+            "nullable": true,
+            "featured": false
+          },
+          {
+            "name": "mapping_status",
+            "label": "mapping_status",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "missing_receivable",
+            "label": "missing_receivable",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "source_records",
+            "label": "source_records",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "partition_key",
+            "label": "partition_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "v_project_flow_day",
+        "label": "项目入口日汇总",
+        "group": "view",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 视图",
+        "purpose": "复核项目入口进入人次和数据覆盖。",
+        "grain": "项目 × 自然日。",
+        "constraints": [],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "project_key",
+          "day"
+        ],
+        "fields": [
+          {
+            "name": "project_key",
+            "label": "项目键",
+            "type": "TEXT",
+            "description": "从点位维表取得。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "day",
+            "label": "统计日",
+            "type": "TEXT",
+            "description": "从客流事实取得。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "enter_count",
+            "label": "入口进入人次",
+            "type": "表达式",
+            "description": "先以 point_key 关联点位，筛 statis_type=0，再累加。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "missing_enter",
+            "label": "进入人次缺项",
+            "type": "表达式",
+            "description": "同粒度汇总缺值计数。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "source_records",
+            "label": "source_records",
+            "type": "表达式",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "v_contract_month",
+        "label": "合同月汇总",
+        "group": "view",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 视图",
+        "purpose": "对同月销售与租费做合同维度的并列核验。",
+        "grain": "合同 × 账月。",
+        "constraints": [],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "contract_key",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "contract_key",
+            "label": "合同键",
+            "type": "TEXT",
+            "description": "两类事实分别聚合后，经合同键和账月对齐。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "month",
+            "label": "账月",
+            "type": "BLOB",
+            "description": "租费取 month，销售取营业日所在月。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "sales_cents",
+            "label": "销售金额（分）",
+            "type": "表达式",
+            "description": "合同维度汇总排除无法归属的销售。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "receivable_cents",
+            "label": "应收（分）",
+            "type": "表达式",
+            "description": "按合同月累计应收。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "actual_cents",
+            "label": "已报实收（分）",
+            "type": "表达式",
+            "description": "按合同月累计已报实收。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "sales_missing",
+            "label": "销售金额缺值",
+            "type": "表达式",
+            "description": "保留该合同账期来源缺项。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "actual_missing",
+            "label": "实收缺值",
+            "type": "表达式",
+            "description": "保留该合同账期实收缺项。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "contract_code",
+            "label": "contract_code",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          },
+          {
+            "name": "brand_name",
+            "label": "brand_name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          },
+          {
+            "name": "receivable_missing",
+            "label": "receivable_missing",
+            "type": "表达式",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          },
+          {
+            "name": "sales_rows",
+            "label": "sales_rows",
+            "type": "表达式",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          },
+          {
+            "name": "rent_rows",
+            "label": "rent_rows",
+            "type": "表达式",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "v_mapping_coverage",
+        "label": "归属覆盖",
+        "group": "view",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 视图",
+        "purpose": "按账月分桶展示已归属与未归属、金额及缺项。",
+        "grain": "数据集 × 账月 × 归属状态。",
+        "constraints": [],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "dataset",
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "dataset",
+            "label": "数据集",
+            "type": "表达式",
+            "description": "sales 或 rent。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "month",
+            "label": "账月",
+            "type": "BLOB",
+            "description": "取销售营业日所在月或租费所属账期。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "mapping_status",
+            "label": "归属状态",
+            "type": "TEXT",
+            "description": "按实际原因单列。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "fact_rows",
+            "label": "事实组数",
+            "type": "表达式",
+            "description": "分桶计数。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "amount_cents",
+            "label": "已知金额（分）",
+            "type": "表达式",
+            "description": "销售额或租费实收，按数据集解释。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "missing_values",
+            "label": "缺值数",
+            "type": "表达式",
+            "description": "销售金额或租费实收缺值数。",
+            "key": "",
+            "nullable": null,
+            "featured": true
+          },
+          {
+            "name": "source_records",
+            "label": "source_records",
+            "type": "表达式",
+            "description": "",
+            "key": "",
+            "nullable": null,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "snapshot_batch",
+        "label": "采集批次",
+        "group": "audit",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "复核采集版本、时间和批次一致性。",
+        "grain": "一次固定项目采集一批。",
+        "constraints": [
+          "主键 key"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "project_key",
+          "model_version"
+        ],
+        "fields": [
+          {
+            "name": "project_key",
+            "label": "project_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → dim_project.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "model_version",
+            "label": "模型版本",
+            "type": "TEXT",
+            "description": "本例 contract-mart-v1。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "finished_at",
+            "label": "采集完成时间",
+            "type": "TEXT",
+            "description": "固定镜像的批次结束时间。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "consistency",
+            "label": "一致性",
+            "type": "TEXT",
+            "description": "来源分区顺序读取；批次用于数据核验。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "scope_version",
+            "label": "scope_version",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "started_at",
+            "label": "started_at",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ],
+        "sample": {
+          "scope": "深圳北站 · 2026/10",
+          "asOf": "2026/11/17 00:56",
+          "rows": [
+            {
+              "label": "项目入口客流",
+              "value": "1,070,288 人次"
+            },
+            {
+              "label": "销售采集额",
+              "value": "¥22,497,687.94"
+            },
+            {
+              "label": "未归属合同销售",
+              "value": "¥830,500.75",
+              "note": "84 组 · 占 3.69%"
+            },
+            {
+              "label": "租费应收",
+              "value": "¥4,972,939.68"
+            },
+            {
+              "label": "已报租费实收",
+              "value": "¥4,876,829.77",
+              "note": "2 笔源记录实收缺值"
+            }
+          ]
+        }
+      },
+      {
+        "name": "source_partition",
+        "label": "来源分区",
+        "group": "audit",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "记录源表、抽取窗口和行数，支撑对账追溯。",
+        "grain": "一个上游源分区一条记录。",
+        "constraints": [
+          "主键 key",
+          "唯一 name"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "batch_key",
+          "source_table"
+        ],
+        "fields": [
+          {
+            "name": "batch_key",
+            "label": "batch_key",
+            "type": "TEXT",
+            "description": "",
+            "key": "外键 → snapshot_batch.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "source_table",
+            "label": "SOM 来源表",
+            "type": "TEXT",
+            "description": "登记实际读取的数据库限定表名。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "window_start",
+            "label": "窗口开始",
+            "type": "TEXT",
+            "description": "可按前闭后开的时间区间划分。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "window_end",
+            "label": "窗口结束",
+            "type": "TEXT",
+            "description": "与开始期一起解释。",
+            "key": "",
+            "nullable": true,
+            "featured": true
+          },
+          {
+            "name": "source_records",
+            "label": "源记录数",
+            "type": "INTEGER",
+            "description": "用于逐分区对账。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "name",
+            "label": "name",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "source_digest",
+            "label": "source_digest",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "query_digest",
+            "label": "query_digest",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "started_at",
+            "label": "started_at",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "finished_at",
+            "label": "finished_at",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "row_count",
+            "label": "row_count",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "elapsed_ms",
+            "label": "elapsed_ms",
+            "type": "INTEGER",
+            "description": "",
+            "key": "",
+            "nullable": true,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "quality_issue",
+        "label": "异常记录",
+        "group": "audit",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "记录未归属、合同有效期无效以及金额缺值等异常。",
+        "grain": "一个数据对象的一项检查异常。",
+        "constraints": [
+          "主键 key",
+          "ix_issue_entity (entity_table, entity_key)"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "entity_table",
+          "entity_key"
+        ],
+        "fields": [
+          {
+            "name": "entity_table",
+            "label": "异常对象表",
+            "type": "TEXT",
+            "description": "例如 fact_sales_day。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "entity_key",
+            "label": "异常对象键",
+            "type": "TEXT",
+            "description": "定位事实或维表记录。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "code",
+            "label": "异常类型",
+            "type": "TEXT",
+            "description": "从实际检查返回的状态码。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "partition_key",
+            "label": "来源分区键",
+            "type": "TEXT",
+            "description": "可追溯到本次来源读取。",
+            "key": "外键 → source_partition.key",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "key",
+            "label": "key",
+            "type": "TEXT",
+            "description": "",
+            "key": "主键",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "details",
+            "label": "details",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      },
+      {
+        "name": "metric_catalog",
+        "label": "指标目录",
+        "group": "audit",
+        "owner": "合同核验镜像",
+        "physical": "SQLite 表",
+        "purpose": "登记镜像可核验指标、事实表及缺值字段。",
+        "grain": "一个核验指标一行。",
+        "constraints": [
+          "主键 key"
+        ],
+        "sources": [
+          "data/contract-mart/shenzhen-north-b91edddacc80f3fa856436ab.sqlite",
+          "src/backend/opsplatform/contract_mart.py"
+        ],
+        "previewFields": [
+          "key",
+          "grain"
+        ],
+        "fields": [
+          {
+            "name": "key",
+            "label": "指标标识",
+            "type": "TEXT",
+            "description": "如 project_flow、sales。",
+            "key": "主键",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "grain",
+            "label": "统计粒度",
+            "type": "TEXT",
+            "description": "描述指标出数的维度。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "fact_table",
+            "label": "fact_table",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "value_column",
+            "label": "度量字段",
+            "type": "TEXT",
+            "description": "指定金额或人次字段。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "missing_column",
+            "label": "缺值字段",
+            "type": "TEXT",
+            "description": "指定需一并核验的缺值计数。",
+            "key": "",
+            "nullable": false,
+            "featured": true
+          },
+          {
+            "name": "label",
+            "label": "label",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "unit",
+            "label": "unit",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          },
+          {
+            "name": "definition",
+            "label": "definition",
+            "type": "TEXT",
+            "description": "",
+            "key": "",
+            "nullable": false,
+            "featured": false
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "kind": "relation",
+        "label": "项目归属",
+        "from": {
+          "table": "som_report.som_report_statis_flow_data",
+          "field": "tenant_id"
+        },
+        "to": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "rule": "来源多行对应一条项目主档。按源库字典与已登记业务关系核对。"
+      },
+      {
+        "kind": "relation",
+        "label": "项目归属",
+        "from": {
+          "table": "som_report.som_report_master_sale_data",
+          "field": "tenant_id"
+        },
+        "to": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "rule": "来源多行对应一条项目主档。按源库字典与已登记业务关系核对。"
+      },
+      {
+        "kind": "relation",
+        "label": "项目归属",
+        "from": {
+          "table": "som_rent.som_rent_fee_actual",
+          "field": "tenant_id"
+        },
+        "to": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "rule": "来源多行对应一条项目主档。按源库字典与已登记业务关系核对。"
+      },
+      {
+        "kind": "relation",
+        "label": "项目归属",
+        "from": {
+          "table": "som_space.som_rooms",
+          "field": "tenant_id"
+        },
+        "to": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "rule": "来源多行对应一条项目主档。按源库字典与已登记业务关系核对。"
+      },
+      {
+        "kind": "relation",
+        "label": "项目归属",
+        "from": {
+          "table": "som_commerce.som_commerce_contract",
+          "field": "tenant_id"
+        },
+        "to": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "rule": "来源多行对应一条项目主档。按源库字典与已登记业务关系核对。"
+      },
+      {
+        "kind": "relation",
+        "label": "合同租期定位",
+        "from": {
+          "table": "som_commerce.som_commerce_contract_info",
+          "field": "contract_code"
+        },
+        "to": {
+          "table": "som_commerce.som_commerce_contract",
+          "field": "contract_code"
+        },
+        "rule": "在同一项目中以合同号匹配。检查空值、重复和租期缺失。"
+      },
+      {
+        "kind": "relation",
+        "label": "合同对应铺位",
+        "from": {
+          "table": "som_commerce.som_commerce_contract",
+          "field": "room_id"
+        },
+        "to": {
+          "table": "som_space.som_rooms",
+          "field": "id"
+        },
+        "rule": "按项目与房源编号核对；当前铺位状态仅用于当前经营分析。"
+      },
+      {
+        "kind": "relation",
+        "label": "租费对应合同",
+        "from": {
+          "table": "som_rent.som_rent_fee_actual",
+          "field": "contract_code"
+        },
+        "to": {
+          "table": "som_commerce.som_commerce_contract",
+          "field": "contract_code"
+        },
+        "rule": "先限同一项目。租费事实独立汇总后再做合同月对照。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "bridge_contract_space",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "bridge_contract_space",
+          "field": "space_key"
+        },
+        "to": {
+          "table": "dim_space",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "bridge_contract_space",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "contract_terms",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "contract_terms",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_contract",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_contract",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_flow_point",
+          "field": "space_key"
+        },
+        "to": {
+          "table": "dim_space",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_flow_point",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_space",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "dim_space",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_flow_day",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_flow_day",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_flow_day",
+          "field": "point_key"
+        },
+        "to": {
+          "table": "dim_flow_point",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "space_key"
+        },
+        "to": {
+          "table": "dim_space",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "space_key"
+        },
+        "to": {
+          "table": "dim_space",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "quality_issue",
+          "field": "partition_key"
+        },
+        "to": {
+          "table": "source_partition",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "snapshot_batch",
+          "field": "project_key"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "foreign",
+        "label": "外键约束",
+        "from": {
+          "table": "source_partition",
+          "field": "batch_key"
+        },
+        "to": {
+          "table": "snapshot_batch",
+          "field": "key"
+        },
+        "rule": "来自 SQLite PRAGMA foreign_key_list；本次镜像外键校验通过。"
+      },
+      {
+        "kind": "rule",
+        "label": "落入项目维表",
+        "from": {
+          "table": "som_ent.som_ent_project",
+          "field": "id"
+        },
+        "to": {
+          "table": "dim_project",
+          "field": "source_id"
+        },
+        "rule": "复制来源项目身份并生成镜像项目键。"
+      },
+      {
+        "kind": "rule",
+        "label": "提取统计点位",
+        "from": {
+          "table": "som_report.som_report_statis_flow_data",
+          "field": "statis_type"
+        },
+        "to": {
+          "table": "dim_flow_point",
+          "field": "statis_type"
+        },
+        "rule": "按层级、店铺、对象编码与名称保留点位。"
+      },
+      {
+        "kind": "rule",
+        "label": "汇总日客流",
+        "from": {
+          "table": "som_report.som_report_statis_flow_data",
+          "field": "enter_count"
+        },
+        "to": {
+          "table": "fact_flow_day",
+          "field": "enter_count"
+        },
+        "rule": "按点位与统计日汇总；未知金额或计数仍以缺值字段表明。"
+      },
+      {
+        "kind": "rule",
+        "label": "筛选入口层级",
+        "from": {
+          "table": "dim_flow_point",
+          "field": "statis_type"
+        },
+        "to": {
+          "table": "v_project_flow_day",
+          "field": "enter_count"
+        },
+        "rule": "点位只取 statis_type=0，按项目和统计日归集。"
+      },
+      {
+        "kind": "rule",
+        "label": "应用入口汇总",
+        "from": {
+          "table": "fact_flow_day",
+          "field": "enter_count"
+        },
+        "to": {
+          "table": "v_project_flow_day",
+          "field": "enter_count"
+        },
+        "rule": "fact_flow_day.point_key → dim_flow_point.key，多点位按项目日汇总。"
+      },
+      {
+        "kind": "rule",
+        "label": "转换销售金额",
+        "from": {
+          "table": "som_report.som_report_master_sale_data",
+          "field": "total_amount"
+        },
+        "to": {
+          "table": "fact_sales_day",
+          "field": "amount_cents"
+        },
+        "rule": "先按 del_status=0、data_status<>0 和已完结营业日限制，再分组并将金额换算为分。"
+      },
+      {
+        "kind": "rule",
+        "label": "核对销售归属",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "day"
+        },
+        "to": {
+          "table": "bridge_contract_space",
+          "field": "valid_from"
+        },
+        "rule": "同项目与店铺、必要时核对可映射铺位。以已审批且未删除的合同和闭区间有效期匹配；只有一个候选才填写合同键。"
+      },
+      {
+        "kind": "rule",
+        "label": "归一租费账期",
+        "from": {
+          "table": "som_rent.som_rent_fee_actual",
+          "field": "period_month"
+        },
+        "to": {
+          "table": "fact_rent_month",
+          "field": "month"
+        },
+        "rule": "合并 period_year 与 period_month；保留来源合同、铺位、店铺与费用项。"
+      },
+      {
+        "kind": "rule",
+        "label": "保留租费缺值",
+        "from": {
+          "table": "som_rent.som_rent_fee_actual",
+          "field": "actual_amount"
+        },
+        "to": {
+          "table": "fact_rent_month",
+          "field": "actual_cents"
+        },
+        "rule": "累加已知实收，另计实收缺值；合同号按项目内查重与归属。"
+      },
+      {
+        "kind": "rule",
+        "label": "归集合同月销售",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "amount_cents"
+        },
+        "to": {
+          "table": "v_contract_month",
+          "field": "sales_cents"
+        },
+        "rule": "仅唯一归属的事实进入合同月，项目级合计保留未映射金额。"
+      },
+      {
+        "kind": "rule",
+        "label": "归集合同月实收",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "actual_cents"
+        },
+        "to": {
+          "table": "v_contract_month",
+          "field": "actual_cents"
+        },
+        "rule": "租费按合同、账月先汇总，再与同粒度销售对齐；禁止原始事实直接相乘。"
+      },
+      {
+        "kind": "rule",
+        "label": "分桶检查销售归属",
+        "from": {
+          "table": "fact_sales_day",
+          "field": "mapping_status"
+        },
+        "to": {
+          "table": "v_mapping_coverage",
+          "field": "mapping_status"
+        },
+        "rule": "按年月与原因检查组数及已知金额。"
+      },
+      {
+        "kind": "rule",
+        "label": "分桶检查租费归属",
+        "from": {
+          "table": "fact_rent_month",
+          "field": "mapping_status"
+        },
+        "to": {
+          "table": "v_mapping_coverage",
+          "field": "mapping_status"
+        },
+        "rule": "同账月分桶核对归属与实收缺值。"
+      },
+      {
+        "kind": "rule",
+        "label": "合同入维表",
+        "from": {
+          "table": "som_commerce.som_commerce_contract",
+          "field": "id"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "source_id"
+        },
+        "rule": "源合同 ID 和来源系统生成稳定身份；验证项目内合同号唯一。"
+      },
+      {
+        "kind": "rule",
+        "label": "铺位入维表",
+        "from": {
+          "table": "som_space.som_rooms",
+          "field": "id"
+        },
+        "to": {
+          "table": "dim_space",
+          "field": "source_id"
+        },
+        "rule": "保存来源铺位身份，已登记关系用于核验。"
+      },
+      {
+        "kind": "rule",
+        "label": "形成租期记录",
+        "from": {
+          "table": "som_commerce.som_commerce_contract_info",
+          "field": "rent_start_date"
+        },
+        "to": {
+          "table": "contract_terms",
+          "field": "start_date"
+        },
+        "rule": "保存开始、结束、实际退铺三项日期。"
+      },
+      {
+        "kind": "rule",
+        "label": "形成合同铺位桥",
+        "from": {
+          "table": "contract_terms",
+          "field": "end_date"
+        },
+        "to": {
+          "table": "bridge_contract_space",
+          "field": "valid_to"
+        },
+        "rule": "恰有一个来源租期记录时确定边界，取较早的租期结束与退铺日期。"
+      },
+      {
+        "kind": "relation",
+        "label": "核对合同月汇总所属合同",
+        "from": {
+          "table": "v_contract_month",
+          "field": "contract_key"
+        },
+        "to": {
+          "table": "dim_contract",
+          "field": "key"
+        },
+        "rule": "视图查询用 JOIN；该视图没有物理外键。"
+      }
+    ],
+    "questions": []
+  }
+}

@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0",
   "skill": "luz-system",
+  "markdown_links": "labels",
   "note_command": "py -X utf8 scripts/experience.py note --kind preference|lesson|fact --key <主题> --text \"<一句话原则>\" [--why \"<依据>\"]；硬件另用 py -X utf8 scripts/hw_experience.py add experience/hardware/inbox/<文件>.json",
   "always": [],
   "cards": {
@@ -17,13 +18,58 @@
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","业务模块与规则归属"]},
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","业务逻辑与结果"]},
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","页面模块与控件"]},
-        {"page":"ui-standards.html","title":"界面通用规范","path":["核心规则","二、功能架构","入口与内容分层","一级标签与任务边界"]},
+        {"page":"ui-standards.html","title":"界面通用规范","path":["核心规则","二、功能架构","入口与内容分层","各级业务标签的功能与页面归属"]},
         {"page":"handoff.md","title":"交接","path":["页面结构与控件"]}
       ],
       "tools": [
         "商业项目的 scope 由 System 调 Crawl 真实搜索，两份 PDF 同批。design 由 System 主持，Dev 和 Design 协作四份 HTML。第二批确认后 Design 带用户走 demo，第三次确认后再生成四份基线文件。见 WORKFLOW.md 商业项目。",
         "范围未定时先在对话中给出候选和待决事项。新合同用 scripts/ui_requirements.py <合同> --require-module-details；用 --module <模块编号> 读同一模块的五项。开始查 experience.py search <模块> <问题>，结束用 note 更新经验目录。"],
       "checks": ["每页能从第一组读到结果；每个功能性文字、图片、输入和动作能追到本页组与业务功能。逐个一级标签走入口、办理、结果和返回；跨角色按各自入口走交接和异常。"]
+    },
+    "data-foundation": {
+      "title": "系统数据底座",
+      "summary": "按业务事实设计权威来源、对象与粒度、字段关系、数据用途、追溯和对账。",
+      "keywords": ["数据底座", "数据架构", "数据模型", "对象", "粒度", "字段字典", "数据血缘", "数据治理", "权威数据源", "对账"],
+      "preference_keywords": ["数据底座", "数据架构", "数据归属"],
+      "sections": [
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["选择视图"]},
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["复用组件"]},
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["数据底座"]}
+      ],
+      "tools": ["交互组件 template/data-foundation.html。替换 foundation-data，使用同一对象编号连接数据来源、流程步骤、页面与验收。制造项目同读 manufacturing。"],
+      "checks": ["用一个真实业务问题从业务结果回查对象、关联、权威记录和接收回执。核对权限、有效版本、量纲、重复累计、异常和未知值。实测旋转、选择对象及 2D 回退。"]
+    },
+    "business-process": {
+      "title": "业务逻辑与跨岗泳道",
+      "summary": "从目标拆角色、交接、状态和异常恢复，形成可核对的泳道、规则与实际页面路径。",
+      "keywords": ["业务逻辑", "流程画布", "泳道", "跨岗", "状态", "决策表", "异常", "交接", "页面入口"],
+      "preference_keywords": ["泳道", "业务拆解", "异常闭环"],
+      "sections": [
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["选择视图"]},
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["复用组件"]},
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["业务流程"]},
+        {"page":"data-and-process-design.md","title":"数据底座与业务流程设计","path":["界面与开发交接"]}
+      ],
+      "tools": ["交互组件 template/business-process.html。替换 process-data。用 ui_requirements.py <合同> --entry <入口编号> 复核各岗位的实际页面路径。"],
+      "checks": ["实点主线与实质分支，核对岗位交接、规则明细和回程。每条路径有可查证终点，或有明确接手、回查和恢复条件的等待。"]
+    },
+    "manufacturing": {
+      "title": "制造业务拆解与数据追溯",
+      "summary": "查实际生产模式、工单与工艺版本，拆计划、备料、报工、质检、入库、追溯、异常与回执。",
+      "keywords": ["制造", "制造业", "工厂", "MES", "ERP", "WMS", "QMS", "工单", "BOM", "报工", "批次", "质检", "隔离", "返工", "委外"],
+      "preference_keywords": ["制造", "生产业务"],
+      "sections": [{"page":"manufacturing-design.md","title":"制造业务设计","path":[]}],
+      "tools": ["按需同读 data-foundation、business-process。核对客户旧工单及现场操作。联网调研读标准发布方和成熟产品原文，记录采用位置和适用条件。"],
+      "checks": ["按实际工厂范围核对数据权威、工艺版本、投入产出、质量段与库存量。从成品回查原料，从问题原料正查受影响批次。"]
+    },
+    "quotation-erp": {
+      "title": "财务 ERP 制造报价",
+      "summary": "从询价、原料行情和采购计价走到报价成本、目标净售价、例外审批和销售订单。",
+      "keywords": ["财务 ERP", "制造报价", "商品报价", "采购计价", "到厂价", "目标成本", "利润率", "报价审批", "报价转单"],
+      "preference_keywords": ["财务ERP", "报价", "目标成本", "原材料"],
+      "sections": [{"page":"quotation-erp-design.md","title":"财务 ERP 报价设计","path":[]}],
+      "tools": ["同读 data-foundation 与 business-process。在 template/quotation-review.html 上方点选报价步骤，核对下方同步选中的主要记录、输入、产出和关联字段。例外审批可展开到各岗待办。"],
+      "checks": ["复算到厂价、报价成本和折后利润率，走查标准、边界、硬底线、逐级审批、代理、退回补证、改版重审、发出与转单去重。核对受审版本、轮次、任务与日志。点泳道步骤进入办理详情，点三维方块在块旁查字段和关联。转动画布后检查说明指回同一块，关闭或返回后核对上下选择。"]
     },
     "system-design": {
       "title": "系统设计（需求 → 模块范围 → 架构 → 系统设计页）",
@@ -49,6 +95,7 @@
       "sections": [
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","成熟系统与界面取证"]},
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","架构视图与部署"]},
+        {"page":"system-design.html","title":"系统设计规范","path":["核心规则","默认初始账号"]},
         {"page":"system-design.html","title":"系统设计规范","path":["核心规则","业务逻辑与结果"]},
         {
           "page": "system-design.html",
@@ -169,7 +216,7 @@
       ],
       "tools": [
         "商业项目的 scope 由 System 调 Crawl 真实搜索，两份 PDF 同批。design 由 System 主持，Dev 和 Design 协作四份 HTML。第二批确认后 Design 带用户走 demo，第三次确认后再生成四份基线文件。见 WORKFLOW.md 商业项目。",
-        "范围与页面尚需推导时同读 business-discovery。各阶段和分端产物按 WORKFLOW.md 及系统设计规范的平台矩阵和输出契约。",
+        "范围与页面尚需推导时同读 business-discovery。数据架构与追溯读 data-foundation，跨岗流程和分支读 business-process，制造项目同读 manufacturing。System 确认业务、数据、框架与界面功能，产品实现交 Luz-Dev。各阶段按 WORKFLOW.md 及系统设计规范的输出契约。",
         "先读 ../Luz-Design/references/component-reuse.md；System 合同用 ui_requirements.py 检查，新前端由 Design 用 frontend.py init/seal/review/check 核实证据，已登记的旧包按原合同检查。",
         "System 定义已确认的页面、动作、权限、数据、状态和组件能力。Design 优先沿用现有框架和成熟组件，本地缺口交 Crawl 查官方来源。布局与业务连接按需实现，复杂控件确需自研时记录来源、理由和针对性验证。用户限定来源或变更超出已确认范围时先征得确认，显式 source-locked 遵守约定的可改内容。",
         "建会话：`py -X utf8 scripts/new_session.py --name \"<名称>\" --modes system --system-name \"<系统名>\" --modules \"<模块1>,<模块2>\"`（有现场设备用 `--modes system,hardware`）；生成 BRIEF、模块确认页 `raw/01-system/01-module-intake.html` 与本卡，模块由人批准后才往下做",

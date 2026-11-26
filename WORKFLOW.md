@@ -22,6 +22,7 @@ Project 的 `workflow = commercial-v1` 启用下表。先取本阶段的 context
 | 小程序 | 从扫码、分享或已有入口办理业务，查页面栈、身份、授权拒绝、返回与中断恢复 | 涉及支付或订阅时补对应授权、结果回查 |
 | App | 目标系统、账户、权限弹窗、前后台切换与弱网恢复 | 相机、定位、推送和离线写入按实际任务与设备验证 |
 | ERP | 业务单据、审批、组织权限和跨部门交接 | 涉及过账或财务时确认口径、冲销与对账 |
+| 制造 | 按真实工单核对计划、工艺版本、领退料、报工、检验、隔离、入库和关单 | 按生产模式与现场配置选择批次追溯、委外、设备和质量分支。读 `manufacturing` 卡 |
 | WMS | 入库、库位、库存变化和出库，核实计量和操作角色 | 批次、效期、条码或手持终端按仓库实际启用 |
 | 智能体 | 任务成功条件、允许的工具和数据、权限、失败及用户接管 | 有写操作核对确认与审计，有知识检索核对来源和访问范围 |
 | 运营系统 | 运营对象、活动规则、名单、执行结果与角色 | 有触达、权益或资金时检查同意、去重、撤回和核销 |
@@ -33,7 +34,8 @@ Project 的 `workflow = commercial-v1` 启用下表。先取本阶段的 context
 ```text
 D:\Codes\Luz-System\
   SKILL.md  WORKFLOW.md  README.md
-  references\    十一份规范页、cards.json（规则卡）、templates.txt（会话模板）、handoff.md 与 handoff.schema.json、hardware\（硬件知识）
+  references\    规范页、cards.json（规则卡）、templates.txt（会话模板）、handoff.md 与 handoff.schema.json、hardware\（硬件知识）
+  template\      数据底座 3D 和业务泳道的可复用 HTML 组件
   experience\    notes.json、sources.json、patterns.json、catalog.md；hardware\ 是硬件经验库
   scripts\       规则卡、会话、发布、校验、经验、硬件生成与导出、测试
   examples\      硬件方案示例 unmanned-gym.plan.json
@@ -51,6 +53,7 @@ E:\Skill输出\Luz-System\NNN-名称\
 | 产物 | 模板编号 | 绑定位置与生成器 |
 |---|---|---|
 | 系统架构页、系统设计页 | `system-architecture`、`system-design` | 阶段原稿和汇总页各选一次；从 Luz-Design `templates/documents/reading/` 的同名模板起稿，`publish.py` 核对模板外壳，正文不另写样式或脚本 |
+| 数据底座与业务逻辑泳道 | [上下联动报价评审](template/quotation-review.html)、[数据底座 3D](template/data-foundation.html)、[业务流程画布](template/business-process.html) | 按[配置方式](references/data-and-process-design.md#复用组件)替换业务模型并合并。在[财务 ERP 报价](references/quotation-erp-design.md)中依次走查标准放行、两级审核、退回和终止，从待办反查数据，从对象反查各岗操作。 |
 | 硬件方案页 | `hardware-plan` | `raw/04-hardware/hardware-plan.html` 和汇总页各选一次；`hw_build.py` 用 Luz-Design 的 `references/hardware-plan.template.html` 与 `references/md-type.css` 生成 |
 | 硬件选型清单 | `xlsx` | 选在 `硬件选型清单.xlsx`（项目任务选在 docs 里的目标文件）；`hw_export.py` 调用 Luz-Design 的 `make_xlsx.py` |
 | 完整 UI 包 | 组件复用包 `ui-component-output`；可运行前端包 `frontend-app-task`、`frontend-web-workspace`、`frontend-existing` | 选在 `<阶段>-source.zip`，汇总页另选 `reading-html`；Luz-Design 的 `ui_package.py check` 报出包的类型，`publish.py` 按它核对，未登记的类型拒绝 |
@@ -92,6 +95,7 @@ py -X utf8 scripts/new_session.py --name "<名称>" --modes system --system-name
 
 - 每个页面写交互契约：`data-entry`、`data-goal`、`data-primary-action`、`data-exit`、`data-states`；动作写 `data-feedback`，破坏性动作写 `data-confirm` 或 `data-undo`；对象写 `data-lifecycle`，状态写 `data-transitions`，流程写 `data-success`。`py -X utf8 scripts/check_interaction.py "<会话>"` 对缺项、孤岛页面和重复入口报错。
 - 按[架构视图与部署](references/system-design.html#architecture-views)写系统边界、运行单元、责任数据、通信、部署和恢复。在[业务逻辑与结果](references/system-design.html#business-logic)的代表路径上复核权限、事务、事件、终点、失败与对账。
+- 需要单独确认数据来源、对象关系和追溯时，按[数据底座](references/data-and-process-design.md#数据底座)补逻辑视图。需要单独确认跨岗流程时，按[业务流程](references/data-and-process-design.md#业务流程)画主线与异常。两页关联同一批功能与对象编号，复用现有架构和详细设计的业务定义。评审通过后，按当前会话或项目约定登记已确认版本。
 - 用户要求的功能引用 REQ 编号；推断的功能至少引用两条调研记录，确认前保持未确认。
 - 有智能体时写“智能体运行时与底座”；有平台配置台时写对应的清单项，并读对应规则卡。
 - 有界面时同时交入口表 `entrances.json`：`py -X utf8 scripts/entrances_check.py <entrances.json> [--features features.json]`，格式见 `py -X utf8 scripts/entrances_check.py --schema`。
@@ -101,7 +105,7 @@ py -X utf8 scripts/new_session.py --name "<名称>" --modes system --system-name
 
 ## 系统设计
 
-架构批准后写 `raw/01-system/04-system-design.html`：按 system-design.html 的网页合同，界面逐层按 ui-standards.html 和各端规范页的同名层，保留追溯关系。停下等批准。
+架构批准后写 `raw/01-system/04-system-design.html`。按 system-design.html 的网页合同逐模块展开规则、数据与交互。用真实岗位入口，将业务泳道上的人工步骤映射到页面路径及每页内容，界面逐层按 ui-standards.html 和各端规则，保留追溯关系。交本阶段确认。
 
 ## 视觉与原型
 

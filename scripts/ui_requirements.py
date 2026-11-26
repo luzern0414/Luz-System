@@ -289,12 +289,58 @@ def module_detail_errors(data, groups):
     return errors
 
 
-def tab_navigation_errors(data, groups):
+def tab_feature_errors(pages, tabs, scopes, features, require_inventory):
+    """Compare what users can see with the declared home of each business function."""
+    roots = sorted(set(tabs.values()))
+    errors, owners = [], {}
+    declared_scopes = {scopes[root] for root in roots if 'tab_feature_ids' in pages[root]}
+    for root in roots:
+        listed = pages[root].get('tab_feature_ids')
+        if not isinstance(listed, list):
+            if require_inventory or scopes[root] in declared_scopes:
+                errors.append(f'{root}: tab_feature_ids must list the functions owned by this tab')
+            continue
+        for feature in listed:
+            if not text(feature) or feature not in features:
+                errors.append(f'{root}: unknown feature in tab_feature_ids')
+                continue
+            key = (scopes[root], feature)
+            if key in owners:
+                errors.append(f'{root}: {feature} already assigned to tab {owners[key]}')
+            owners[key] = root
+
+    for pid, root in tabs.items():
+        if pid != root and 'tab_feature_ids' in pages[pid]:
+            errors.append(f'{pid}: only a tab root declares tab_feature_ids')
+        listed = pages[pid].get('feature_ids')
+        if not isinstance(listed, list):
+            continue
+        for feature in listed:
+            if not text(feature) or feature not in features:
+                continue
+            key = (scopes[pid], feature)
+            if scopes[pid] in declared_scopes:
+                owner = owners.get(key)
+            else:
+                # Older contracts still reveal a shared feature even without an inventory.
+                owner = owners.setdefault(key, root)
+            if owner != root:
+                reason = f'belongs to tab {owner}' if owner else 'has no declared tab owner'
+                errors.append(f'{pid}: {feature} {reason}; cannot display it in tab {root}')
+    return errors
+
+
+def tab_navigation_errors(data, groups, *, require_inventory=False):
     """Check explicitly declared tab roots and keep each role's task in one tab."""
     pages = groups['pages']
     scopes = {pid: page.get('entry_scope', 'default') for pid, page in pages.items()}
-    tab_scopes = {scopes[pid] for pid, page in pages.items() if 'tab_root_id' in page and text(scopes[pid])}
-    if not tab_scopes:
+    tab_fields = ('tab_root_id', 'tab_feature_ids', 'parent_tab_id')
+    tab_scopes = {scopes[pid] for pid, page in pages.items()
+                  if text(scopes[pid]) and any(field in page for field in tab_fields)}
+    entries = data.get('entries')
+    entries = [row for row in entries if isinstance(row, dict)] if isinstance(entries, list) else []
+    nav_entries = [row for row in entries if row.get('source_kind') == 'tab-navigation']
+    if not tab_scopes and not nav_entries:
         return []
     errors, tabs = [], {}
     for pid, page in pages.items():
@@ -309,19 +355,40 @@ def tab_navigation_errors(data, groups):
         if root == pid and page.get('parent_page_id') is not None:
             errors.append(f'{pid}: tab root must not have a parent_page_id')
 
-    entries = data.get('entries')
-    if not isinstance(entries, list):
-        entries = []
-    independent_entries = {
-        row['page_id'] for row in entries
-        if isinstance(row, dict) and 'source_action_id' not in row and text(row.get('page_id'))
-    }
+    independent_entries = {row['page_id'] for row in entries
+                           if 'source_action_id' not in row and text(row.get('page_id'))}
+    nav_roots = set()
+    for row in nav_entries:
+        pid = row.get('page_id')
+        if not text(pid) or tabs.get(pid) != pid or 'source_action_id' in row:
+            errors.append(f"{row.get('id')}: tab-navigation must select a tab root without a source_action_id")
+        else:
+            nav_roots.add(pid)
+    errors.extend(tab_feature_errors(pages, tabs, scopes, groups['features'], require_inventory))
+    parent_tabs = {}
     for pid, root in tabs.items():
+        if 'parent_tab_id' in pages[pid]:
+            outer = pages[pid]['parent_tab_id']
+            if pid != root or not text(outer) or tabs.get(outer) != outer or scopes[outer] != scopes[pid]:
+                errors.append(f'{pid}: parent_tab_id must join tab roots in the same entry_scope')
+            else:
+                parent_tabs[pid] = outer
         parent = pages[pid].get('parent_page_id')
         if text(parent) and parent in tabs and tabs[parent] != root:
             errors.append(f'{pid}: parent_page_id crosses tab roots')
         if pid == root and pid not in independent_entries:
             errors.append(f'{pid}: tab root needs an independent entry')
+        elif pid == root and (require_inventory or 'tab_feature_ids' in pages[pid]) and pid not in nav_roots:
+            errors.append(f'{pid}: tab root needs an explicit tab-navigation entry')
+
+    for root in parent_tabs:
+        chain = set()
+        current = root
+        while current in parent_tabs and current not in chain:
+            chain.add(current)
+            current = parent_tabs[current]
+        if current in chain:
+            errors.append(f'{root}: parent_tab_id cycle')
 
     for aid, action in groups['actions'].items():
         page, target = action.get('page_id'), action.get('target_page_id')
@@ -475,7 +542,11 @@ def entry_view(data, entry_id):
         'entry_scope': pages[first].get('entry_scope', 'default'), 'landing_page': first,
         'page_count': len(screens), 'pages': screens, 'paths': branches}
     if 'tab_root_id' in pages[first]:
-        result['tab_root_id'] = pages[first]['tab_root_id']
+        root = pages[first]['tab_root_id']
+        result['tab_root_id'] = root
+        for field in ('tab_feature_ids', 'parent_tab_id'):
+            if field in pages[root]:
+                result[field] = pages[root][field]
     return result
 
 
@@ -514,7 +585,7 @@ def module_view(data, module_id):
     }
 
 
-def validate(data, *, require_page_structure=False, require_module_details=False):
+def validate(data, *, require_page_structure=False, require_module_details=False, require_tab_inventory=None):
     errors = []
     if not isinstance(data, dict):
         return ['UI requirements must be an object']
@@ -666,24 +737,27 @@ def validate(data, *, require_page_structure=False, require_module_details=False
         errors.extend(page_structure_errors(data, groups))
     if data.get('page_structure_version') == 2:
         errors.extend(module_detail_errors(data, groups))
-        errors.extend(tab_navigation_errors(data, groups))
+        inventory_needed = require_module_details if require_tab_inventory is None else require_tab_inventory
+        errors.extend(tab_navigation_errors(data, groups, require_inventory=inventory_needed))
         errors.extend(entry_errors(data, groups))
         for pid, page in groups['pages'].items():
             if not text(page.get('title')):
                 errors.append(f'{pid}: title must name this screen in the entrance path')
     elif require_module_details:
         errors.append('page_structure_version 2 is required for module details')
-    if data.get('page_structure_version') != 2 and any('tab_root_id' in page for page in groups['pages'].values()):
+    if data.get('page_structure_version') != 2 and any(
+            field in page for page in groups['pages'].values() for field in ('tab_root_id', 'tab_feature_ids', 'parent_tab_id')):
         errors.append('page_structure_version 2 is required to declare tab roots')
     return list(dict.fromkeys(errors))
 
 
-def check(path, *, require_page_structure=False, require_module_details=False, module_id=None, entry_id=None):
+def check(path, *, require_page_structure=False, require_module_details=False, require_tab_inventory=False, module_id=None, entry_id=None):
     path = Path(path).resolve()
     content = path.read_bytes()
     data = json.loads(content.decode('utf-8-sig'))
     errors = validate(data, require_page_structure=require_page_structure,
-                      require_module_details=require_module_details or module_id is not None or entry_id is not None)
+                      require_module_details=require_module_details or module_id is not None or entry_id is not None,
+                      require_tab_inventory=require_tab_inventory or require_module_details)
     if errors:
         raise ValueError('; '.join(errors))
     report = {'schema': data['schema'], 'path': str(path), 'sha256': hashlib.sha256(content).hexdigest(),

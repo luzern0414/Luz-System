@@ -1,0 +1,2798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价流程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234c60b8' d='m16 3 13 7-13 7-13-7zm-13 13 13 7 13-7v4l-13 7-13-7z'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light; background: #fff; color: #18243a; font: 15px/1.5 system-ui,"Microsoft YaHei",sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 64px, 1536px); margin: 24px auto; }
+  h1 { margin: 0 0 12px; font-size: clamp(23px, 2.4vw, 32px); line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 700px) { main { width: calc(100% - 28px); margin-block: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="page-title">报价流程</h1>
+  <luz-business-process data-deep-links data-stacked model-id="process-data"></luz-business-process>
+  <noscript><p>启用 JavaScript 后可操作流程画布。</p></noscript>
+</main>
+
+<template id="process-ui">
+<style>
+  :host {
+    display: block;
+    min-width: 0;
+    container-type: inline-size;
+    color: #18243a;
+    font: 15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --muted: #526178;
+    --line: #dde3ed;
+    --accent: #304faf;
+    --alternate: #9a4e31;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  button, select { color: inherit; font: inherit; }
+  button, select {
+    min-height: 36px;
+    padding: 5px 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { background: #f5f7fc; border-color: #9cadd4; }
+  button[aria-pressed="true"] { background: #edf2ff; border-color: #aebde8; color: #2b4291; font-weight: 650; }
+  button:focus-visible, select:focus-visible, a:focus-visible, strong:focus-visible, .viewport:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  p { margin: 0; }
+  .topline, .scope, .tools, .legend { display: flex; align-items: center; flex-wrap: wrap; }
+  .topline { gap: 10px 18px; justify-content: space-between; margin-block: 10px; }
+  .scope, .tools, .legend { gap: 6px; }
+  .scope button, .tools, .legend, .meta { font-size: 14px; }
+  .meta { color: var(--muted); }
+  .meta a { margin-left: 14px; }
+  .component { display: grid; grid-template-columns: minmax(0, 1fr) minmax(304px, 32%); grid-template-rows: max-content 1fr; grid-template-areas: "map detail" "linked detail"; gap: 14px; align-items: start; }
+  .map { grid-area: map; }
+  .detail { grid-area: detail; }
+  .linked { grid-area: linked; }
+  .state-change { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 7px 0 11px; font-size: 14px; color: #526178; }
+  .state-change b { border-radius: 5px; padding: 2px 7px; background: #edf2ff; color: #304682; }
+  .decision-set { list-style: none; padding: 0; margin: 10px 0 0; }
+  .decision-set li { border-left: 3px solid #c0cdf0; background: #f6f8fd; margin-top: 5px; padding: 5px 9px; }
+  .decision-set li b { margin-right: 7px; }
+  .decision-set .review { border-color: #ca8b44; background: #fff8ef; }
+  .decision-set .stop { border-color: #bc7382; background: #fbf3f4; }
+  .evidence { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .evidence summary { cursor: pointer; font-weight: 650; color: #344c82; }
+  .linked-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .handoffs { display: grid; gap: 5px; }
+  .handoffs button { width: 100%; text-align: left; line-height: 1.4; }
+  .compact-views, .step-list { display: none; }
+  .step-list { margin: 0; padding: 4px 8px; list-style: none; max-height: 330px; overflow: auto; }
+  .step-list button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 3px 0; text-align: left; }
+  .step-list small { color: var(--muted); }
+  .trial { margin-top: 12px; border: 1px solid #d6dfef; border-radius: 8px; padding: 10px; background: #f8faff; }
+  .trial-inputs { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .trial label { flex: 1 1 105px; font-size: 14px; color: var(--muted); }
+  .trial input { width: 100%; display: block; margin-top: 3px; padding: 6px 9px; background: white; color: inherit; border: 1px solid #bfcbe1; border-radius: 12px; font: inherit; }
+  .trial p { margin-block: 9px; font-variant-numeric: tabular-nums; }
+  .trial button { width: 100%; color: #2b4291; border-color: #b7c6e8; }
+  .trial button:disabled { color: #536077; background: #eff2f7; cursor: default; }
+  .map, .detail, .linked { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .map { align-self: start; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .toolbar label { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  .tools [aria-label^="放大"], .tools [aria-label^="缩小"] { min-width: 36px; display: inline-grid; place-items: center; }
+  output { min-width: 47px; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .viewport {
+    position: relative;
+    min-height: 280px;
+    height: var(--map-height, clamp(390px, 48vh, 520px));
+    overflow: auto;
+    background: #f8fafe;
+    cursor: grab;
+  }
+  .viewport:focus-visible { outline-offset: -2px; }
+  .viewport[data-dragging] { cursor: grabbing; user-select: none; }
+  .sheet { position: relative; margin-inline: auto; overflow: hidden; }
+  .diagram { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+  .lane, .phase, .node, .edges { position: absolute; }
+  .lane {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-left: 14px;
+    border-bottom: 1px solid #e2e8f2;
+    background: #f8fafe;
+  }
+  .lane:nth-child(2n) { background: #f2f5fb; }
+  .lane strong, .lane span { display: block; font-size: 14px; }
+  .lane span { color: var(--muted); }
+  .phase {
+    top: 0;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    color: #465771;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .edges { inset: 0; pointer-events: none; overflow: visible; }
+  .edge path { stroke-width: 1.65; stroke: #4263b8; fill: none; }
+  .edge[data-kind="branch"] path { stroke: #a65b3c; stroke-dasharray: 5 4; }
+  .edge text { font: 650 13px system-ui,"Microsoft YaHei",sans-serif; fill: #304f9e; paint-order: stroke; stroke: #f8fafe; stroke-width: 4px; stroke-linejoin: round; }
+  .edge[data-kind="branch"] text { fill: #874223; }
+  .node {
+    display: grid;
+    place-content: center;
+    gap: 3px;
+    padding: 3px 4px;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+    border-color: #aebddd;
+  }
+  .node small { font-size: 13px; color: #526178; font-weight: 400; }
+  .node[data-kind="branch"] { border-color: #c99882; color: #813f25; }
+  .node[aria-pressed="true"] { border-color: #3655aa; background: #e9efff; }
+  .node[data-kind="branch"][aria-pressed="true"] { border-color: #a05236; background: #fdf0e8; }
+  .node[data-related] { outline: 2px dashed #526bb1; outline-offset: 3px; }
+  .step-list [data-related] { border-left:3px solid #617cb4; }
+  [data-step][data-preview] { box-shadow:0 0 0 3px #8da7d9; }
+  #object-context { color:#354e7b; }
+  .legend { min-height: 40px; gap: 18px; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--muted); }
+  .line-key { display: inline-block; width: 23px; margin-right: 7px; vertical-align: .23em; border-top: 2px solid #4263b8; }
+  .line-key.branch { border-color: #a65b3c; border-top-style: dashed; }
+  .detail { align-self: start; background: #fff; padding: 14px; }
+  .detail strong { display: block; font-size: 17px; }
+  .detail dl { margin: 10px 0 0; }
+  .detail dt { margin-top: 10px; color: var(--muted); font-size: 14px; font-weight: 650; }
+  .detail dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+  .detail dd a { display: inline-block; margin-right: 8px; }
+  .linked-head, .linked-backlinks { padding: 7px 10px; font-size: 14px; }
+  .linked-head { border-bottom: 1px solid var(--line); color: var(--muted); }
+  .linked-frame { display: block; border: 0; width: 100%; height: 302px; }
+  .linked-backlinks { border-top: 1px solid var(--line); }
+  .linked-backlinks p { margin-bottom: 5px; }
+  .linked-backlinks a { margin-left: 8px; }
+  .next { display: flex; gap: 6px; flex-wrap: wrap; }
+  .next button { font-size: 14px; text-align: left; }
+  .exception { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 9px; }
+  .exception summary { cursor: pointer; color: #803e20; font-weight: 650; }
+  .exception p { margin-top: 7px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  @container (max-width: 795px) {
+    .component { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "detail" "linked"; }
+  }
+  @container (min-width: 796px) and (max-width: 1130px) {
+    .component { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "map map" "detail linked"; }
+  }
+  @container (min-width: 796px) {
+    :host([data-stacked]) .component { grid-template: "map detail" auto / minmax(0, 1fr) minmax(302px, 32%); }
+    :host([data-stacked]) .detail { max-height: min(485px, 62vh); overflow: auto; scrollbar-gutter: stable; }
+    :host([data-stacked]) .viewport { height: min(var(--map-height, 400px), 385px); }
+  }
+  @container (max-width: 795px) {
+    :host([data-stacked]) .component { grid-template-areas: "map" "detail"; }
+    :host([data-stacked]) .detail { max-height: 350px; overflow: auto; }
+  }
+  @container (max-width: 600px) {
+    .compact-views { display: flex; gap: 4px; }
+    .map[data-compact="list"] .viewport, .map[data-compact="list"] .legend, .map[data-compact="list"] .view-tools { display: none; }
+    .map[data-compact="list"] .step-list { display: block; }
+    .viewport { height: min(var(--map-height, 380px), 380px); }
+    button, select { min-height: 44px; }
+  }
+  :host([data-stacked]) { border:1px solid var(--line); border-radius:12px; background:#fff; overflow:clip; }
+  :host([data-stacked]) .topline { margin:0; padding:9px 15px; }
+  :host([data-stacked]) .component { display:block; }
+  :host([data-stacked]) .map { border:0; border-radius:0; }
+  :host([data-stacked]) .viewport { height:clamp(300px,39vh,386px); }
+  :host([data-stacked]) .detail { padding:14px 18px 20px; max-height:none; overflow:visible; border:0; border-radius:0; }
+  :host([data-stacked]) .detail dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:7px 20px; }
+  :host([data-stacked]) .detail dt, :host([data-stacked]) .detail dd { margin:0; }
+  :host([data-stacked]) .handoffs { display:flex; flex-wrap:wrap; }
+  :host([data-stacked]) .handoffs button { width:auto; }
+  :host([data-stacked]) .trial { max-width:760px; }
+  .depth-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px 12px; padding:7px 15px; border-block:1px solid var(--line); background:#f5f7fb; }
+  .depth-bar span { color:#465972; font-size:14px; }
+  .depth-bar button { border-color:#b6c4e2; color:#304a93; font-size:14px; }
+  :host([data-stacked]) .detail[popover] { position:fixed; inset:auto; margin:0; width:min(560px,calc(100vw - 24px)); max-height:min(65dvh,580px); overflow:auto; overscroll-behavior:contain; padding:0 17px 16px; border:1px solid #a9b9d7; border-radius:12px; box-shadow:0 12px 44px #243b6638; z-index:20; }
+  .popup-head { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; }
+  :host([data-stacked]) .popup-head { position:sticky; top:0; z-index:1; padding:10px 0; border-bottom:1px solid var(--line); }
+  .popup-close { width:36px; height:36px; flex:none; padding:0; border:0; color:#465b78; font:22px/1 system-ui,sans-serif; }
+  .node[aria-pressed="true"] { box-shadow:0 0 0 2px #4e66a9; }
+  @container (max-width:600px) {
+    :host([data-stacked]) .detail dl { display:block; }
+    .popup-close { width:44px; height:44px; }
+    :host([data-stacked]) .detail dt { margin-top:10px; }
+    :host([data-stacked]) .detail dd { margin-top:2px; }
+  }
+  :host([data-review]) { --line:var(--review-line); --accent:var(--review-accent); --muted:var(--review-muted); color:var(--review-ink); font-family:var(--review-font); border-radius:14px; overflow:visible; }
+  :host([data-review]) .map { border-radius:0 0 13px 13px; }
+  :host([data-review]) :is(a,button) { text-decoration:none; }
+  .review-header .scope { margin-inline-start:auto; }
+  .review-header .compact-views { margin-inline-start:auto; }
+  .review-header .compact-views button { border:0; border-radius:7px; background:var(--review-hover); color:var(--review-accent); }
+  .review-header .compact-views button[aria-pressed=true] { background:var(--review-current); }
+  .review-header .compact-views svg { display:block; width:17px; height:17px; }
+  .flow-options label { display:grid; gap:5px; color:var(--review-muted); }
+  .flow-options select { width:100%; min-width:0; border:1px solid var(--review-line); border-radius:9px; padding-inline:8px; }
+  .flow-options .view-tools { gap:4px; }
+  :host([data-review]) .viewport { min-height:0; height:var(--map-height,318px); background:var(--review-paper); }
+  :host([data-review]) .lane { padding-left:12px; background:var(--review-paper); border-bottom:1px solid var(--review-grid); }
+  :host([data-review]) .lane:nth-child(2n) { background:var(--review-panel); }
+  :host([data-review]) .lane strong { color:var(--review-ink); font-size:13px; font-weight:650; }
+  :host([data-review]) .phase { color:var(--review-muted); font-weight:560; font-size:13px; border-bottom:1px solid var(--review-line); }
+  :host([data-review]) .phase::before { content:""; position:absolute; inset:12px auto 12px 0; width:1px; background:var(--review-line); }
+  .lane-rail { position:absolute; inset:0 auto 0 0; border-right:1px solid var(--review-line); pointer-events:none; }
+  :host([data-review]) .node { border:1px solid var(--review-edge); min-height:0; border-radius:8px; padding:0 4px; display:flex; align-items:center; justify-content:center; gap:4px; color:var(--review-ink); background:var(--review-paper); font-size:13px; font-weight:630; }
+  :host([data-review]) .node strong { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  :host([data-review]) .node:hover { color:var(--review-press); background:var(--review-hover); }
+  :host([data-review]) .node[data-kind=branch] { color:var(--review-warning); border-style:dashed; background:var(--review-warn-bg); }
+  :host([data-review]) .node[aria-pressed=true] { border-color:var(--review-accent); color:var(--review-paper); background:var(--review-accent); }
+  :host([data-review]) .node[data-related] { outline-color:var(--review-signal); }
+  :host([data-review]) [data-step][data-preview] { box-shadow:0 0 0 3px var(--review-edge); }
+  .review-gate-shape { width:9px; height:9px; border:1.4px solid currentColor; border-radius:2px; transform:rotate(45deg); flex:none; }
+  .gate-stop { position:absolute; padding:0 6px; min-height:0; border:0; border-radius:7px; color:var(--review-stop); background:var(--review-stop-bg); font-size:12px; font-weight:650; white-space:nowrap; }
+  .gate-stop:hover { color:var(--review-stop); background:var(--review-stop-bg); text-decoration:underline; }
+  :host([data-review]) .edge path { stroke:var(--review-signal); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  :host([data-review]) .edge[data-kind=branch] path { stroke:var(--review-warning); stroke-dasharray:4 4; }
+  :host([data-review]) .edge text { fill:var(--review-accent); stroke:var(--review-paper); stroke-width:5px; font-size:12px; font-weight:650; }
+  :host([data-review]) .edge[data-kind=branch] text { fill:var(--review-warning); }
+  :host([data-business]) .lane small, :host([data-business]) .node small {
+    color:var(--review-muted); font-size:12px; font-weight:450; white-space:nowrap;
+  }
+  :host([data-business]) .lane[data-current] { background:var(--review-hover); }
+  :host([data-business]) .node { flex-direction:column; gap:0; padding-inline:8px; }
+  :host([data-business]) .node strong { max-width:100%; white-space:nowrap; }
+  :host([data-business]) .node[aria-pressed=true] small { color:var(--review-paper); }
+  :host([data-business]) .node[aria-pressed=true],
+  :host([data-business]) [data-step][data-preview] { box-shadow:none; }
+  :host([data-business]) .node[data-related] { outline:none; }
+  :host([data-business]) [data-related]::before, :host([data-business]) [data-preview]::before {
+    content:""; position:absolute; inset:7px auto auto 7px; width:5px; height:5px; border-radius:50%; background:currentColor;
+  }
+  :host([data-business]) [data-step]:focus-visible { outline:none; }
+  :host([data-business]) [data-step]:focus-visible::after {
+    content:""; width:5px; height:5px; background:currentColor; border-radius:50%; position:absolute; inset:6px 6px auto auto;
+  }
+  :host([data-business]) .step-list button { position:relative; }
+  :host([data-business]) .step-list small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  :host([data-business]) .edge path { stroke:var(--review-edge); }
+  :host([data-business]) .edge[data-current] path { stroke:var(--review-signal); }
+  .gate-stop-edge { stroke:var(--review-stop); stroke-width:1.5; stroke-dasharray:3 3; fill:none; }
+  .flow-join circle { fill:var(--review-signal); stroke:var(--review-paper); stroke-width:1.5; }
+  .flow-join text { font:650 12px/1 var(--review-font); fill:var(--review-signal); paint-order:stroke; stroke:var(--review-paper); stroke-width:4px; }
+  :host([data-review]) .legend { position:absolute; width:1px; height:1px; min-height:0; clip-path:inset(50%); overflow:hidden; padding:0; white-space:nowrap; }
+  :host([data-review]) .depth-bar { padding:0; border:0; background:transparent; }
+  :host([data-review]) .map .toolbar { display:none; }
+  :host([data-review]) .state-change { color:var(--review-muted); }
+  :host([data-review]) .state-change b { color:var(--review-accent); background:var(--review-hover); }
+  :host([data-review]) .detail :is(a,summary) { color:var(--review-accent); }
+  :host([data-review]) .detail .data-ref { display:inline-block; padding:5px 8px; margin:0 4px 4px 0; border-radius:6px; background:var(--review-hover); line-height:1.35; }
+  :host([data-review]) .detail .data-ref:hover { background:var(--review-current); }
+  :host([data-review]) .handoffs button { border:0; color:var(--review-accent); background:var(--review-hover); }
+  :host([data-review]) .handoffs button:hover { background:var(--review-current); }
+  :host([data-review]) .trial { margin:0 0 14px; padding:13px; border-color:var(--review-line); background:var(--review-panel); }
+  .trial-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:12px 0 9px; font-variant-numeric:tabular-nums; }
+  .trial-metrics span,.trial-metrics b { display:block; }
+  .trial-metrics span { color:var(--review-muted); font-size:12px; }
+  .trial-metrics b { font-size:17px; font-weight:650; }
+  .trial-status { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  :host([data-review]) .trial-status p { margin:0; color:var(--review-accent); font-size:14px; font-weight:660; }
+  :host([data-review]) .trial-status button { border:0; width:auto; color:var(--review-paper); background:var(--review-accent); }
+  :host([data-review]) .trial-status button:hover { background:var(--review-press); }
+  :host([data-review]) .trial-status button:disabled { color:var(--review-muted); background:var(--review-hover); }
+  .trial[data-result=review] .trial-status p { color:var(--review-warning); }
+  .trial[data-result=stop] .trial-status p { color:var(--review-stop); }
+  @container (max-width:840px) {
+    #review-flow-head { display:grid; grid-template-columns:minmax(0,1fr) auto auto; padding:5px 9px 8px 12px; gap:4px 6px; }
+    #review-flow-head > slot { grid-area:1 / 1; }
+    #review-flow-head .scope { grid-area:2 / 1 / 3 / -1; margin:0; flex-wrap:nowrap; }
+    #review-flow-head .scope button { flex:1; min-width:0; min-height:38px; padding-inline:4px; overflow:hidden; text-overflow:ellipsis; }
+    #review-flow-head .compact-views { display:flex; grid-area:1 / 2; }
+    #review-flow-head .flow-options { grid-area:1 / 3; }
+    :host([data-review]) .step-list { margin:0; padding:3px 12px; max-height:306px; scrollbar-width:thin; }
+    :host([data-review]) .step-list li + li { border-top:1px solid var(--review-grid); }
+    :host([data-review]) .step-list button { border:0; gap:8px; min-height:44px; margin:0; border-radius:6px; padding:5px 9px 5px 11px; background:var(--review-paper); line-height:1.3; }
+    :host([data-review]) .step-list button[aria-pressed=true] { color:var(--review-accent); background:var(--review-current); }
+    :host([data-review]) .step-list small { color:var(--review-muted); font-size:12px; white-space:nowrap; }
+    :host([data-review]) .step-list .row-target { font-size:14px; display:flex; align-items:center; gap:8px; font-weight:640; }
+    .flow-list-marker { width:7px; height:7px; flex:none; border:1px solid var(--review-signal); border-radius:50%; }
+    .flow-list-marker[data-kind=branch] { border-color:var(--review-warning); border-radius:2px; }
+    .flow-list-marker[data-kind=gate] { border-radius:1px; transform:rotate(45deg); }
+    :host([data-review]) .trial-status { align-items:flex-start; flex-direction:column; }
+  }
+  @container (601px <= width <= 840px) {
+    :host([data-review]) .map[data-compact=list] .viewport { display:none; }
+    :host([data-review]) .map[data-compact=list] .step-list { display:block; }
+  }
+</style>
+<slot name="heading"></slot>
+<div id="review-flow-head" class="review-header" hidden>
+  <details id="flow-options" class="review-menu flow-options">
+    <summary aria-label="流程工具" title="流程工具"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.45"/><circle cx="10" cy="10" r="1.45"/><circle cx="16" cy="10" r="1.45"/></svg></summary>
+    <div class="review-menu-panel"></div>
+  </details>
+</div>
+<div class="topline">
+  <nav id="routes" class="scope" aria-label="流程分支"></nav>
+  <div class="meta"><span id="example"></span><a id="peer" hidden></a></div>
+</div>
+<div class="component">
+  <section class="map" aria-label="业务流程画布" data-compact="list">
+    <nav class="depth-bar" id="flow-depth" aria-label="流程层级" hidden>
+      <span id="flow-path"></span><button type="button" id="flow-drill"></button>
+    </nav>
+    <div class="toolbar">
+      <div class="compact-views" role="group" aria-label="流程显示方式">
+        <button type="button" data-compact-mode="list" aria-pressed="true">步骤清单</button>
+        <button type="button" data-compact-mode="map" aria-pressed="false">泳道图</button>
+      </div>
+      <div class="tools view-tools" role="group" aria-label="画布视图">
+        <button type="button" data-view="out" aria-label="缩小画布"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <output id="zoom" aria-label="画布缩放"></output>
+        <button type="button" data-view="in" aria-label="放大画布"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button type="button" data-view="fit">适配</button>
+      </div>
+      <label id="step-picker">跳到步骤<select id="step-select"></select></label>
+    </div>
+    <ol id="step-list" class="step-list" aria-label="各岗位办理顺序"></ol>
+    <div class="viewport" id="viewport" tabindex="0" role="region" aria-label="可滚动的岗位泳道图">
+      <div class="sheet" id="sheet">
+        <div class="diagram" id="diagram">
+          <div id="bands" aria-hidden="true"></div>
+          <svg class="edges" id="edges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="main-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#4263b8"/></marker>
+              <marker id="branch-arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a65b3c"/></marker>
+            </defs>
+          </svg>
+          <div id="nodes"></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend" aria-label="流程图例">
+      <span><i class="line-key" aria-hidden="true"></i>主线</span>
+      <span><i class="line-key branch" aria-hidden="true"></i>异常与恢复</span>
+      <span id="object-context" role="status" hidden></span>
+    </div>
+  </section>
+  <section class="detail" aria-labelledby="detail-name">
+      <div class="popup-head"><strong id="detail-name" tabindex="-1"></strong><button type="button" class="popup-close" id="close-step" aria-label="关闭步骤详情" hidden>×</button></div>
+      <div id="detail"></div>
+  </section>
+    <section id="linked" class="linked" aria-label="步骤与数据联动" hidden>
+      <div id="linked-name" class="linked-head" tabindex="-1">步骤关联数据</div>
+      <iframe id="linked-frame" class="linked-frame" title="当前步骤的三维数据图"></iframe>
+      <div id="linked-backlinks" class="linked-backlinks" hidden>
+        <p><strong id="linked-object" role="status"></strong><a id="linked-record">查看对象</a></p>
+        <div id="linked-steps" class="next"></div>
+      </div>
+    </section>
+</div>
+</template>
+<!-- review-popover:start -->
+<script>
+// Each instance belongs to one review component. Its dialog and hints share the
+// browser's top layer, even when the diagram lives in a clipped shadow root.
+function attachReviewPopover(panel, closeButton, onDismiss, signal, fallbackAnchor) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "review-dialog";
+  dialog.setAttribute("aria-labelledby", panel.getAttribute("aria-labelledby"));
+  dialog.setAttribute("closedby","any");
+  panel.before(dialog);
+  dialog.append(panel);
+  closeButton.hidden = false;
+  const title = panel.querySelector('[tabindex="-1"]');
+  title?.setAttribute("autofocus","");
+  let anchor = null, opened = false, pressedOutside = false;
+
+  function finish(restore) {
+    if (!opened) return;
+    opened = false;
+    const source = anchor;
+    anchor = null;
+    onDismiss();
+    const target = source?.isConnected && source.getClientRects().length ? source : fallbackAnchor?.();
+    if (restore) target?.focus({preventScroll:true});
+    window.dispatchEvent(new Event("luz-review-dismiss"));
+  }
+  function close(restore = false) {
+    if (!opened) return;
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+    finish(restore);
+  }
+  function show(source, resetScroll = true) {
+    if (!opened || !anchor?.isConnected) anchor = source;
+    if (!opened) {
+      window.dispatchEvent(new CustomEvent("luz-review-popup",{detail:dialog}));
+      opened = true;
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else { dialog.setAttribute("open",""); dialog.setAttribute("aria-modal","true"); }
+      title?.focus({preventScroll:true});
+    }
+    if (resetScroll) { panel.scrollTop = 0; dialog.scrollTop = 0; }
+  }
+  function outside(event) {
+    if (event.target !== dialog) return false;
+    const rect = dialog.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  }
+  closeButton.addEventListener("click", () => close(true), {signal});
+  dialog.addEventListener("cancel", e => { e.preventDefault(); close(true); }, {signal});
+  dialog.addEventListener("close", () => { if (!dialog.open) finish(true); }, {signal});
+  dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e); }, {signal});
+  dialog.addEventListener("click", e => { if (pressedOutside && outside(e)) close(true); pressedOutside = false; }, {signal});
+  window.addEventListener("luz-review-popup", e => { if (e.detail !== dialog) close(); }, {signal});
+  if (typeof dialog.showModal !== "function") document.addEventListener("keydown", e => {
+    if (opened && e.key === "Escape") { e.preventDefault(); close(true); }
+  }, {signal});
+  signal.addEventListener("abort", () => close(), {once:true});
+  return {show,close};
+}
+
+function attachReviewHints(root, describe, preview, signal) {
+  const style = document.createElement("style");
+  style.textContent = [
+    ".review-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - 28px));max-width:none;height:fit-content;max-height:84vh;max-height:min(84dvh,850px);overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid var(--review-line,#c2cbdd);border-radius:16px;color:var(--review-ink,#1b2841);background:#fff;box-shadow:0 24px 80px #16233c42}",
+    ".review-dialog:not([open]){display:none}.review-dialog::backdrop{background:rgba(20,30,49,.36)}",
+    ":host .review-dialog .detail{display:block;box-sizing:border-box;width:100%;padding:0 24px 22px;border:0;border-radius:0;max-height:none;overflow:visible;background:white;color:inherit;font-size:15px;line-height:1.6}",
+    ":host .review-dialog :is(.popup-head,.detail-head){position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #dae1ec;padding:13px 0;margin-bottom:10px}",
+    ":host .review-dialog :is(#detail-name,#detail-title){font-size:clamp(18px,2vw,23px);line-height:1.35}",
+    ".review-dialog :focus-visible,.review-tip:focus-visible{outline:2px solid #435da4;outline-offset:2px}",
+    ".review-tip{box-sizing:border-box;position:fixed;inset:auto;margin:0;width:max-content;max-width:min(320px,calc(100vw - 24px));padding:11px 14px;background:#fff;color:#223349;border:1px solid #c8d3e4;border-radius:10px;box-shadow:0 6px 24px #13213b26;z-index:12;text-align:left;white-space:normal;overflow-wrap:anywhere;font:14px/1.48 'Microsoft YaHei',system-ui,sans-serif}",
+    ".review-tip[hidden]{display:none!important}.review-tip strong,.review-tip span{display:block}.review-tip strong{font-size:15px;color:#253b6b;margin-bottom:4px}.review-tip span+span{margin-top:3px}",
+    "@media(max-width:600px){:host .review-dialog .detail{padding:0 15px 16px}.review-dialog{width:calc(100vw - 24px);border-radius:12px;max-height:86dvh}}",
+    "@media(prefers-reduced-motion:no-preference){.review-dialog[open]{animation:review-enlarge .19s cubic-bezier(.2,.7,.2,1)}@keyframes review-enlarge{from{opacity:.55;transform:scale(.965)}to{opacity:1;transform:scale(1)}}}"
+  ].join("\n");
+  root.append(style);
+  const tips = new Map();
+  let active = null, anchor = null, timer = 0, movingTip = false, pending = null;
+
+  function copy(tip, key) {
+    const [heading, ...lines] = describe(key);
+    tip.replaceChildren(...[heading,...lines.filter(Boolean)].map((value,index) => {
+      const part = document.createElement(index ? "span" : "strong");
+      part.textContent = value;
+      return part;
+    }));
+  }
+  function bind(target, key) {
+    let tip = tips.get(key);
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.hidden = true;
+      tip.className = "review-tip";
+      tip.setAttribute("role","tooltip");
+      tip.setAttribute("popover","manual");
+      tip.id = "review-hint-" + tips.size;
+      copy(tip,key);
+      root.append(tip);
+      tips.set(key,tip);
+    }
+    target.dataset.hint = key;
+    target.setAttribute("aria-describedby",tip.id);
+  }
+  function dismiss() {
+    clearTimeout(timer); pending = null;
+    if (active) {
+      const tip = tips.get(active);
+      if (tip.hidePopover && tip.matches(":popover-open")) tip.hidePopover();
+      tip.hidden = true;
+      active = null; anchor = null; movingTip = false;
+      preview?.(null);
+    }
+  }
+  function position(target, tip, point) {
+    const rect = target.getBoundingClientRect();
+    const label = target.querySelector(".sp-label-hit:not([hidden])")?.getBoundingClientRect();
+    const width = document.documentElement.clientWidth, height = window.innerHeight;
+    const box = tip.getBoundingClientRect(), gap = 5;
+    const x = point ? point.x : rect.left + rect.width / 2;
+    const bottom = point ? point.y + 9 : Math.max(rect.bottom, label?.bottom ?? rect.bottom);
+    const top = point ? point.y - 9 : Math.min(rect.top, label?.top ?? rect.top);
+    tip.style.left = Math.max(8, Math.min(width-box.width-8,x-box.width/2)) + "px";
+    const y = bottom + gap + box.height <= height - 8 ? bottom + gap : top - gap - box.height;
+    tip.style.top = Math.max(8,Math.min(height-box.height-8,y)) + "px";
+  }
+  function show(target, point) {
+    if (!target?.isConnected || !target.getClientRects().length || target.getAttribute("aria-expanded") === "true" || root.querySelector("dialog[open]")) return;
+    const key = target.dataset.hint;
+    if (active !== key) dismiss();
+    active = key; anchor = target; pending = null;
+    const tip = tips.get(key);
+    copy(tip,key); tip.hidden = false;
+    if (tip.showPopover && !tip.matches(":popover-open")) tip.showPopover();
+    position(target,tip,point);
+    preview?.(key);
+  }
+  function start(target, delay, point) {
+    clearTimeout(timer);
+    if (active === target.dataset.hint && anchor === target) return;
+    if (active) dismiss();
+    pending = target;
+    timer = setTimeout(() => show(target,point),delay);
+  }
+  function leave() {
+    clearTimeout(timer); pending = null;
+    timer = setTimeout(() => { if (!movingTip) dismiss(); },180);
+  }
+  const targetOf = e => e.target.closest?.("[data-hint]");
+  root.addEventListener("pointerover", e => {
+    if (e.pointerType === "touch" || e.buttons) return;
+    if (e.target.closest?.(".review-tip")) { movingTip = true; clearTimeout(timer); return; }
+    const target = targetOf(e);
+    if (target && !target.contains(e.relatedTarget)) start(target,180,target.hasAttribute("data-wire") ? {x:e.clientX,y:e.clientY} : null);
+  }, {signal});
+  root.addEventListener("pointerout", e => {
+    const tip = e.target.closest?.(".review-tip"), target = targetOf(e);
+    if (tip && !tip.contains(e.relatedTarget)) { movingTip = false; leave(); }
+    else if (target && !target.contains(e.relatedTarget)) leave();
+  }, {signal});
+  root.addEventListener("focusin", e => {
+    const target = targetOf(e);
+    if (target?.matches(":focus-visible") && !root.querySelector("dialog[open]")) start(target,100,null);
+  }, {signal});
+  root.addEventListener("focusout", e => { if (targetOf(e)) leave(); }, {signal});
+  root.addEventListener("pointerdown", dismiss, {signal});
+  window.addEventListener("luz-review-popup",dismiss,{signal});
+  window.addEventListener("luz-review-dismiss",dismiss,{signal});
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && (active || pending)) dismiss(); },{signal});
+  window.addEventListener("resize",dismiss,{signal});
+  document.addEventListener("scroll",() => {
+    const target = anchor || pending;
+    if (target && root.activeElement === target && target.matches(":focus-visible")) {
+      const bounds = target.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight && bounds.right > 0 && bounds.left < window.innerWidth) {
+        if (active) position(target,tips.get(active),null);
+        return;
+      }
+    }
+    dismiss();
+  },{capture:true,signal});
+  signal.addEventListener("abort",dismiss,{once:true});
+  return {bind,dismiss};
+}
+
+function attachReviewHeader(root, signal) {
+  const style = document.createElement("style");
+  style.textContent = `
+    .review-header { position:relative; z-index:7; display:flex; align-items:center; gap:12px; min-height:58px; padding:8px 15px 8px 19px; background:var(--review-paper); border-bottom:1px solid var(--review-line); border-radius:13px 13px 0 0; }
+    .review-header > slot { flex:0 0 auto; }
+    .review-header :is(.scope,.review-views) { position:relative; display:flex; gap:2px; align-items:center; padding:2px; min-width:0; background:var(--review-hover); border-radius:8px; }
+    .review-header :is(.scope,.review-views) button { position:relative; z-index:1; min-height:32px; padding:4px 12px; border:0; border-radius:6px; background:transparent; color:var(--review-muted); font-size:14px; font-weight:560; white-space:nowrap; }
+    .review-header :is(.scope,.review-views) button:hover { color:var(--review-ink); }
+    .review-header :is(.scope,.review-views) button[aria-pressed="true"] { color:var(--review-press); font-weight:650; }
+    .review-selection { position:absolute; top:2px; bottom:2px; left:0; pointer-events:none; border-radius:6px; background:var(--review-paper); box-shadow:0 1px 3px var(--review-shadow); }
+    @media (prefers-reduced-motion:no-preference) { .review-selection[data-ready] { transition:transform .18s ease,width .18s ease; } }
+    .review-menu { position:relative; }
+    .review-menu > summary { display:flex; align-items:center; justify-content:center; gap:6px; padding:5px 10px; min-height:36px; border-radius:7px; list-style:none; cursor:pointer; color:var(--review-accent); font-size:14px; white-space:nowrap; }
+    .review-menu > summary::-webkit-details-marker { display:none; }
+    .review-menu[open] > summary,.review-menu > summary:hover { background:var(--review-hover); }
+    .review-menu > summary:focus-visible,.review-header button:focus-visible { outline:2px solid var(--review-ink); outline-offset:2px; }
+    .review-menu > summary svg { pointer-events:none; width:18px; height:18px; }
+    .review-menu-panel { position:absolute; z-index:8; inset:calc(100% + 7px) 0 auto auto; width:min(320px,calc(100vw - 46px)); max-height:min(60vh,430px); overflow:auto; display:grid; gap:11px; padding:14px; border:1px solid var(--review-line); border-radius:11px; color:var(--review-ink); background:var(--review-paper); box-shadow:0 8px 24px var(--review-shadow); }
+    .review-menu[data-above] > .review-menu-panel { inset-block:auto calc(100% + 7px); }
+    .review-menu:not([open]) > .review-menu-panel { display:none; }
+    .review-menu-panel button { border:0; background:var(--review-hover); color:var(--review-accent); font-weight:500; }
+    .review-menu-panel button:is(:hover,[aria-pressed="true"]) { background:var(--review-current); color:var(--review-press); }
+    .review-menu-panel .tools { gap:5px; }
+    @container (max-width:640px) {
+      .review-header { padding:5px 8px 7px 12px; column-gap:6px; row-gap:3px; flex-wrap:wrap; }
+      .review-header :is(.scope,.review-views) button { min-height:40px; padding-inline:10px; }
+      .review-menu > summary { min-width:44px; min-height:44px; padding-inline:7px; }
+    }
+  `;
+  root.append(style);
+  for (const group of root.querySelectorAll(".review-header :is(.scope,.review-views)")) {
+    const selection = document.createElement("span");
+    selection.className = "review-selection";
+    selection.setAttribute("aria-hidden","true");
+    group.prepend(selection);
+    function position() {
+      const current = group.querySelector('button[aria-pressed="true"]:not([hidden])');
+      if (!current?.offsetWidth) return;
+      selection.style.width = current.offsetWidth + "px";
+      selection.style.transform = "translateX(" + current.offsetLeft + "px)";
+      requestAnimationFrame(() => selection.toggleAttribute("data-ready",true));
+    }
+    const changes = new MutationObserver(position);
+    const layout = new ResizeObserver(position);
+    changes.observe(group,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed","hidden"]});
+    layout.observe(group);
+    signal.addEventListener("abort",() => { changes.disconnect(); layout.disconnect(); },{once:true});
+  }
+  const disclosures = [...root.querySelectorAll(".review-menu")];
+  function positionMenu(menu) {
+    const panel = menu.querySelector(".review-menu-panel");
+    const anchor = panel.offsetParent?.getBoundingClientRect();
+    if (!anchor) return;
+    const below = window.innerHeight - anchor.bottom - 17;
+    const above = anchor.top - 17;
+    const flip = below < Math.min(280,panel.scrollHeight) && above > below;
+    menu.toggleAttribute("data-above",flip);
+    panel.style.maxHeight = Math.max(96,Math.min(430,flip ? above : below)) + "px";
+  }
+  for (const menu of disclosures) {
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      for (const other of disclosures) if (other !== menu) other.open = false;
+      positionMenu(menu);
+    }, {signal});
+  }
+  function positionOpenMenu(event) {
+    const menu = disclosures.find(item => item.open);
+    if (menu && !event.composedPath().includes(menu)) positionMenu(menu);
+  }
+  document.addEventListener("scroll",positionOpenMenu,{capture:true,passive:true,signal});
+  window.addEventListener("resize",positionOpenMenu,{signal});
+  document.addEventListener("pointerdown", event => {
+    for (const menu of disclosures) {
+      if (menu.open && !event.composedPath().includes(menu)) menu.open = false;
+    }
+  }, {capture:true,signal});
+  root.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const menu = event.target.closest(".review-menu[open]");
+    if (!menu) return;
+    menu.open = false;
+    event.preventDefault();
+    event.stopPropagation();
+    menu.querySelector("summary").focus();
+  }, {signal});
+  window.addEventListener("luz-review-popup", () => {
+    for (const menu of disclosures) menu.open = false;
+  }, {signal});
+}
+</script>
+<!-- review-popover:end -->
+
+<script type="application/json" id="process-data">
+{
+  "title": "报价流程",
+  "example": "铝合金机加工件 · 1,000 件 · 示例",
+  "peer": {
+    "label": "完整数据底座",
+    "href": "data-foundation.html",
+    "linked": true
+  },
+  "initial": "S05",
+  "phases": [
+    "询价",
+    "采购与工艺",
+    "成本",
+    "定价",
+    "审批",
+    "发出",
+    "客户答复",
+    "成交"
+  ],
+  "lanes": [
+    {
+      "id": "sales",
+      "label": "销售",
+      "system": "CRM／ERP"
+    },
+    {
+      "id": "purchase",
+      "label": "采购",
+      "system": "采购系统"
+    },
+    {
+      "id": "engineering",
+      "label": "工艺",
+      "system": "PLM／ERP"
+    },
+    {
+      "id": "finance",
+      "label": "财务",
+      "system": "财务 ERP"
+    },
+    {
+      "id": "order",
+      "label": "订单",
+      "system": "销售 ERP"
+    }
+  ],
+  "routes": [
+    {
+      "id": "all",
+      "label": "全流程",
+      "start": "S01"
+    },
+    {
+      "id": "main",
+      "label": "标准报价",
+      "start": "S01",
+      "layout": {
+        "positions": {
+          "S01": [
+            0,
+            "sales"
+          ],
+          "S02": [
+            1,
+            "purchase"
+          ],
+          "S03": [
+            1,
+            "engineering"
+          ],
+          "S04": [
+            2,
+            "finance"
+          ],
+          "S05": [
+            3,
+            "finance"
+          ],
+          "S07": [
+            4,
+            "sales"
+          ],
+          "S09": [
+            5,
+            "sales"
+          ],
+          "S08": [
+            6,
+            "order"
+          ],
+          "S10": [
+            6,
+            "sales"
+          ]
+        },
+        "phases": [
+          "询价",
+          "备价",
+          "成本",
+          "定价",
+          "外发",
+          "客户答复",
+          "成交"
+        ]
+      }
+    },
+    {
+      "id": "branch",
+      "label": "例外审批",
+      "start": "S06",
+      "layout": {
+        "phases": [
+          "发起申请",
+          "销售初审",
+          "财务终审",
+          "办理结果"
+        ],
+        "lanes": [
+          {
+            "id": "applicant",
+            "label": "销售经办",
+            "system": "报价台账"
+          },
+          {
+            "id": "manager",
+            "label": "销售经理",
+            "system": "审批待办"
+          },
+          {
+            "id": "controller",
+            "label": "财务负责人",
+            "system": "审批待办"
+          },
+          {
+            "id": "workflow",
+            "label": "工作流",
+            "system": "报价台账"
+          }
+        ],
+        "positions": {
+          "S06": [
+            0,
+            "applicant"
+          ],
+          "A01": [
+            1,
+            "manager"
+          ],
+          "A02": [
+            2,
+            "controller"
+          ],
+          "A03": [
+            1,
+            "applicant"
+          ],
+          "A04": [
+            3,
+            "workflow"
+          ],
+          "S07": [
+            3,
+            "applicant"
+          ]
+        },
+        "primary": [
+          "S06",
+          "A01",
+          "A02",
+          "S07"
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S01",
+      "label": "受理询价",
+      "state": "待核验",
+      "lane": "sales",
+      "phase": 0,
+      "function": "F01",
+      "role": "销售",
+      "entry": "询价列表 → 询价详情 → 提交核验",
+      "when": "客户、规格与数量已明确。示例为 1,000 件铝合金机加工件。",
+      "action": "建立询价版本，登记交期、价税和交付条件。客户目标 48 元/件未税，分别发采购和工艺核验。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R01",
+        "label": "规格或条款不齐",
+        "detail": "销售补录图纸版本、单位、交付地和费用承担。需求变化产生新版本，再让采购与工艺核验。"
+      },
+      "before": "新询价",
+      "permission": "负责客户的销售录入并提交，采购和工艺各从本岗待办接手。",
+      "proof": "询价行、图纸版本、数量及单位、客户目标价来源、交付地、账期起算点和期望交期。",
+      "timing": "资料齐备即同时派给采购和工艺。任一方对规格有异议，由销售澄清后重新签收。",
+      "primaryData": "D01"
+    },
+    {
+      "id": "S02",
+      "label": "核验原料价",
+      "state": "采购计价就绪",
+      "lane": "purchase",
+      "phase": 1,
+      "function": "F02",
+      "role": "采购员",
+      "entry": "成本输入待办 → 行情与供应商价 → 采购计价确认",
+      "when": "已知材料牌号和交付需求。检查来源、报价时点、材料单位、批量、厂点及到期日。",
+      "action": "查原料行情并留原始口径。在本例采用同规格供应商价 23 元/kg 加到厂运费 1 元/kg，确认采购计价为 24 元/kg。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D02",
+          "label": "原料行情",
+          "table": "material_observation",
+          "access": "read"
+        },
+        {
+          "id": "D03",
+          "label": "采购计价",
+          "table": "material_valuation",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R02",
+        "label": "行情异常或采购价过期",
+        "detail": "记录待核价，通知采购补价。允许暂估时使用有依据且经核准的同口径价格并保留有效期，再回采购计价确认。"
+      },
+      "before": "待核价",
+      "permission": "采购员对供应商证据和计价有效期负责。行情比对单独保留。",
+      "proof": "原料牌号、行情时点、币种单位、供应商价及有效期、运费和到厂计价版本。",
+      "timing": "向成本会计交接采购计价版本；另一项工艺核验尚未完成时，成本保持待核算。",
+      "primaryData": "D03",
+      "diagramCondition": "并行"
+    },
+    {
+      "id": "S03",
+      "label": "锁定工艺",
+      "state": "物料与工时就绪",
+      "lane": "engineering",
+      "phase": 1,
+      "function": "F03",
+      "role": "工艺工程师",
+      "entry": "工艺核验待办 → 图纸与 BOM → 工艺版本确认",
+      "when": "匹配产品规格、加工厂点、预计生产批量和版本生效期。",
+      "action": "冻结物料清单（BOM）、利用率及工序工时。示例净用铝 0.90 kg/件，利用率 90%，采购用量 1.00 kg/件。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D04",
+          "label": "BOM与工艺",
+          "table": "routing_revision",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R03",
+        "label": "工艺版本不符",
+        "detail": "工程确认工艺与用量后重新提交。材料规格改变时同步退回采购重新核价。"
+      },
+      "before": "待工艺核验",
+      "permission": "工艺工程师选择已生效的 BOM 与路线。替代材料须先经工艺确认。",
+      "proof": "图纸版、工艺版、利用率、工序工时、适用厂点和批量。",
+      "timing": "核验完成后通知成本会计。牌号变化同时重新派给采购。",
+      "primaryData": "D04",
+      "diagramCondition": "并行"
+    },
+    {
+      "id": "S04",
+      "label": "归集报价成本",
+      "state": "成本快照已锁定",
+      "lane": "finance",
+      "phase": 2,
+      "function": "F04",
+      "role": "成本会计",
+      "entry": "报价成本待办 → 成本明细 → 快照详情",
+      "when": "采购计价与工艺均有效。按相同的数量、成本范围、币种与价税口径归集。",
+      "action": "单件材料 24 元，人工设备 8 元，制造费用 4 元，准备费 2 元，包装出货 2 元。合计 40 元/件，整单 40,000 元。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D03",
+          "label": "采购计价",
+          "table": "material_valuation",
+          "access": "read"
+        },
+        {
+          "id": "D04",
+          "label": "BOM与工艺",
+          "table": "routing_revision",
+          "access": "read"
+        },
+        {
+          "id": "D05",
+          "label": "成本费率",
+          "table": "cost_rate",
+          "access": "read"
+        },
+        {
+          "id": "D06",
+          "label": "报价成本",
+          "table": "cost_snapshot",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R04",
+        "label": "成本缺项或口径冲突",
+        "detail": "由财务核对已含费用、汇率日期和分摊数量。调整来源后生成新快照，保留原计算依据。"
+      },
+      "before": "待核算",
+      "permission": "成本会计确认费用池及分摊基数，由定价岗读取锁定快照。",
+      "proof": "1,000 件询价对应的成本快照、各项来源版、成本范围、核算日期与复核人。",
+      "timing": "采购和工艺都完成才可锁定；缺项保留待核算。",
+      "primaryData": "D06",
+      "diagramLabel": "归集成本",
+      "diagramCondition": "齐套后"
+    },
+    {
+      "id": "S05",
+      "label": "测算报价",
+      "state": "定价已判定",
+      "lane": "finance",
+      "phase": 3,
+      "function": "F05",
+      "role": "定价岗",
+      "entry": "报价草稿 → 利润测算 → 放行或发起审批",
+      "when": "成本快照及定价规则有效。未税净售价以折扣后的金额为准。",
+      "action": "40 ÷（1−20%）＝50 元/件。按客户目标 48 元测算，减成本剩 8 元/件，利润率 16.67%。保持 20% 时可接受的成本是 38.40 元/件。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D06",
+          "label": "报价成本",
+          "table": "cost_snapshot",
+          "access": "read"
+        },
+        {
+          "id": "D07",
+          "label": "定价策略",
+          "table": "pricing_policy",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R05",
+        "label": "临界值与无效输入",
+        "detail": "按未舍入利润率判定。成本 40 元时，47.06 元达到 15% 底线，47.05 元低于底线。价格或数量须大于零，账期须为非负整数，费用缺失先补齐。"
+      },
+      "before": "成本已锁定",
+      "permission": "定价岗试算，按生效策略判定。销售从结果进入申请；审批人不能越过硬底线。",
+      "proof": "保存本次折后未税单价、批量、单位成本、整单利润、原始利润率、账期、策略版及命中条件。",
+      "timing": "判定先查输入及硬底线，再查例外。示例门槛和天数均供企业配置。",
+      "rules": [
+        {
+          "tone": "pass",
+          "label": "标准放行",
+          "text": "利润率 ≥ 20% 且账期 0–30 天。50 元/件、30 天时利润率为 20%。"
+        },
+        {
+          "tone": "review",
+          "label": "两级审批",
+          "text": "满足硬底线，且利润率低于 20% 或账期 31–60 天。48 元/件、30 天时利润率为 16.67%。"
+        },
+        {
+          "tone": "stop",
+          "label": "拦截",
+          "text": "利润率 \u003c 15% 或账期 > 60 天。45 元/件仅 11.11%，退回调价或改条款。"
+        }
+      ],
+      "trial": {
+        "costCents": 4000,
+        "price": 48,
+        "days": 30,
+        "targetPct": 20,
+        "floorPct": 15,
+        "normalDays": 30,
+        "maxDays": 60,
+        "targets": {
+          "standard": "S07",
+          "review": "S06",
+          "stop": "A03"
+        }
+      },
+      "primaryData": "D08"
+    },
+    {
+      "id": "S06",
+      "label": "提交例外申请",
+      "state": "待销售初审",
+      "lane": "sales",
+      "phase": 4,
+      "function": "F06",
+      "role": "销售经办",
+      "entry": "我的报价 → 例外申请 → 已提交",
+      "when": "同一版本触发可审批例外，已保存成本、定价策略和客户要求。",
+      "action": "选择例外原因，附客户要价及交易依据，提交后冻结本轮数据，按授权矩阵派给销售经理。重复提交返回原待办。",
+      "data": [
+        {
+          "id": "D06",
+          "label": "报价成本",
+          "table": "cost_snapshot",
+          "access": "read"
+        },
+        {
+          "id": "D07",
+          "label": "定价策略",
+          "table": "pricing_policy",
+          "access": "read"
+        },
+        {
+          "id": "D14",
+          "label": "审批授权",
+          "table": "approval_authority",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D11",
+          "label": "审批任务",
+          "table": "approval_task",
+          "access": "write"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R06",
+        "label": "申请撤回或版本变化",
+        "detail": "待决定时经办人可撤回本轮。注销未办任务并留日志；关键条款改动另建报价版，从定价重新判定。"
+      },
+      "kind": "branch",
+      "before": "待申请",
+      "openRoute": "branch",
+      "permission": "仅该报价的销售经办或有权代办者发起；申请人与两级审批人分离。",
+      "proof": "报价版、轮次、48 元/件、1,000 件、30 天账期、8,000 元预计利润、命中例外的原因、客户凭证、申请人与时间。",
+      "timing": "匹配不到有效受理人时保持待分派，由授权管理员补派；完成分派后开始计算本级时限。",
+      "caseText": {
+        "proof": "本版净价 {price} 元/件、1,000 件、账期 {days} 天、整单预计利润 {profit} 元。保存命中例外的条件、客户凭证、申请人与时间。"
+      },
+      "primaryData": "D11",
+      "diagramLabel": "提交审批",
+      "diagramCondition": "按条件"
+    },
+    {
+      "id": "A01",
+      "label": "销售经理初审",
+      "role": "销售经理",
+      "lane": "sales",
+      "phase": 4,
+      "state": "待财务终审",
+      "before": "待销售初审",
+      "entry": "我的审批 → 销售初审 → 客户条件及让价说明",
+      "when": "销售已提交本版，当前任务分配给本人或合法代理。",
+      "action": "核对客户要价凭证、数量、账期和让价理由。初审同意后才生成财务终审任务；缺凭证退回补正，业务不可接受可拒绝结案。",
+      "permission": "按公司、金额、有效期校验初审权限。申请人回避。代办保留原受理人与实际操作者。",
+      "proof": "初审决定、理由、客户凭证、受审版本与轮次、操作者及时间。",
+      "timing": "示例每级 1 个工作日。到期提醒受理人和流程管理员，保持待办；缺席时按有效代理授权转交同一任务并留痕。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D14",
+          "label": "审批授权",
+          "table": "approval_authority",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D11",
+          "label": "审批任务",
+          "table": "approval_task",
+          "access": "update"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "write"
+        }
+      ],
+      "kind": "branch",
+      "homeRoute": "branch",
+      "function": "FA01",
+      "exception": {
+        "id": "RA1",
+        "label": "无人受理、撤回或重复操作",
+        "detail": "无有效授权时保留待分派并通知管理员。经办人可在待审时撤回；重复点击按同一任务回读决定。"
+      },
+      "shortLabel": "销售初审",
+      "decisionState": "同意、退回、拒绝或撤回",
+      "primaryData": "D09"
+    },
+    {
+      "id": "A02",
+      "label": "财务负责人终审",
+      "role": "财务负责人",
+      "lane": "finance",
+      "phase": 4,
+      "state": "已批准放行",
+      "before": "待财务终审",
+      "entry": "我的审批 → 报价终审 → 成本与权限复核",
+      "when": "同版同轮的销售初审已同意；当前任务、成本快照、策略及本人授权仍有效。",
+      "action": "复算 48,000 元净收入减 40,000 元预计成本，剩 8,000 元；核对利润率 16.67%、账期及授权。批准后写本版放行依据，交销售发出。",
+      "permission": "终审人与经办人、当轮初审人分离。核对金额权限；硬底线或过期依据须先更正。",
+      "proof": "成本快照号、策略和授权版、初审记录、本次复算、终审决定、有效范围、签批人与时点。",
+      "timing": "示例每级 1 个工作日。到期提醒受理人和流程管理员，保持待办；缺席时按有效代理授权转交同一任务并留痕。",
+      "data": [
+        {
+          "id": "D06",
+          "label": "报价成本",
+          "table": "cost_snapshot",
+          "access": "read"
+        },
+        {
+          "id": "D07",
+          "label": "定价策略",
+          "table": "pricing_policy",
+          "access": "read"
+        },
+        {
+          "id": "D14",
+          "label": "审批授权",
+          "table": "approval_authority",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D11",
+          "label": "审批任务",
+          "table": "approval_task",
+          "access": "update"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "write",
+          "condition": "先核对同轮初审，再追加终审决定"
+        }
+      ],
+      "kind": "branch",
+      "homeRoute": "branch",
+      "function": "FA02",
+      "exception": {
+        "id": "RA2",
+        "label": "决定冲突或送审后依据变化",
+        "detail": "先验证任务仍待办、版本仍有效。并发或重复操作返回现有决定；依据变化终止本轮，改版重算再送审。"
+      },
+      "shortLabel": "财务终审",
+      "caseText": {
+        "action": "复算 {revenue} 元净收入减 {cost} 元预计成本，剩 {profit} 元；核对 {margin}% 的利润率和 {days} 天账期。查验授权后，批准本版并交销售发出。"
+      },
+      "decisionState": "同意、退回、拒绝或撤回",
+      "primaryData": "D09"
+    },
+    {
+      "id": "A03",
+      "label": "补正或修订",
+      "role": "销售经办／定价岗",
+      "lane": "sales",
+      "phase": 4,
+      "state": "待重新提交",
+      "before": "待补正、已撤回或被拦截",
+      "entry": "退回待办 → 对照修改意见 → 补证或创建新版本",
+      "when": "退回意见、撤回原因、硬底线拦截或客户变更要求已记录。",
+      "action": "只补附件或说明时保留报价版本并开启新审批轮次。改价格或账期时另建草稿重新定价；改材料、工艺或批量时先让相应岗位重新核验成本。",
+      "permission": "销售补客户材料，定价岗调价，采购与工艺各自维护其依据。旧版和前一轮决定保留。",
+      "proof": "修改前后差异、原因、责任人、上版引用、受影响的快照和审批轮次。",
+      "timing": "原任务退回或撤回时取消其后续未办任务。重提从初审开始。",
+      "data": [
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D06",
+          "label": "报价成本",
+          "table": "cost_snapshot",
+          "access": "read"
+        },
+        {
+          "id": "D07",
+          "label": "定价策略",
+          "table": "pricing_policy",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D11",
+          "label": "审批任务",
+          "table": "approval_task",
+          "access": "update",
+          "condition": "本轮有待办时"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "write",
+          "condition": "发生审批操作时"
+        }
+      ],
+      "kind": "branch",
+      "homeRoute": "branch",
+      "function": "FA03",
+      "primaryData": "D08"
+    },
+    {
+      "id": "A04",
+      "label": "拒绝结案",
+      "role": "当前审批人、ERP 工作流",
+      "lane": "finance",
+      "phase": 4,
+      "state": "例外已拒绝",
+      "before": "初审或终审待办",
+      "entry": "审批详情 → 拒绝并说明原因 → 已办记录",
+      "when": "当前审批人确定该方案不可接受，并已填写拒绝理由。",
+      "action": "记录拒绝，关闭本轮任务和该报价版本，通知申请人；历史意见可查。后续新需求关联原询价重新报价。",
+      "permission": "当前级次的有权审批人可拒绝。经办人可查看结论。",
+      "proof": "绑定被拒版本和轮次的决定、理由、审批人、时间与通知记录。",
+      "timing": "本次申请到此结束。新报价独立判断放行条件。",
+      "data": [
+        {
+          "id": "D14",
+          "label": "审批授权",
+          "table": "approval_authority",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D11",
+          "label": "审批任务",
+          "table": "approval_task",
+          "access": "update"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "write"
+        }
+      ],
+      "kind": "branch",
+      "homeRoute": "branch",
+      "function": "FA04",
+      "primaryData": "D09"
+    },
+    {
+      "id": "S07",
+      "label": "发出报价",
+      "state": "待客户确认",
+      "lane": "sales",
+      "phase": 5,
+      "function": "F07",
+      "role": "销售",
+      "entry": "可发出报价列表 → 版本与客户版预览 → 发送记录",
+      "when": "核对有效期、价税合计、交付条款以及该版本的放行或批准证据。",
+      "action": "核对标准放行依据或同版同轮的两级批准、报价有效期与收件人。生成客户版，送达后记录发送凭证并转待客户确认。",
+      "data": [
+        {
+          "id": "D07",
+          "label": "定价策略",
+          "table": "pricing_policy",
+          "access": "read"
+        },
+        {
+          "id": "D09",
+          "label": "审批记录",
+          "table": "approval_decision",
+          "access": "read",
+          "condition": "例外报价"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D13",
+          "label": "报价发送记录",
+          "table": "quote_dispatch",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R07",
+        "label": "发出前过期或客户改价",
+        "detail": "超过物料计价有效期须重新核价或按已批准规则处理。本例将报价截止日设在可承诺的计价有效期内。客户改价另开报价版本。"
+      },
+      "before": "已放行",
+      "permission": "销售可向询价对应客户发已放行的同一版本；客户版仅含交易条款与价税信息。",
+      "proof": "报价版本、文件指纹、收件人、发送人、时点、渠道与投递回执。",
+      "timing": "结果待查时查询原发送标识。明确失败才按同版重试，发送成功后交销售跟进客户回复。",
+      "caseText": {
+        "action": "核对本次试算的 {price} 元/件、1,000 件和 {days} 天账期，检查同版放行依据及有效期。归档客户版和投递凭证，由销售跟进。"
+      },
+      "primaryData": "D13",
+      "diagramCondition": "放行后"
+    },
+    {
+      "id": "S09",
+      "label": "核对客户答复",
+      "role": "销售经办",
+      "lane": "sales",
+      "phase": 6,
+      "state": "答复已核验",
+      "before": "待客户确认",
+      "function": "F09",
+      "entry": "已发报价 → 客户回执 → 版本比对",
+      "when": "客户回复已归档，或报价截止仍未收到有效答复。",
+      "action": "比对客户所见的发出版本、接受时间、数量、价格及付款交付条款。相符后标记已接受；还价开新草稿，明确拒绝或到期未接受则结案。",
+      "permission": "销售记录答复与原始凭证，订单岗只接收核验通过的接受记录。",
+      "proof": "回复凭证、联系人、接收时点、发送记录号、报价版本、比对结果。",
+      "timing": "到期未答复由报价台账记录关闭原因；不生成客户的虚拟答复。",
+      "data": [
+        {
+          "id": "D13",
+          "label": "报价发送记录",
+          "table": "quote_dispatch",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D12",
+          "label": "客户答复",
+          "table": "customer_reply",
+          "access": "write",
+          "condition": "收到客户答复"
+        }
+      ],
+      "exception": {
+        "id": "R09",
+        "label": "迟到回执或回复旧版本",
+        "detail": "登记回复并挂到实际发送记录，不直接转单。销售确认是否重新报价，客户须接受新发版本。"
+      },
+      "primaryData": "D12",
+      "diagramLabel": "客户答复"
+    },
+    {
+      "id": "S08",
+      "label": "确认转订单",
+      "state": "已转单",
+      "lane": "order",
+      "phase": 7,
+      "function": "F08",
+      "role": "订单专员",
+      "entry": "客户确认待办 → 报价版本复核 → 销售订单 → 原报价回执",
+      "when": "客户在有效期内确认同一未替代版本，价格、数量、币种与税码一致。",
+      "action": "从确认版本创建销售订单，转单回执记录订单号与客户凭证。后续可按版本比较估算与实际成本。",
+      "data": [
+        {
+          "id": "D12",
+          "label": "客户答复",
+          "table": "customer_reply",
+          "access": "read"
+        },
+        {
+          "id": "D01",
+          "label": "客户询价",
+          "table": "inquiry_line",
+          "access": "read"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        },
+        {
+          "id": "D10",
+          "label": "销售订单",
+          "table": "sales_order",
+          "access": "write"
+        }
+      ],
+      "exception": {
+        "id": "R08",
+        "label": "过期、版本不同或回执未知",
+        "detail": "过期或条款变化返回原询价，另开版本复核。结果未知时先按接受版本和原操作号查订单，防止重复转单。"
+      },
+      "before": "客户已接受",
+      "permission": "订单专员核对客户接受凭证并转单。未通过版本或数量校验的报价退回销售。",
+      "proof": "接受记录、报价版本、订单号、转单操作标识、回执与原报价状态。",
+      "timing": "同一接受版本只生成一单。结果未知先查原操作；已有订单回显，确认未建才用原标识重试。",
+      "primaryData": "D10",
+      "diagramLabel": "转销售单",
+      "diagramCondition": "接受后"
+    },
+    {
+      "id": "S10",
+      "label": "报价结案",
+      "role": "销售经办",
+      "lane": "sales",
+      "phase": 7,
+      "before": "客户拒绝或到期",
+      "state": "已关闭",
+      "function": "F10",
+      "entry": "报价台账 → 关闭原因 → 历史版本",
+      "when": "客户明确拒绝当前报价，或截止时仍未收到有效接受；已接受待转单的版本须先核对接受时点。",
+      "action": "登记失单或到期原因，终止该版本的发出与转单资格。历史报价和客户凭证可回看。",
+      "permission": "负责此报价的销售可登记失单；到期由既定时限规则判定。",
+      "proof": "关闭原因、对应版本、截止时间或客户凭证、操作者与时点。",
+      "timing": "客户重启洽谈时沿原询价建立新报价，再走核价与审批。",
+      "data": [
+        {
+          "id": "D12",
+          "label": "客户答复",
+          "table": "customer_reply",
+          "access": "read",
+          "condition": "有客户答复时"
+        },
+        {
+          "id": "D08",
+          "label": "报价版本",
+          "table": "quote_revision",
+          "access": "update"
+        }
+      ],
+      "primaryData": "D08",
+      "diagramLabel": "报价结案",
+      "diagramCondition": "拒绝／到期"
+    }
+  ],
+  "edges": [
+    {
+      "from": "S01",
+      "to": "S02",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "同时派采购",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S01",
+      "to": "S03",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "同时派工艺",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S02",
+      "to": "S04",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "采购已确认且工艺就绪",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S03",
+      "to": "S04",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "工艺已确认且采购就绪",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S04",
+      "to": "S05",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "双方就绪并锁定成本",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S05",
+      "to": "S07",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "满足标准条件",
+      "caption": "标准放行",
+      "kind": "main",
+      "path": "bottom-entry",
+      "openRoute": "all"
+    },
+    {
+      "from": "S05",
+      "to": "S06",
+      "views": [
+        "all"
+      ],
+      "label": "命中可审批例外",
+      "caption": "送审",
+      "kind": "branch",
+      "openRoute": "branch",
+      "diagramLabel": "需审批"
+    },
+    {
+      "from": "S05",
+      "to": "A03",
+      "views": [],
+      "label": "触及硬底线，改价或改条款",
+      "caption": "",
+      "kind": "branch"
+    },
+    {
+      "from": "S06",
+      "to": "S07",
+      "views": [
+        "all"
+      ],
+      "label": "",
+      "caption": "两级通过",
+      "kind": "branch",
+      "diagramOnly": true
+    },
+    {
+      "from": "S06",
+      "to": "A01",
+      "views": [
+        "branch"
+      ],
+      "label": "提交并派给销售经理",
+      "caption": "派单",
+      "kind": "main",
+      "diagramLabel": ""
+    },
+    {
+      "from": "A01",
+      "to": "A02",
+      "views": [
+        "branch"
+      ],
+      "label": "初审同意",
+      "caption": "同意",
+      "kind": "main"
+    },
+    {
+      "from": "A01",
+      "to": "A03",
+      "views": [
+        "branch"
+      ],
+      "label": "审批人退回补证",
+      "caption": "",
+      "kind": "branch"
+    },
+    {
+      "from": "A01",
+      "to": "A03",
+      "views": [],
+      "label": "申请人撤回本轮",
+      "caption": "",
+      "kind": "branch"
+    },
+    {
+      "from": "A01",
+      "to": "A04",
+      "views": [
+        "branch"
+      ],
+      "label": "初审拒绝",
+      "caption": "初审拒绝",
+      "kind": "branch",
+      "path": "low-track",
+      "diagramLabel": ""
+    },
+    {
+      "from": "A02",
+      "to": "S07",
+      "views": [
+        "branch"
+      ],
+      "label": "终审批准",
+      "caption": "批准",
+      "kind": "main",
+      "openRoute": "all"
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "views": [
+        "branch"
+      ],
+      "label": "审批人退回调整",
+      "caption": "退回",
+      "kind": "branch",
+      "path": "return"
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "views": [],
+      "label": "申请人撤回本轮",
+      "caption": "",
+      "kind": "branch"
+    },
+    {
+      "from": "A02",
+      "to": "A04",
+      "views": [
+        "branch"
+      ],
+      "label": "终审拒绝",
+      "caption": "拒绝",
+      "kind": "branch"
+    },
+    {
+      "from": "A03",
+      "to": "S06",
+      "views": [
+        "branch"
+      ],
+      "label": "仅补凭证，开启新轮次",
+      "caption": "重提",
+      "kind": "branch",
+      "path": "return"
+    },
+    {
+      "from": "A03",
+      "to": "S05",
+      "views": [],
+      "label": "价格或账期改变",
+      "caption": "",
+      "kind": "branch",
+      "openRoute": "all"
+    },
+    {
+      "from": "A03",
+      "to": "S02",
+      "views": [],
+      "label": "材料或数量档改变",
+      "caption": "",
+      "kind": "branch",
+      "openRoute": "all"
+    },
+    {
+      "from": "A03",
+      "to": "S03",
+      "views": [],
+      "label": "规格、工艺或批量改变",
+      "caption": "",
+      "kind": "branch",
+      "openRoute": "all"
+    },
+    {
+      "from": "S07",
+      "to": "S09",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "发送成功，等候客户答复",
+      "caption": "",
+      "kind": "main"
+    },
+    {
+      "from": "S09",
+      "to": "S08",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "有效版本已接受",
+      "caption": "接受",
+      "kind": "main"
+    },
+    {
+      "from": "S09",
+      "to": "A03",
+      "views": [],
+      "label": "客户还价或改条款",
+      "caption": "",
+      "kind": "branch"
+    },
+    {
+      "from": "S09",
+      "to": "S10",
+      "views": [
+        "all",
+        "main"
+      ],
+      "label": "拒绝或到期未接受",
+      "caption": "结案",
+      "kind": "branch",
+      "diagramLabel": "拒绝／到期"
+    }
+  ],
+  "positions": {
+    "S01": [
+      0,
+      "sales"
+    ],
+    "S02": [
+      1,
+      "purchase"
+    ],
+    "S03": [
+      1,
+      "engineering"
+    ],
+    "S04": [
+      2,
+      "finance"
+    ],
+    "S05": [
+      3,
+      "finance"
+    ],
+    "S06": [
+      4,
+      "sales"
+    ],
+    "S07": [
+      5,
+      "sales"
+    ],
+    "S09": [
+      6,
+      "sales"
+    ],
+    "S08": [
+      7,
+      "order"
+    ],
+    "S10": [
+      7,
+      "sales"
+    ]
+  },
+  "scenario": {
+    "unitCost": 40,
+    "quantity": 1000
+  },
+  "review": {
+    "phaseGroups": [
+      {
+        "label": "询价",
+        "start": 0,
+        "span": 1
+      },
+      {
+        "label": "备价",
+        "start": 1,
+        "span": 1
+      },
+      {
+        "label": "核算",
+        "start": 2,
+        "span": 1
+      },
+      {
+        "label": "定价与审批",
+        "start": 3,
+        "span": 2
+      },
+      {
+        "label": "外发与成交",
+        "start": 5,
+        "span": 3
+      }
+    ],
+    "join": {
+      "at": "S04",
+      "label": "齐套"
+    },
+    "stop": {
+      "at": "S05",
+      "label": "底线拦截"
+    }
+  }
+}
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const ui = document.getElementById("process-ui");
+  const normalFrame = {laneWidth: 93, phaseWidth: 125, phaseHeight: 41, laneHeight: 80, nodeWidth: 100, nodeHeight: 48};
+  const reviewFrame = {laneWidth: 76, phaseWidth: 118, phaseHeight: 35, laneHeight: 57, nodeWidth: 104, nodeHeight: 36};
+  const businessFrame = {laneWidth: 112, phaseWidth: 170, phaseHeight: 34, laneHeight: 61, nodeWidth: 146, nodeHeight: 46};
+  const svgNS = "http://www.w3.org/2000/svg";
+  const h = (tag, text, className) => {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+  const box = (element, x, y, w, height) => {
+    for (const [key, value] of Object.entries({left: x, top: y, width: w, height})) {
+      element.style[key] = value + "px";
+    }
+  };
+
+  function edgeShape(edge, from, to, frame) {
+    const [a, b] = [from.x + frame.nodeWidth / 2, to.x - frame.nodeWidth / 2];
+    const mid = (a + b) / 2;
+    if (edge.path === "low-track") {
+      return {d: "M " + from.x + " " + (from.y + frame.nodeHeight / 2) + " V " + to.y + " H " + b,
+        x: (from.x + b) / 2, y: to.y - 7};
+    }
+    if (edge.path === "return" || to.x < from.x) {
+      const start = from.y + frame.nodeHeight / 2, end = to.y + frame.nodeHeight / 2;
+      const lane = Math.max(start, end) + 12;
+      if (to.y !== from.y) {
+        const right = to.x + frame.nodeWidth / 2, gutter = right + 8;
+        return {d: "M " + from.x + " " + start + " V " + lane + " H " + gutter + " V " + to.y + " H " + right,
+          x: (from.x + gutter) / 2, y: lane - 3};
+      }
+      return {d: "M " + from.x + " " + start + " V " + lane + " H " + to.x + " V " + end, x: (from.x + to.x) / 2, y: lane - 3};
+    }
+    if (edge.path === "bottom-entry") {
+      const bottom = to.y + frame.nodeHeight / 2;
+      const approach = bottom + 22;
+      const entry = frame === reviewFrame
+        ? "M " + from.x + " " + (from.y - frame.nodeHeight / 2)
+        : "M " + a + " " + from.y + " H " + (a + 9);
+      return {d: entry + " V " + approach + " H " + to.x + " V " + bottom,
+              x: to.x + 3, y: approach + 16};
+    }
+    if (from.x === to.x) {
+      const inset = Math.sign(to.y - from.y) * frame.nodeHeight / 2;
+      return {d: "M " + from.x + " " + (from.y + inset) + " V " + (to.y - inset),
+              x: from.x + 33, y: (from.y + to.y) / 2};
+    }
+    const d = "M " + a + " " + from.y + " H " + mid + " V " + to.y + " H " + b;
+    return {
+      d,
+      x: edge.kind === "branch" ? mid : mid - 10,
+      y: from.y === to.y ? from.y - 14 : (from.y + to.y) / 2 - 6,
+    };
+  }
+
+  function mountProcess(root, model, deepLinks, signal) {
+    const $ = id => root.getElementById(id);
+    const viewport = $("viewport"), sheet = $("sheet"), diagram = $("diagram"), svg = $("edges");
+    const select = $("step-select");
+    const nodes = new Map(model.nodes.map(item => [item.id, item]));
+    const routes = new Map(model.routes.map(item => [item.id, item]));
+    let width, height, drawnRoute;
+    let route = model.routes[0].id;
+    let selection = nodes.has(model.initial) ? model.initial : routes.get(route).start;
+    let zoom = 1;
+    let fitted = true;
+    let dragging = null;
+    let selectedTable = "";
+    let previewTables = [];
+    let port = null;
+    const trials = new Map();
+    let trialResult = null;
+    const linkedFrame = $("linked-frame");
+    const stacked = root.host.hasAttribute("data-stacked");
+    const review = root.host.hasAttribute("data-review");
+    const business = review && model.review?.businessFacing === true;
+    root.host.toggleAttribute("data-business", business);
+    const frame = business ? businessFrame : review ? reviewFrame : normalFrame;
+    const map = root.querySelector(".map");
+    if (review) {
+      const header = $("review-flow-head");
+      const views = root.querySelector(".compact-views");
+      header.prepend(root.querySelector('slot[name="heading"]'), $("routes"), views);
+      const viewIcons = [
+        "M4 5h12M4 10h12M4 15h12",
+        "M3 4h14v12H3zM3 8h14M3 12h14M7 4v12",
+      ];
+      for (const [index, control] of [...views.querySelectorAll("button")].entries()) {
+        const name = control.textContent;
+        control.setAttribute("aria-label",name);
+        control.title = name;
+        control.innerHTML = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${viewIcons[index]}"/></svg>`;
+      }
+      const panel = $("flow-options").querySelector(".review-menu-panel");
+      panel.append($("step-picker"),root.querySelector(".view-tools"),$("flow-depth"));
+      $("flow-path").className = "sr-only";
+      root.querySelector(".topline").hidden = true;
+      header.hidden = false;
+      attachReviewHeader(root,signal);
+      $("main-arrow").firstElementChild.style.fill = business ? "var(--review-edge)" : "var(--review-signal)";
+      $("branch-arrow").firstElementChild.style.fill = "var(--review-warning)";
+    }
+    let stepOpen = false;
+    let popup, popupStep;
+    let stepTrigger = null;
+    const accessNames = {read:"读取",write:"写入",update:"更新"};
+    const hints = attachReviewHints(root, id => {
+      const node = nodes.get(id);
+      if (business) return [node.label, node.role + " · " + node.entry];
+      const groups = Object.entries(accessNames).map(([access,label]) => {
+        const names = (node.data || []).filter(ref => ref.access === access).map(ref => ref.label || ref.table);
+        return names.length ? label + " · " + names.join("、") : "";
+      });
+      return [id + " · " + node.label, node.role + " · " + node.state, ...groups];
+    }, id => {
+      if (stacked) root.host.dispatchEvent(new CustomEvent("luz-step-preview",{detail:nodes.get(id)?.data || []}));
+    }, signal);
+    if (stacked) {
+      const panel = root.querySelector(".detail");
+      map.append(panel);
+      popup = attachReviewPopover(panel, $("close-step"), () => {
+        stepOpen = false;
+        displayDepth();
+        if (deepLinks && history.state?.flowDepth) history.replaceState({...history.state,flowDepth:false}, "");
+      }, signal, () => nodeButtons.get(selection)?.getClientRects().length ? nodeButtons.get(selection) :
+        $("step-list").querySelector('[aria-pressed="true"]') || $("flow-drill"));
+      $("flow-depth").hidden = false;
+      $("flow-drill").addEventListener("click", () => {
+        stepTrigger = $("flow-drill");
+        stepOpen = !stepOpen;
+        displayDepth();
+        if (stepOpen) sendDataContext(false);
+        if (deepLinks) history.pushState({...history.state, flowRoute:route, flowDepth:stepOpen}, "", "#" + selection.toLowerCase());
+        if (stepOpen) $("detail-name").focus({preventScroll:true});
+        else if (nodeButtons.get(selection)?.offsetWidth) nodeButtons.get(selection).focus({preventScroll:true});
+      });
+    }
+    function displayDepth() {
+      if (!stacked) return;
+      map.dataset.depth = stepOpen ? "step" : "map";
+      const node = nodes.get(selection);
+      const levels = [model.routes[0].label];
+      if (route !== model.routes[0].id) levels.push(routes.get(route).label);
+      levels.push(node.id + " " + (node.shortLabel || node.label));
+      $("flow-path").textContent = levels.join("  ›  ");
+      $("flow-drill").textContent = stepOpen ? "收起办理详情" : "查看办理详情";
+      $("flow-drill").setAttribute("aria-expanded", String(stepOpen));
+      $("flow-drill").setAttribute("aria-controls", "detail");
+      if (stepOpen) {
+        const selected = nodeButtons.get(selection);
+        const anchor = stepTrigger?.isConnected && stepTrigger.getClientRects().length ? stepTrigger :
+          selected?.getClientRects().length ? selected : $("step-list").querySelector('[aria-pressed="true"]') || $("flow-drill");
+        popup.show(anchor, popupStep !== selection);
+        popupStep = selection;
+      } else popup.close();
+    }
+    function enterNode(node, trigger) {
+      stepTrigger = trigger;
+      if (stacked) stepOpen = true;
+      chooseStep(node.id, {routeId:node.openRoute, detailFocus:stepOpen || (!stacked && root.host.clientWidth <= 795), reveal:true});
+    }
+
+    $("example").textContent = model.example || "";
+    if (model.peer && !root.host.hasAttribute("data-route")) {
+      $("peer").href = model.peer.href;
+      $("peer").textContent = model.peer.label;
+      $("peer").hidden = false;
+    }
+
+    const nodeButtons = new Map();
+    let edgeElements = [];
+
+    function buildDiagram() {
+      drawnRoute = route;
+      const layout = routes.get(route).layout || model;
+      const lanes = layout.lanes || model.lanes, phases = layout.phases || model.phases;
+      const laneIndex = new Map(lanes.map((item, index) => [item.id, index]));
+      const placements = layout.positions;
+      height = frame.phaseHeight + lanes.length * frame.laneHeight + 12;
+      viewport.style.setProperty("--map-height", height + "px");
+      const fitHeight = viewport.clientHeight ? Math.min(1.15, viewport.clientHeight / height) : 1;
+      const columnWidth = review ? Math.max(frame.phaseWidth,(viewport.clientWidth - frame.laneWidth - 12) / phases.length) :
+        stacked && viewport.clientWidth >= 680 ? Math.max(frame.phaseWidth,
+          (viewport.clientWidth / fitHeight - frame.laneWidth - 12) / phases.length) : frame.phaseWidth;
+      width = frame.laneWidth + phases.length * columnWidth + 12;
+      $("bands").replaceChildren();
+      $("nodes").replaceChildren();
+      svg.querySelectorAll(".edge,.flow-join,.gate-stop-edge").forEach(group => group.remove());
+      nodeButtons.clear();
+      box(diagram, 0, 0, width, height);
+      svg.setAttribute("width", width);
+      svg.setAttribute("height", height);
+      lanes.forEach((lane, index) => {
+        const band = h("div", "", "lane");
+        band.dataset.lane = lane.id;
+        box(band, 0, frame.phaseHeight + index * frame.laneHeight, width, frame.laneHeight);
+        const label = h("div");
+        label.append(h("strong", lane.label));
+        if (business && lane.system) label.append(h("small",lane.system));
+        if (!review) label.append(h("span", lane.system));
+        band.append(label);
+        $("bands").append(band);
+      });
+      const overview = route === model.routes[0].id;
+      const phaseGroups = review && overview && model.review?.phaseGroups || phases.map((label,start) => ({label,start,span:1}));
+      for (const phase of phaseGroups) {
+        const label = h("span",phase.label,"phase");
+        box(label,frame.laneWidth + phase.start * columnWidth,0,phase.span * columnWidth,frame.phaseHeight);
+        $("bands").append(label);
+      }
+      if (review) {
+        const rail = h("div","","lane-rail");
+        rail.style.width = frame.laneWidth + "px";
+        $("bands").append(rail);
+      }
+
+      const positions = new Map();
+      for (const node of model.nodes) {
+        if (placements && !Object.hasOwn(placements, node.id)) continue;
+        const [phase, lane] = placements?.[node.id] || [node.phase, node.lane];
+        const x = frame.laneWidth + (phase + .5) * columnWidth;
+        const y = frame.phaseHeight + (laneIndex.get(lane) + .5) * frame.laneHeight;
+        positions.set(node.id, {x, y});
+        const button = h("button", "", "node");
+        button.type = "button";
+        button.dataset.step = node.id;
+        button.dataset.kind = layout.primary?.includes(node.id) ? "main" : node.kind || "main";
+        if (review && (node.decision || node.trial)) {
+          const marker = h("span","","review-gate-shape");
+          marker.setAttribute("aria-hidden","true");
+          button.append(marker);
+        }
+        button.append(h("strong", review ? node.diagramLabel || node.shortLabel || node.label : node.shortLabel || node.label));
+        if (business && node.channel) button.append(h("small",node.channel));
+        if (!review) button.append(h("small",node.state));
+        button.setAttribute("aria-label", (business ? "" : node.id + " ") + node.label + "，" + node.role);
+        box(button, x - frame.nodeWidth / 2, y - frame.nodeHeight / 2, frame.nodeWidth, frame.nodeHeight);
+        hints.bind(button,node.id);
+        button.addEventListener("click", () => enterNode(node,button));
+        nodeButtons.set(node.id, button);
+        $("nodes").append(button);
+      }
+      edgeElements = visibleEdges().filter(edge => positions.has(edge.from) && positions.has(edge.to)).map(edge => {
+        const shape = edgeShape(edge, positions.get(edge.from), positions.get(edge.to), frame);
+        const group = document.createElementNS(svgNS, "g");
+        group.classList.add("edge");
+        group.dataset.kind = edge.kind;
+        const line = document.createElementNS(svgNS, "path");
+        line.setAttribute("d", shape.d);
+        line.setAttribute("marker-end", "url(#" + edge.kind + "-arrow)");
+        group.append(line);
+        const caption = (review ? edge.diagramLabel : null) ?? edge.caption ?? edge.label;
+        if (caption) {
+          const label = document.createElementNS(svgNS, "text");
+          label.setAttribute("x", shape.x);
+          const y = review && positions.get(edge.from).y === positions.get(edge.to).y && !edge.path
+            ? positions.get(edge.from).y - frame.nodeHeight / 2 - 4 : shape.y;
+          label.setAttribute("y", y);
+          label.setAttribute("text-anchor", "middle");
+          label.textContent = caption;
+          group.append(label);
+        }
+        svg.append(group);
+        return {edge, group};
+      });
+      if (review) {
+        const join = model.review?.join;
+        const to = positions.get(join?.at);
+        const inputs = visibleEdges().filter(edge => edge.to === join?.at && positions.has(edge.from));
+        if (to && inputs.length > 1) {
+          const from = positions.get(inputs[0].from);
+          const x = (from.x+to.x)/2, y = to.y;
+          const group = document.createElementNS(svgNS,"g");
+          group.classList.add("flow-join");
+          const dot = document.createElementNS(svgNS,"circle");
+          dot.setAttribute("cx",x); dot.setAttribute("cy",y); dot.setAttribute("r",3.7);
+          const label = document.createElementNS(svgNS,"text");
+          label.setAttribute("x",x-9); label.setAttribute("y",y+15); label.setAttribute("text-anchor","middle");
+          label.textContent = join.label;
+          group.append(dot,label);
+          svg.append(group);
+        }
+        const stop = model.review?.stop;
+        const gate = overview && positions.get(stop?.at);
+        const target = nodes.get(nodes.get(stop?.at)?.trial?.targets.stop);
+        if (gate && target) {
+          const chip = h("button",stop.label,"gate-stop");
+          chip.type = "button";
+          chip.setAttribute("aria-label",stop.label + "，" + target.label);
+          box(chip,gate.x+columnWidth-37,gate.y-13,74,26);
+          chip.addEventListener("click",() => enterNode(target,chip));
+          const line = document.createElementNS(svgNS,"path");
+          line.classList.add("gate-stop-edge");
+          line.setAttribute("d",`M ${gate.x + frame.nodeWidth/2} ${gate.y} H ${gate.x+columnWidth-40}`);
+          svg.append(line);
+          $("nodes").append(chip);
+        }
+      }
+      if (fitted && viewport.clientWidth) fit();
+      else scale(zoom);
+    }
+    const routeButtons = model.routes.map(item => {
+      const button = h("button", item.label);
+      button.type = "button";
+      button.dataset.route = item.id;
+      button.addEventListener("click", () => {
+        if (route === item.id && !stepOpen) return;
+        stepOpen = false;
+        chooseStep(item.start, {routeId: item.id, reveal: true});
+      });
+      $("routes").append(button);
+      return {item, button};
+    });
+
+    function visibleEdges() {
+      return model.edges.filter(edge => edge.views ? edge.views.includes(route) :
+        route === "all" || (edge.routes || [edge.kind]).includes(route));
+    }
+    function visibleNodes(edges) {
+      const placements = (routes.get(route).layout || model).positions;
+      if (placements) return new Set(Object.keys(placements));
+      if (route === "all") return new Set(nodes.keys());
+      const ids = new Set([routes.get(route).start]);
+      for (const edge of edges) {
+        ids.add(edge.from);
+        ids.add(edge.to);
+      }
+      return ids;
+    }
+    function objectHref(name) {
+      const context = root.host.hasAttribute("data-stacked") ? "&step=" + encodeURIComponent(selection.toLowerCase()) : "";
+      return model.peer.href.split("#", 1)[0] + "#table=" + encodeURIComponent(name) + context;
+    }
+    function priceTrial(node) {
+      const config = node.trial;
+      const trial = h("div", "", "trial"), inputs = h("div", "", "trial-inputs");
+      const values = trials.get(node.id) || [String(config.price), String(config.days)];
+      const controls = ["未税单价（元/件）", "验收后账期（天）"].map((label, i) => {
+        const wrapper = h("label", label), field = h("input");
+        field.type = "number";
+        field.step = i ? "1" : "0.01";
+        field.min = i ? "0" : "0.01";
+        field.required = true;
+        field.value = values[i];
+        wrapper.append(field);
+        inputs.append(wrapper);
+        return field;
+      });
+      const result = h("p"), next = h("button");
+      result.setAttribute("role", "status");
+      next.type = "button";
+      const metrics = h("div","","trial-metrics");
+      const metricValues = ["单位成本 · 元","单位利润 · 元","利润率"].map(label => {
+        const item = h("div"), value = h("b","—");
+        item.append(h("span",label),value);
+        metrics.append(item);
+        return value;
+      });
+      function share(snapshot) {
+        trialResult = snapshot;
+        if (root.host.stepContext) root.host.stepContext.trial = snapshot;
+        if (stacked) root.host.dispatchEvent(new CustomEvent("luz-price-trial",{detail:snapshot}));
+      }
+      function calculate() {
+        trials.set(node.id, controls.map(input => input.value));
+        next.disabled = controls.some(input => !input.validity.valid);
+        if (next.disabled) {
+          result.textContent = review ? "核对单价和账期" : "请输入大于零且最多两位小数的单价，以及非负整数账期。";
+          next.textContent = "待补全";
+          trial.dataset.result = "";
+          for (const value of metricValues) value.textContent = "—";
+          delete next.dataset.to;
+          share(null);
+          return;
+        }
+        const cents = Math.round(controls[0].valueAsNumber * 100), days = controls[1].valueAsNumber;
+        const profit = cents - config.costCents;
+        const blocked = profit * 100 < cents * config.floorPct || days > config.maxDays;
+        const needsReview = profit * 100 < cents * config.targetPct || days > config.normalDays;
+        const group = blocked ? "stop" : needsReview ? "review" : "standard";
+        const target = config.targets[group];
+        const label = {stop: "触及硬底线", review: "需两级审批", standard: "标准放行"}[group];
+        const quantity = model.scenario?.quantity;
+        share({price:cents/100, days, unitCost:config.costCents/100, margin:profit*100/cents,
+          revenue:Number.isFinite(quantity) ? cents*quantity/100 : null,
+          cost:Number.isFinite(quantity) ? config.costCents*quantity/100 : null,
+          profit:Number.isFinite(quantity) ? profit*quantity/100 : null, decision:label});
+        const rate = (profit * 100 / cents).toFixed(2) + "%";
+        trial.dataset.result = group;
+        metricValues[0].textContent = (config.costCents / 100).toFixed(2);
+        metricValues[1].textContent = (profit / 100).toFixed(2);
+        metricValues[2].textContent = rate;
+        result.textContent = review ? label : "成本 " + (config.costCents / 100) + " 元/件，预计利润 " + (profit / 100).toFixed(2) +
+          " 元/件，利润率 " + rate + "。 " + label + "。";
+        next.dataset.to = target;
+        next.textContent = review ? nodes.get(target).label + " →" : "查看下一步 → " + nodes.get(target).label;
+      }
+      inputs.addEventListener("input", calculate);
+      next.addEventListener("click", () => {
+        const target = nodes.get(next.dataset.to);
+        if (!target) return;
+        chooseStep(target.id, {routeId: target.openRoute, detailFocus: true, reveal: true});
+      });
+      trial.append(inputs);
+      if (review) {
+        const status = h("div","","trial-status");
+        status.append(result,next);
+        trial.append(metrics,status);
+      } else trial.append(result,next);
+      calculate();
+      return trial;
+    }
+    function showDetail(node) {
+      const title = $("detail-name");
+      title.textContent = review ? node.shortLabel || node.label : node.id + " · " + node.label;
+      if (review) title.setAttribute("aria-label", (business ? "" : node.id + " ") + node.label);
+      const detail = $("detail");
+      detail.replaceChildren();
+      let caseValues;
+      if (trialResult && trialResult.revenue !== null) {
+        const {price, days, margin, revenue, cost, profit} = trialResult;
+        const money = value => value.toLocaleString("zh-CN", {maximumFractionDigits: 2});
+        caseValues = {price:money(price), days, margin:margin.toFixed(2), revenue:money(revenue), cost:money(cost), profit:money(profit)};
+      }
+      const wording = (key, fallback) => caseValues && node.caseText?.[key] ?
+        node.caseText[key].replace(/\{(\w+)\}/g, (token, name) => caseValues[name] ?? token) : fallback;
+      if (review && node.trial) detail.append(priceTrial(node));
+      if (node.before && !(review && node.trial)) {
+        const state = h("p", "", "state-change");
+        state.append(node.before, " → ", h("b", node.decisionState || node.state));
+        detail.append(state);
+      }
+      const details = h("dl");
+      const row = (label, value, container = details) => {
+        const content = h("dd");
+        content.append(value);
+        container.append(h("dt", label), content);
+      };
+      if (business) {
+        row("经手",node.role);
+        row("来源或去向",node.entry);
+        row("交接内容",node.action);
+      } else {
+        if (review) row("办理人",node.role);
+        else row("办理人及入口",node.role + " · " + node.entry);
+        row("开始条件", node.when);
+        row("办理与结果", wording("action", node.action));
+      }
+      if (!(review && node.trial)) detail.append(details);
+      if (!review && node.trial) detail.append(priceTrial(node));
+      if (node.rules?.length) {
+        const list = h("ul", "", "decision-set");
+        for (const rule of node.rules) {
+          const item = h("li", "", rule.tone);
+          item.append(h("b", rule.label), rule.text);
+          list.append(item);
+        }
+        if (node.trial) {
+          const thresholds = h("details", "", "evidence");
+          thresholds.append(h("summary", review ? "放行规则" : "三条定价规则"), list);
+          detail.append(thresholds);
+        } else detail.append(list);
+      }
+      const outgoing = model.edges.filter(edge => edge.from === node.id && !edge.diagramOnly &&
+        (edge.views || visibleEdges().includes(edge)));
+      if (outgoing.length && !node.trial) {
+        const onward = h("dl"), next = h("div", "", "handoffs");
+        for (const edge of outgoing) {
+          const target = nodes.get(edge.to);
+          const button = h("button", (edge.label ? edge.label + " → " : "") + target.label);
+          button.type = "button";
+          button.dataset.to = target.id;
+          button.addEventListener("click", () => chooseStep(target.id, {
+            routeId: edge.openRoute || target.openRoute, detailFocus: true, reveal: true,
+          }));
+          next.append(button);
+        }
+        row("按结果交接", next, onward);
+        detail.append(onward);
+      }
+      if (business) {
+        if (node.exception) {
+          const exception = h("dl");
+          row(node.exception.label,node.exception.detail,exception);
+          detail.append(exception);
+        }
+        if (model.peer && stacked) {
+          const link = h("a","查看数据库","data-ref");
+          link.href = model.peer.href;
+          link.addEventListener("click", () => {
+            popup.close();
+            root.host.dispatchEvent(new CustomEvent("luz-jump-data"));
+          });
+          detail.append(link);
+        }
+        return;
+      }
+      const record = h("details", "", "evidence"), contract = h("dl");
+      record.append(h("summary", review ? "办理依据" : "办理依据与留痕"), contract);
+      if (review) {
+        row("办理入口",node.entry,contract);
+        if (node.trial) {
+          row("办理人",node.role,contract);
+          row("开始条件",node.when,contract);
+          row("目标价",node.action,contract);
+        }
+      }
+      if (node.permission) row("谁有权限", node.permission, contract);
+      if (node.proof) row("完成凭证", wording("proof", node.proof), contract);
+      if (node.timing) row("时限与接手", node.timing, contract);
+      if (node.data?.length) {
+        const dataRows = h("dl");
+        for (const [access, label] of [["read", "读取"], ["write", "写入"], ["update", "更新"], ["", "业务对象"]]) {
+          const refs = h("span");
+          for (const item of node.data.filter(item => (item.access || "") === access)) {
+            const name = [item.id, item.label].filter(Boolean).join(" ");
+            const ref = h(model.peer ? "a" : "span", name);
+            if (review) ref.classList.add("data-ref");
+            if (model.peer) {
+              ref.href = objectHref(item.table);
+              if (root.host.hasAttribute("data-route")) ref.addEventListener("click", e => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                const origin = stepTrigger?.isConnected ? stepTrigger : nodeButtons.get(selection);
+                root.host.dispatchEvent(new CustomEvent("luz-open-object",{detail:{table:item.table,origin}}));
+              });
+            }
+            if (item.condition) ref.append("（" + item.condition + "）");
+            refs.append(ref, " ");
+          }
+          if (refs.childNodes.length) row(label, refs, dataRows);
+        }
+        detail.append(dataRows);
+      }
+      if (contract.childElementCount) detail.append(record);
+      if (node.exception) {
+        const exp = h("details", "", "exception");
+        exp.append(h("summary", review ? node.exception.label : node.exception.id + " · " + node.exception.label), h("p", node.exception.detail));
+        $("detail").append(exp);
+      }
+    }
+    function sendDataContext(fromAddress = false, viaTable = "") {
+      const node = nodes.get(selection), refs = node.data || [];
+      port?.postMessage(refs.map(({table, access}) => ({table, access})));
+      if (root.host.hasAttribute("data-stacked")) {
+        const primary = refs.find(item => item.id === node.primaryData || item.table === node.primaryData) || refs.find(item => item.access === "write")
+          || refs.find(item => item.access === "update") || refs[0];
+        root.host.stepContext = {id: node.id, label: node.label, shortLabel: node.shortLabel, role: node.role, lane: node.lane,
+          before: node.before, state: node.state, refs, primary: primary?.table, fromAddress, viaTable, trial:trialResult};
+        root.host.dispatchEvent(new CustomEvent("luz-process-select", {bubbles: true, detail: root.host.stepContext}));
+      }
+    }
+    function showDataUsage() {
+      const boundToTable = node => node.data?.some(ref => ref.table === selectedTable);
+      for (const button of root.querySelectorAll("[data-step]")) {
+        const node = nodes.get(button.dataset.step);
+        button.toggleAttribute("data-related", Boolean(boundToTable(node)));
+        button.toggleAttribute("data-preview", Boolean(node.data?.some(ref => previewTables.includes(ref.table))));
+      }
+      const owner = nodes.get(selection).data?.find(item => item.table === selectedTable);
+      const related = model.nodes.filter(boundToTable);
+      const context = $("object-context");
+      context.hidden = business || !stacked || !related.length;
+      if (!context.hidden) context.textContent = (owner?.label || selectedTable) + " · " + related.length + " 个关联步骤" +
+        (owner?.access ? " · 当前步骤" + accessNames[owner.access] : "");
+      $("linked-backlinks").hidden = business || !owner;
+      if (business || !owner) return;
+      $("linked-object").textContent = [owner.id, owner.label].filter(Boolean).join(" · ");
+      $("linked-record").href = objectHref(selectedTable);
+      $("linked-steps").replaceChildren(...model.nodes.filter(boundToTable).map(node => {
+        const button = h("button", node.id + " " + node.label);
+        button.type = "button";
+        button.addEventListener("click", () => {
+          chooseStep(node.id, {detailFocus: true, reveal: true});
+        });
+        return button;
+      }));
+    }
+    if (stacked) {
+      root.host.addEventListener("luz-linked-object", ({detail}) => {
+        selectedTable = detail.table || "";
+        const related = model.nodes.filter(node => node.data?.some(ref => ref.table === selectedTable));
+        const requested = related.find(node => node.id === detail.step);
+        if (related.length && (requested ? requested.id !== selection : !related.some(node => node.id === selection))) {
+          const sameLane = business ? related.filter(node => node.lane === nodes.get(selection).lane) : [];
+          const candidates = sameLane.length ? sameLane : related;
+          const primary = business && candidates.find(node => node.primaryData === selectedTable);
+          const chosen = requested || primary || ["write","update","read"].map(access => candidates.find(node =>
+            node.data.some(ref => ref.table === selectedTable && ref.access === access))).find(Boolean) || related[0];
+          stepOpen = false;
+          chooseStep(chosen.id,{viaTable:selectedTable,update:false,reveal:true});
+        } else showDataUsage();
+      }, {signal});
+      root.host.addEventListener("luz-object-preview", ({detail}) => {
+        previewTables = detail;
+        showDataUsage();
+      }, {signal});
+      root.host.addEventListener("luz-open-linked-step", ({detail}) => {
+        if (!nodes.has(detail.id)) return;
+        stepOpen = true;
+        stepTrigger = detail.origin || null;
+        chooseStep(detail.id,{viaTable:detail.table,detailFocus:true,reveal:true});
+      }, {signal});
+    }
+    function connectDataView() {
+      if (!model.peer?.linked) {
+        linkedFrame.remove();
+        return;
+      }
+      function makeBridge() {
+        port?.close();
+        const bridge = new MessageChannel();
+        port = bridge.port1;
+        port.onmessage = ({data}) => {
+          if (!nodes.get(selection).data?.some(item => item.table === data?.table)) return;
+          selectedTable = data.table;
+          showDataUsage();
+        };
+        return bridge.port2;
+      }
+      signal.addEventListener("abort", () => port?.close(), {once: true});
+      const inlineModel = document.getElementById(model.peer.modelId || "");
+      if (inlineModel && customElements.get("luz-data-foundation")) {
+        const graph = h("luz-data-foundation");
+        graph.setAttribute("data-context-view", "");
+        graph.model = JSON.parse(inlineModel.textContent);
+        linkedFrame.replaceWith(graph);
+        $("linked").hidden = false;
+        graph.dispatchEvent(new CustomEvent("luz-step-data", {detail: makeBridge()}));
+        sendDataContext();
+        return;
+      }
+      let url;
+      try { url = new URL(model.peer.href, document.baseURI); }
+      catch { return; }
+      const localFile = location.protocol === "file:" && url.protocol === "file:";
+      if (!localFile && (!["https:", "http:"].includes(url.protocol) || url.origin !== location.origin)) return;
+      url.searchParams.set("embed", "flow");
+      url.hash = "";
+      linkedFrame.addEventListener("load", () => {
+        // The file preview sends only model identifiers over the dedicated channel.
+        linkedFrame.contentWindow.postMessage("luz-step-data", localFile ? "*" : url.origin, [makeBridge()]);
+        sendDataContext();
+      }, {signal});
+      $("linked").hidden = false;
+      linkedFrame.src = url.href;
+    }
+    function draw() {
+      if (drawnRoute !== route) buildDiagram();
+      const edges = visibleEdges();
+      const ids = visibleNodes(edges);
+      for (const {item, button} of routeButtons) button.setAttribute("aria-pressed", String(item.id === route));
+      const lane = nodes.get(selection).lane;
+      for (const band of $("bands").querySelectorAll("[data-lane]"))
+        band.toggleAttribute("data-current", business && band.dataset.lane === lane);
+      for (const {edge, group} of edgeElements) {
+        group.style.display = edges.includes(edge) ? "" : "none";
+        group.toggleAttribute("data-current",business && nodes.get(edge.from).lane === lane);
+      }
+      for (const [id, button] of nodeButtons) {
+        button.hidden = !ids.has(id);
+        button.setAttribute("aria-pressed", String(selection === id));
+      }
+      const viewNodes = model.nodes.filter(node => ids.has(node.id));
+      const primary = review ? routes.get(route).layout?.primary : null;
+      if (primary) {
+        const order = new Map(primary.map((id,index) => [id,index]));
+        viewNodes.sort((a,b) => (order.get(a.id) ?? primary.length) - (order.get(b.id) ?? primary.length));
+      }
+      const options = viewNodes.map(item => {
+        const option = h("option", (business ? "" : item.id + " ") + item.label);
+        option.value = item.id;
+        return option;
+      });
+      select.replaceChildren(...options);
+      select.value = selection;
+      const list = $("step-list");
+      const scroll = list.scrollTop;
+      const laneNames = new Map((routes.get(route).layout?.lanes || model.lanes).map(lane => [lane.id,lane.label]));
+      list.replaceChildren(...viewNodes.map(node => {
+        const li = h("li"), button = h("button", review ? "" : node.label);
+        button.type = "button";
+        if (review) {
+          const target = h("span","","row-target"), marker = h("i","","flow-list-marker");
+          marker.dataset.kind = node.decision || node.trial ? "gate" : node.kind || "main";
+          marker.setAttribute("aria-hidden","true");
+          target.append(marker,node.diagramLabel || node.shortLabel || node.label);
+          const lane = (routes.get(route).layout?.positions?.[node.id] || [null,node.lane])[1];
+          const context = business ? node.channel || node.role : [node.diagramCondition,laneNames.get(lane) || node.role].filter(Boolean).join(" · ");
+          button.append(target,h("small",context));
+        } else button.append(h("small", node.role));
+        button.setAttribute("aria-pressed", String(node.id === selection));
+        button.dataset.step = node.id;
+        hints.bind(button,node.id);
+        button.addEventListener("click", () => enterNode(node,button));
+        li.append(button);
+        return li;
+      }));
+      list.scrollTop = scroll;
+      if (list.clientHeight) {
+        const current = list.querySelector('[aria-pressed="true"]').getBoundingClientRect();
+        const bounds = list.getBoundingClientRect();
+        if (current.top < bounds.top) list.scrollTop += current.top - bounds.top;
+        else if (current.bottom > bounds.bottom) list.scrollTop += current.bottom - bounds.bottom;
+      }
+      showDetail(nodes.get(selection));
+      displayDepth();
+      $("linked-name").textContent = nodes.get(selection).label + " · 关联数据";
+    }
+    function chooseStep(id, {routeId, detailFocus = false, reveal = false, update = true, viaTable = ""} = {}) {
+      if (!nodes.has(id)) return;
+      if (routes.has(routeId)) route = routeId;
+      if (!visibleNodes(visibleEdges()).has(id)) route = nodes.get(id).homeRoute || model.routes[0].id;
+      selection = id;
+      if (stacked) selectedTable = viaTable;
+      else if (!nodes.get(id).data?.some(item => item.table === selectedTable)) selectedTable = "";
+      draw();
+      showDataUsage();
+      sendDataContext(!update && !viaTable, viaTable);
+      if (update && deepLinks && (location.hash !== "#" + id.toLowerCase() || history.state?.flowRoute !== route || history.state?.flowDepth !== stepOpen)) {
+        try { history.pushState({flowRoute: route, flowDepth:stepOpen}, "", "#" + id.toLowerCase()); }
+        catch { location.hash = id.toLowerCase(); }
+      }
+      if (reveal) revealStep(id);
+      if (detailFocus) $("detail-name").focus({preventScroll:stacked});
+    }
+    function revealStep(id) {
+      if (!nodeButtons.has(id) || !viewport.clientWidth) return;
+      const bounds = viewport.getBoundingClientRect();
+      const target = nodeButtons.get(id).getBoundingClientRect();
+      if (target.left < bounds.left + 8 || target.right > bounds.right - 8) {
+        viewport.scrollLeft += (target.left + target.right - bounds.left - bounds.right) / 2;
+      }
+      if (target.top < bounds.top + 8 || target.bottom > bounds.bottom - 8) {
+        viewport.scrollTop += (target.top + target.bottom - bounds.top - bounds.bottom) / 2;
+      }
+    }
+    function restore() {
+      const id = deepLinks ? location.hash.slice(1).toUpperCase() : "";
+      if (root.host.hasAttribute("data-stacked")) {
+        const params = new URLSearchParams(location.hash.slice(1));
+        if (["data","table","question"].some(key => params.has(key))) {
+          const contextStep = (params.get("step") || "").toUpperCase();
+          if (nodes.has(contextStep) && contextStep !== selection) chooseStep(contextStep, {update: false, reveal: true});
+          return;
+        }
+        if (id === "FLOW" && root.host.stepContext) return;
+      }
+      if (root.host.hasAttribute("data-route") && /^(DATA$|TABLE=|QUESTION=)/.test(id)) return;
+      if (nodes.has(id)) {
+        if (stacked) stepOpen = history.state?.flowDepth ?? !business;
+        chooseStep(id, {routeId: history.state?.flowRoute || nodes.get(id).openRoute, update: false, reveal: true});
+      } else {
+        const initial = route === model.routes[0].id && nodes.has(model.initial) ? model.initial : routes.get(route).start;
+        chooseStep(initial, {update: false, reveal: true});
+      }
+    }
+    select.addEventListener("change", () => enterNode(nodes.get(select.value),select));
+    for (const mode of root.querySelectorAll("[data-compact-mode]")) {
+      mode.addEventListener("click", () => {
+        root.querySelector(".map").dataset.compact = mode.dataset.compactMode;
+        for (const item of root.querySelectorAll("[data-compact-mode]")) item.setAttribute("aria-pressed", String(item === mode));
+        if (viewport.clientWidth && fitted) { fit(); revealStep(selection); }
+        if (!viewport.clientWidth) draw();
+      });
+    }
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    function scale(value, center = false) {
+      const pivotX = (viewport.scrollLeft + viewport.clientWidth / 2 - sheet.offsetLeft) / zoom;
+      const pivotY = (viewport.scrollTop + viewport.clientHeight / 2) / zoom;
+      zoom = value;
+      sheet.style.width = width * zoom + "px";
+      sheet.style.height = height * zoom + "px";
+      diagram.style.transform = "scale(" + zoom + ")";
+      $("zoom").value = Math.round(zoom * 100) + "%";
+      if (center) {
+        viewport.scrollLeft = pivotX * zoom + sheet.offsetLeft - viewport.clientWidth / 2;
+        viewport.scrollTop = pivotY * zoom - viewport.clientHeight / 2;
+      }
+    }
+    function fit() {
+      scale(clamp(Math.min(viewport.clientWidth / width, viewport.clientHeight / height), stacked && viewport.clientWidth >= 680 ? .5 : .85, 1.15));
+      viewport.scrollTo(0, 0);
+    }
+    for (const button of root.querySelectorAll("[data-view]")) {
+      button.addEventListener("click", () => {
+        if (button.dataset.view === "fit") {
+          fitted = true;
+          fit();
+        } else {
+          fitted = false;
+          const direction = button.dataset.view === "in" ? 1 : -1;
+          scale(clamp(zoom * (1.2 ** direction), .75, 1.85), true);
+        }
+      });
+    }
+    viewport.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || event.pointerType !== "mouse" || event.target.closest("button")) return;
+      event.preventDefault();
+      viewport.focus({preventScroll: true});
+      dragging = {id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
+      viewport.setPointerCapture(event.pointerId);
+      viewport.dataset.dragging = "";
+    });
+    viewport.addEventListener("pointermove", event => {
+      if (dragging?.id !== event.pointerId) return;
+      viewport.scrollLeft = dragging.left + dragging.x - event.clientX;
+      viewport.scrollTop = dragging.top + dragging.y - event.clientY;
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      viewport.addEventListener(type, () => { dragging = null; delete viewport.dataset.dragging; });
+    }
+    draw();
+    if (deepLinks) restore();
+    if (root.host.hasAttribute("data-stacked") && !root.host.stepContext) sendDataContext(true);
+    connectDataView();
+    let lastWidth = viewport.clientWidth, lastHeight = viewport.clientHeight;
+    const resize = new ResizeObserver(() => {
+      const changed = lastWidth !== viewport.clientWidth || lastHeight !== viewport.clientHeight;
+      lastWidth = viewport.clientWidth;
+      lastHeight = viewport.clientHeight;
+      if (!changed || !fitted || !viewport.clientWidth) return;
+      if (stacked) { drawnRoute = null; draw(); showDataUsage(); }
+      else fit();
+      revealStep(selection);
+    });
+    resize.observe(viewport);
+    signal.addEventListener("abort", () => resize.disconnect(), {once: true});
+    if (deepLinks) {
+      window.addEventListener("popstate", restore, {signal});
+      window.addEventListener("hashchange", restore, {signal});
+    }
+  }
+
+  class LuzBusinessProcess extends HTMLElement {
+    #controller;
+    #model;
+
+    connectedCallback() {
+      if (!this.shadowRoot) this.attachShadow({mode: "open"});
+      if (!this.#model && this.hasAttribute("model-id")) {
+        const data = this.getRootNode().getElementById(this.getAttribute("model-id"));
+        if (data) this.#model = JSON.parse(data.textContent);
+      }
+      this.#show();
+    }
+
+    disconnectedCallback() { this.#controller?.abort(); }
+
+    set model(value) {
+      this.#model = value;
+      if (this.isConnected) this.#show();
+    }
+
+    #show() {
+      this.#controller?.abort();
+      this.shadowRoot.replaceChildren();
+      if (!this.#model) return;
+      this.shadowRoot.append(ui.content.cloneNode(true));
+      this.#controller = new AbortController();
+      const deepLinks = this.hasAttribute("data-deep-links");
+      if (deepLinks && !this.hasAttribute("data-route")) {
+        document.title = this.#model.title;
+        const heading = document.getElementById("page-title");
+        if (heading) heading.textContent = this.#model.title;
+      }
+      mountProcess(this.shadowRoot, this.#model, deepLinks, this.#controller.signal);
+    }
+  }
+
+  customElements.define("luz-business-process", LuzBusinessProcess);
+})();
+</script>
+</body>
+</html>
