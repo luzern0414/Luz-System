@@ -1,0 +1,2760 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://developers.weixin.qq.com/miniprogram/design/",
+      "title": "微信小程序设计指南",
+      "page_title": "微信小程序设计指南",
+      "domain": "qq.com",
+      "category": "交互流程",
+      "evidence": "导航要告诉用户当前在哪、可以去哪、如何回去；次级页面左上角提供返回；标签分页 2–5 个；原生底部标签栏只用于首页级页面；所有页面右上角保留胶囊",
+      "borrowable": "标签独立、二级页返回、异常状态必须给出下一步",
+      "not_copyable": "微信官方组件样式",
+      "supports": "页面框架、底部标签、返回按钮、结果页与异常处理",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-3b83b53a-58ca-40e6-9b59-db9993a14af1",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://procomponents.ant.design/components/table",
+      "title": "后台高级表格",
+      "page_title": "ProTable 高级表格 - ProComponents",
+      "domain": "ant.design",
+      "category": "页面结构",
+      "evidence": "组件导航列出批量操作、搜索表单、列表工具栏三个区块",
+      "borrowable": "列表页按搜索表单 → 工具栏 → 表格 → 批量操作组织",
+      "not_copyable": "组件代码与示例数据",
+      "supports": "订单管理、用户管理、套餐管理列表页",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-6f0b906d-95d0-4552-a7e0-5116c0de77b1",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://procomponents.ant.design/components/layout",
+      "title": "后台高级布局",
+      "page_title": "ProLayout 高级布局 - ProComponents",
+      "domain": "ant.design",
+      "category": "页面结构",
+      "evidence": "布局文档包含收起展开、自定义菜单宽度、自动切割菜单",
+      "borrowable": "左侧菜单可收起、顶部仅放门店与账号",
+      "not_copyable": "样式主题",
+      "supports": "后台整体框架",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-95663bf9-0edf-448e-ab48-fafae3142e40",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://element-plus.org/zh-CN/component/table.html",
+      "title": "Element Plus 表格",
+      "page_title": "Table 表格 | Element Plus",
+      "domain": "element-plus.org",
+      "category": "组件状态",
+      "evidence": "表格支持固定表头、排序、表头筛选、多选、空数据、加载状态",
+      "borrowable": "表头筛选、固定表头、加载与空状态",
+      "not_copyable": "示例数据",
+      "supports": "F-301，F-201",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-8e1bcd5d-0477-4301-a3a7-cd5f67f763fc",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://github.com/small-bears/gyms",
+      "title": "健身俱乐部管理系统开源项目",
+      "page_title": "small-bears/gyms: 健身俱乐部网站  java springboot vue ssm mysql python Django 健身房管理系统(源代码+数据库+配套论文+ppt) 管理员：用户、执教教练、健身百科、课程类型、课程信息、课程报名、健身商品、商品分类、预约教练、会员卡、商品订单、充值信息、健身论坛、系统管理、我的信息 用户：当游客打开系统的网址后，php,Flask,node.js,SSM,JSP,Uniapp,hadoop,spark,hive,ThinkPhp,Flask,Koa,Express,Springcloud,ASP.Net,C#,Mysql,大数据毕业设计,基于微信小程序,Ai对话,协同过滤推荐算法,基于安卓,机器学习,深度学习,",
+      "domain": "github.com",
+      "category": "页面结构",
+      "evidence": "管理员菜单包含用户、执教教练、课程、会员卡、商品订单、充值信息等",
+      "borrowable": "后台以会员、会员卡、订单为核心菜单",
+      "not_copyable": "代码、界面、数据库与论文内容",
+      "supports": "后台菜单与会员卡管理",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "健身",
+        "健身房",
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-63d75535-9235-4dd7-b591-490e68d13b52",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html",
+      "title": "小程序发起支付",
+      "page_title": "支付 / wx.requestPayment",
+      "domain": "qq.com",
+      "category": "交互流程",
+      "evidence": "发起支付接口提供成功、失败、结束三种回调",
+      "borrowable": "支付后分别进入成功、失败可重试两种结果界面",
+      "not_copyable": "接口参数与示例",
+      "supports": "购卡支付结果页",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-4b1510e6-5f59-4b54-be12-3013306b0047",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/component/camera.html",
+      "title": "小程序相机组件",
+      "page_title": "媒体组件 / camera",
+      "domain": "qq.com",
+      "category": "交互流程",
+      "evidence": "系统相机组件，需要用户授权使用相机",
+      "borrowable": "拍摄前先请求相机授权，拒绝时提供去设置与改用相册上传",
+      "not_copyable": "示例代码",
+      "supports": "人脸录入拍摄页",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-d2e264bd-e213-41e9-b957-5e28035f25c1",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html",
+      "title": "小程序订阅消息",
+      "page_title": "开放能力 / 消息 / 订阅消息 / 小程序订阅消息（用户通过弹窗订阅）开发指南",
+      "domain": "qq.com",
+      "category": "交互流程",
+      "evidence": "订阅通过弹窗由用户授权，用户可勾选总是保持以上选择",
+      "borrowable": "在购卡成功后请求一次订阅，不在首页强弹",
+      "not_copyable": "模板内容",
+      "supports": "核验结果与到期提醒订阅",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-c03daaea-ab62-4f40-b012-9958832b9de3",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://tdesign.tencent.com/miniprogram/components/upload",
+      "title": "小程序上传组件",
+      "page_title": "TDesign",
+      "domain": "tencent.com",
+      "category": "交互流程",
+      "evidence": "上传支持加载、重新上传、失败等多种状态，可展示进度",
+      "borrowable": "上传中显示进度，失败可重新上传",
+      "not_copyable": "组件代码",
+      "supports": "人脸照片上传",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-2f712d82-1851-42c1-8a92-d0af803e874d",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-010",
+      "url": "https://vant-ui.github.io/vant/#/zh-CN/submit-bar",
+      "title": "底部提交订单栏",
+      "page_title": "SubmitBar 提交订单栏 - Vant 4",
+      "domain": "github.io",
+      "category": "交互流程",
+      "evidence": "金额左侧文案为合计；禁用状态下不会触发提交",
+      "borrowable": "底部固定显示合计金额与支付按钮，未选套餐时禁用",
+      "not_copyable": "样式与文案",
+      "supports": "购卡确认页底部支付栏",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-5f06bd35-086d-423c-96cf-058745ecbbd1",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-011",
+      "url": "https://vant-ui.github.io/vant/#/zh-CN/coupon-list",
+      "title": "优惠券选择器",
+      "page_title": "Coupon 优惠券 - Vant 4",
+      "domain": "github.io",
+      "category": "组件状态",
+      "evidence": "分为可用优惠券列表与不可用优惠券列表，可切换选中优惠券",
+      "borrowable": "券分可用与不可用两组，不可用券显示原因",
+      "not_copyable": "样式与图形",
+      "supports": "购卡选券、我的优惠券",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-ca76a52b-a7d3-42bb-99c4-7c3470e64875",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://vant-ui.github.io/vant/#/zh-CN/empty",
+      "title": "空状态组件",
+      "page_title": "Empty 空状态 - Vant 4",
+      "domain": "github.io",
+      "category": "组件状态",
+      "evidence": "内置通用错误、网络错误等多种占位图片类型",
+      "borrowable": "空、网络错误、通用错误使用不同插图与一句话说明",
+      "not_copyable": "插图",
+      "supports": "订单、使用记录、优惠券的空与错误状态",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-e2011c6f-34e4-4f38-b3cc-db62a47ba039",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-018",
+      "url": "https://dribbble.com/shots/17378261-Gym-membership-app-UI-UX-design-Part-1",
+      "title": "健身会员应用设计稿",
+      "page_title": "Gym membership app UI/UX design - Part 1 by Mobindustry on Dribbble",
+      "domain": "dribbble.com",
+      "category": "页面结构",
+      "evidence": "照片铺满的课程卡上叠评分与时长标签，促销卡左图右文配大号折扣，背景有机圆形装饰，底部标签选中带填充",
+      "borrowable": "照片主导卡片 + 叠加信息标签 + 有机装饰背景",
+      "not_copyable": "人物照片、品牌与配色、具体文案",
+      "supports": "首页门店卡、热门会员卡、横幅",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "健身",
+        "健身房",
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "202",
+      "luzcrawl_task": "luzcrawl-bd0ff479-adc6-4bd8-9cf8-03d89a9062e2",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-019",
+      "url": "https://vant-ui.github.io/vant/#/zh-CN/swipe",
+      "title": "轮播组件",
+      "page_title": "Swipe 轮播 - Vant 4",
+      "domain": "github.io",
+      "category": "交互流程",
+      "evidence": "轮播支持自动播放、指示器与手动滑动",
+      "borrowable": "自动轮播 + 可滑动 + 短横条指示器",
+      "not_copyable": "组件代码",
+      "supports": "首页营销横幅",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-f2424579-dea6-4b47-b4a0-6239cbb4955e",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-023",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/route.html",
+      "title": "小程序页面路由",
+      "page_title": "界面渲染 / 页面间关系 / 页面路由",
+      "domain": "qq.com",
+      "category": "交互流程",
+      "evidence": "navigateTo 保留当前页入栈，navigateBack 逐层出栈，switchTab 只能打开标签页，navigateTo 与 redirectTo 不能打开标签页",
+      "borrowable": "页面内只打开二级页；结果页替换上一步；返回回到来源页",
+      "not_copyable": "接口代码",
+      "supports": "标签页独立页面栈、来源回退、支付结果替换确认订单",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-90805c2f-6b27-40a6-82da-85a9500eb817",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-024",
+      "url": "https://ant.design/docs/spec/visualization-page-cn",
+      "title": "数据可视化页设计规范",
+      "page_title": "数据可视化页 - Ant Design",
+      "domain": "ant.design",
+      "category": "页面结构",
+      "evidence": "概览优先、聚焦过滤、按需看详情；最重要指标放左上；单屏 5–9 个模块；一张卡片一个主题；指标卡、排行、图表分层",
+      "borrowable": "指标卡在顶部，下方按主题分卡，排行与明细在后",
+      "not_copyable": "组件代码与配色",
+      "supports": "驾驶舱指标卡、趋势图、占比图、排行与动态",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-437ca2d9-598d-45e3-8bc9-86ab0b8e0f58",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-025",
+      "url": "https://ant.design/docs/spec/visual-cn",
+      "title": "图表选型规范",
+      "page_title": "可视化 - Ant Design",
+      "domain": "ant.design",
+      "category": "页面结构",
+      "evidence": "趋势用折线或面积，比较用柱状，占比用饼或环图，分布用散点；提示框显示数值与单位",
+      "borrowable": "按数据关系选图；悬浮提示显示数值与单位",
+      "not_copyable": "图表库实现",
+      "supports": "营收折线、套餐占比环图、时段柱图、热力",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-ed593691-a2d1-41e6-aa05-39f92e843009",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-026",
+      "url": "https://help.shopify.com/en/manual/online-store/themes/theme-structure/sections-and-blocks",
+      "title": "店铺装修的分区与区块",
+      "page_title": "Shopify Help Center | Sections and blocks",
+      "domain": "shopify.com",
+      "category": "页面结构",
+      "evidence": "分区可拖拽排序、隐藏、删除；隐藏的分区不在店铺前台显示",
+      "borrowable": "模块列表带显隐开关与上下移，隐藏即不占位",
+      "not_copyable": "编辑器实现",
+      "supports": "小程序装修：模块显隐、排序、预览、发布",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-460b7427-c1a9-410b-a929-8936029c421e",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-027",
+      "url": "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md",
+      "title": "转场动效模式与时长",
+      "page_title": "material-components-android/docs/theming/Motion.md at master · material-components/material-components-android",
+      "domain": "github.com",
+      "category": "交互流程",
+      "evidence": "共享轴用于前进后退的层级导航，返回方向相反；淡入穿透用于底部导航目的地切换；时长与缓动曲线令牌",
+      "borrowable": "层级导航用横向滑动，标签切换用淡入，时长约 300 毫秒",
+      "not_copyable": "安卓实现代码",
+      "supports": "二级页右滑入与返回右滑出、标签切换淡入、驾驶舱动画",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-26",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-029783c3-14f2-42d3-b12c-8770d0e2eb22",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-028",
+      "url": "https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/",
+      "title": "广告盲区研究",
+      "page_title": "Banner Blindness Revisited: Users Dodge Ads on Mobile and Desktop - NN/G",
+      "domain": "nngroup.com",
+      "category": "页面结构",
+      "evidence": "用户会忽略像广告的内容：广告常见位置、动画等广告式视觉、靠近广告或促销的内容都会被跳过",
+      "borrowable": "核心信息放首屏且不做广告样式；营销集中在核心之后，数量少",
+      "not_copyable": "研究截图",
+      "supports": "首页实时客流、门店卡放在营销之前；营销模块不用动画争抢注意力",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-e1ab1653-cf04-4a0d-ae59-7f3908fe1730",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-029",
+      "url": "https://www.woshipm.com/operate/3393101.html",
+      "title": "首页运营位分级",
+      "page_title": "首页运营攻略（下）：首页运营技巧 | 人人都是产品经理",
+      "domain": "woshipm.com",
+      "category": "页面结构",
+      "evidence": "最重要的通栏在宫格入口上方，次一级在宫格下方仍在首屏，再低一级放第二屏；轮播三帧以后流量断崖式下跌",
+      "borrowable": "按活动等级决定位置，常规入口不被营销挤下首屏；不用多帧轮播堆活动",
+      "not_copyable": "电商会场结构",
+      "supports": "首页信息与营销模块分层、营销模块数量与位置",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-a797d474-dcf2-4af1-bce8-4829c14db73c",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-030",
+      "url": "https://blogs.ncl.ac.uk/web/?p=1796",
+      "title": "同页重复链接的代价",
+      "page_title": "To Link or Not to Link – When and Where to Use Hyperlinks | Go Mobile Blog",
+      "domain": "ncl.ac.uk",
+      "category": "交互流程",
+      "evidence": "引用尼尔森诺曼集团：重复链接被当作备用路径，但会增加记忆负担、浪费时间并分散注意力；把一个链接放在预期的显眼位置比在多处重复更有效",
+      "borrowable": "同一页同一目的地只保留一个入口，放在用户预期的位置",
+      "not_copyable": "博客版式",
+      "supports": "首页每个业务只有一个入口：抽奖、新人礼券、门店详情",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-a8e11557-05d7-465a-a71e-38bfa0e79de9",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-033",
+      "url": "https://carbondesignsystem.com/components/data-table/style",
+      "title": "数据表格样式",
+      "page_title": "Data table | Carbon Design System",
+      "domain": "carbondesignsystem.com",
+      "category": "组件状态",
+      "evidence": "列头行与数据行高度一致，文字在行内垂直居中；列宽按内容变化，只要求列间最小间距；分页高度与行高一致",
+      "borrowable": "表头与行同高，文字垂直居中，列宽按内容",
+      "not_copyable": "组件代码",
+      "supports": "后台表格与功能列表的行高、对齐和列宽",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-28718032-cb32-487e-8f77-1b509cd50848",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-034",
+      "url": "https://ant.design/components/table-cn",
+      "title": "表格组件",
+      "page_title": "表格 Table - Ant Design",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "列可单独设置对齐方式并统一配置；固定表头需指定列宽否则列头与内容不对齐；单元格可自动省略并悬浮提示",
+      "borrowable": "列对齐统一配置，表头与内容对齐一致",
+      "not_copyable": "组件代码",
+      "supports": "表格居中对齐、固定列宽、长文本省略",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-a5adb941-8e1e-4bbd-a689-0664450cbd77",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-035",
+      "url": "https://ant.design/components/menu-cn",
+      "title": "导航菜单分组",
+      "page_title": "导航菜单 Menu - Ant Design",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "菜单项可按分组组织，分组有独立的分组标题，分组内为菜单项；另有分割线类型",
+      "borrowable": "分组标题与菜单项样式分开，分组之间留出间隔",
+      "not_copyable": "组件代码",
+      "supports": "后台侧栏分组标题与菜单项区分",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-9b3982e5-0806-408c-aa55-7f4f39c65610",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-036",
+      "url": "https://ant.design/docs/spec/layout-cn",
+      "title": "中后台布局与栅格",
+      "page_title": "布局 - Ant Design",
+      "domain": "ant.design",
+      "category": "页面结构",
+      "evidence": "以栅格与断点组织页面，内容区随宽度自适应，避免内容超出容器",
+      "borrowable": "指标卡按可用宽度换行或等分，不用固定总宽",
+      "not_copyable": "组件代码",
+      "supports": "后台内容区与指标卡自适应，不出现右侧遮挡",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-c442aa99-b5e2-4847-8d03-d0b05a94c6d3",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-037",
+      "url": "https://www.woshipm.com/share/5956745.html",
+      "title": "超级猩猩会员与私域拆解",
+      "page_title": "百万付费会员，复购率高达60%，健身赛道新宠「超级猩猩」靠什么让用户买单？ | 人人都是产品经理",
+      "domain": "woshipm.com",
+      "category": "页面结构",
+      "evidence": "按次收费不推销年卡；小程序内有新人礼包入口引导添加企微；会员分五个成长等级并以上课积分兑换优惠券",
+      "borrowable": "新人礼包作为单一营销入口；会员权益放在个人中心",
+      "not_copyable": "品牌视觉与文案",
+      "supports": "首页新人礼券、会员等级、营销与核心分层",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-7d8188f4-988f-4822-bda7-0913d180227a",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-038",
+      "url": "https://blog.csdn.net/qq_1262330535/article/details/141439012",
+      "title": "健身房小程序功能构成",
+      "page_title": "基于微信小程序的健身房管理平台(源码+文档+调试+讲解)_健身房小程序源码-CSDN博客",
+      "domain": "csdn.net",
+      "category": "页面结构",
+      "evidence": "健身房小程序围绕会员管理、课程或场地预约、教练与会员信息、后台管理展开",
+      "borrowable": "核心业务与营销功能分开规划",
+      "not_copyable": "源码",
+      "supports": "核心功能判断：购卡、入场、记录为核心，营销为辅",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "健身",
+        "健身房",
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-12665a92-1203-4403-a69f-bc2ef3981564",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-040",
+      "url": "https://www.nngroup.com/articles/confirmation-dialog",
+      "title": "确认弹窗指南",
+      "page_title": "Confirmation Dialogs Can Prevent User Errors - NN/G",
+      "domain": "nngroup.com",
+      "category": "交互流程",
+      "evidence": "确认弹窗只用于后果严重的操作，过度使用会让用户不看就点确定；写明具体后果，按钮用具体动作词",
+      "borrowable": "只对重要修改确认，写清对象和后果，按钮写“确认下架”",
+      "not_copyable": "原文与配图",
+      "supports": "下架、停用、冻结、暂停活动、改价二次确认",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-d4f947d9-c6aa-4bf0-a3f7-935b73c6f0ee",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-041",
+      "url": "https://ant.design/components/switch-cn",
+      "title": "开关组件",
+      "page_title": "开关 Switch - Ant Design",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "开关切换会直接触发状态改变，与需配合提交的复选框不同；支持加载中与禁用状态",
+      "borrowable": "状态类字段用行内开关直接生效，执行中显示加载",
+      "not_copyable": "组件代码与样式",
+      "supports": "套餐上下架、优惠券发放、账户启用、抽奖活动开关",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-cfa31eca-60ba-455f-98dd-45006c5dfdc0",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-042",
+      "url": "https://ant.design/components/popconfirm-cn",
+      "title": "气泡确认框",
+      "page_title": "气泡确认框 Popconfirm - Ant Design",
+      "domain": "ant.design",
+      "category": "交互流程",
+      "evidence": "气泡确认在元素旁弹出，比居中对话框更轻；可按条件决定是否弹出确认",
+      "borrowable": "按条件触发确认的做法；本项目统一用居中确认框",
+      "not_copyable": "组件代码与样式",
+      "supports": "有条件的二次确认：关闭类确认，开启类直接生效",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-9ef4aaaf-662f-4895-b1f2-26ea54018b3e",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-043",
+      "url": "https://www.nngroup.com/articles/toggle-switch-guidelines",
+      "title": "开关设计指南",
+      "page_title": "Toggle-Switch Guidelines - NN/G",
+      "domain": "nngroup.com",
+      "category": "组件状态",
+      "evidence": "开关应立即生效，不需要再点保存；标签简洁、状态清楚",
+      "borrowable": "开关即时生效，旁边显示当前状态文字",
+      "not_copyable": "原文与配图",
+      "supports": "行内开关立即生效并提示结果",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-39e109fb-6ea9-4642-bc3f-32360b0f4953",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-044",
+      "url": "https://ant.design/components/upload-cn",
+      "title": "上传组件",
+      "page_title": "上传 Upload - Ant Design",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "支持点击与拖拽上传、照片墙、已上传列表、上传进度、删除与预览",
+      "borrowable": "照片墙形式管理相册，显示数量上限与上传入口",
+      "not_copyable": "组件代码与样式",
+      "supports": "门店相册上传、删除、封面、说明",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-1f6624a6-5800-4bf4-bf8b-5a4b5581e28d",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-045",
+      "url": "https://www.nngroup.com/articles/drag-drop",
+      "title": "拖放设计指南",
+      "page_title": "Drag–and–Drop: How to Design for Ease of Use - NN/G",
+      "domain": "nngroup.com",
+      "category": "交互流程",
+      "evidence": "拖放适合排序与分组；需要明显的可拖动标识、拖动中与放下位置反馈，并提供键盘等替代方式",
+      "borrowable": "拖动手柄、放置位置高亮、方向键排序作为替代",
+      "not_copyable": "原文与配图",
+      "supports": "相册、设施、须知、套餐拖动排序",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-27",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-f5ebe36d-d542-4cd0-b30d-aab2d81a0131",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability",
+      "title": "尼尔森诺曼集团 首页可用性十条",
+      "page_title": "Top 10 Guidelines for Homepage Usability - NN/G",
+      "domain": "nngroup.com",
+      "category": "前端规则",
+      "evidence": "首页先用一句话说明网站是谁、做什么；页面标题利于搜索与收藏；大型网站要有搜索；访客常从深链接进入内页",
+      "borrowable": "首屏价值一句话 + 主行动；每页能独立成立",
+      "not_copyable": "原文与示例截图",
+      "supports": "网站首屏与页面类型",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-071"
+    },
+    {
+      "url": "https://m3.material.io/foundations/layout/applying-layout/window-size-classes",
+      "title": "谷歌材料设计第三版 断点",
+      "page_title": "Breakpoints – Material Design 3",
+      "domain": "material.io",
+      "category": "前端规则",
+      "evidence": "五个断点：紧凑、中等、展开、大、超大；按断点而不是具体设备设计，跨断点时决定元素显示、拆分、缩放、移位或替换",
+      "borrowable": "600 / 840 / 1200 / 1600 断点与栅格",
+      "not_copyable": "原文与示例截图",
+      "supports": "响应与适配",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-072"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content",
+      "title": "尼尔森诺曼集团 字母形阅读模式",
+      "page_title": "F-Shaped Pattern of Reading: Misunderstood, But Still Relevant - NN/G",
+      "domain": "nngroup.com",
+      "category": "前端规则",
+      "evidence": "访客扫读网页呈字母形等多种模式；用小标题、段首关键词、列表等版式对抗无效扫读",
+      "borrowable": "重要信息放段首，短段落多小标题",
+      "not_copyable": "原文与示例截图",
+      "supports": "网站正文版式",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-073"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/footers",
+      "title": "尼尔森诺曼集团 页脚设计模式",
+      "page_title": "Web Page Footers 101: Design Patterns and When to Use Each - NN/G",
+      "domain": "nngroup.com",
+      "category": "前端规则",
+      "evidence": "页脚是每页底部的固定区域，已成为完成任务的重要参照：联系方式、法务、站点导航等",
+      "borrowable": "页脚放联系方式、法务、备案与主要链接",
+      "not_copyable": "原文与示例截图",
+      "supports": "网站页脚",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-074"
+    },
+    {
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "title": "谷歌搜索中心 搜索引擎优化入门指南",
+      "page_title": "SEO 新手指南：基础知识 | Google 搜索中心  |  Documentation  |  Google for Developers",
+      "domain": "google.com",
+      "category": "前端规则",
+      "evidence": "标题链接来自页面标题元素，帮助用户决定点击；图片写替代文本；重复内容指向首选网址",
+      "borrowable": "每页写标题、描述与图片替代文本",
+      "not_copyable": "原文与示例截图",
+      "supports": "网站页面标题与描述",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-075"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/menu-design",
+      "title": "尼尔森诺曼集团 菜单设计清单",
+      "page_title": "Menu-Design Checklist: 17 UX Guidelines - NN/G",
+      "domain": "nngroup.com",
+      "category": "前端规则",
+      "evidence": "桌面网站不要把导航收进菜单按钮；链接与背景对比清楚；在菜单中标出当前位置；大菜单不遮住整屏",
+      "borrowable": "桌面导航展开、当前位置高亮",
+      "not_copyable": "原文与示例截图",
+      "supports": "网站与后台导航",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-076"
+    },
+    {
+      "url": "https://atomicdesign.bradfrost.com/chapter-2",
+      "title": "原子设计方法 第二章",
+      "page_title": "Atomic Design Methodology | Atomic Design by Brad Frost",
+      "domain": "bradfrost.com",
+      "category": "前端规则",
+      "evidence": "界面由原子、分子、组织、模板、页面由小到大组合",
+      "borrowable": "组件由视觉基础组合，页面由组件组合",
+      "not_copyable": "原文与示例截图",
+      "supports": "规范的层次",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-077"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction",
+      "title": "微软 人机交互指南",
+      "page_title": "Guidelines for Human-AI Interaction - Microsoft Research",
+      "domain": "microsoft.com",
+      "category": "前端规则",
+      "evidence": "人工智能交互十八条指南，经过四步验证，覆盖交互前、交互中、出错时与长期使用",
+      "borrowable": "说明能做什么、出错时易于纠正",
+      "not_copyable": "原文与示例截图",
+      "supports": "智能体设计理念",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-078"
+    },
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/generative-ai",
+      "title": "苹果人机界面指南 生成式人工智能",
+      "page_title": "Generative AI | Apple Developer Documentation",
+      "domain": "apple.com",
+      "category": "前端规则",
+      "evidence": "设定清楚的预期，说明人工智能功能能做与不能做的事；让用户能关闭、撤销或重试生成内容；标明哪里用了人工智能",
+      "borrowable": "标明生成内容，可撤销、可重试、可停止",
+      "not_copyable": "原文与示例截图",
+      "supports": "智能体消息与纠错",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-079"
+    },
+    {
+      "id": "SRC-062",
+      "url": "https://en.wikipedia.org/wiki/Chartjunk",
+      "title": "维基百科 图表垃圾",
+      "page_title": "Chartjunk - Wikipedia",
+      "domain": "wikipedia.org",
+      "category": "前端规则",
+      "evidence": "不必要的元素包括浓重或深色的网格线、装饰性底纹、不必要的立体维度与渐变，它们不传达数据",
+      "borrowable": "网格用最浅的线色，去掉渐变填充与立体",
+      "not_copyable": "原文",
+      "supports": "图表网格、填充与装饰",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-270734d2-7627-4bfc-a576-eee3f57bf86b",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-064",
+      "url": "https://www.nngroup.com/articles/icon-usability",
+      "title": "尼尔森诺曼集团 图标可用性",
+      "page_title": "Icon Usability - NN/G",
+      "domain": "nngroup.com",
+      "category": "前端规则",
+      "evidence": "多数图标没有统一含义，必须在图标旁配可见文字标签；导航图标尤其需要标签，不能只靠悬停显示",
+      "borrowable": "用于判断已采用图标的含义是否清楚、文字标签是否有助于识别；这是本地采用说明，不是逐字摘录，也不表示每个按钮都必须有图标。",
+      "not_copyable": "示例截图",
+      "supports": "已使用图标的标签与可理解性；是否采用图标由已确认需求决定",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-735db960-4f6f-4958-abb0-a6e2c5726101",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-069",
+      "url": "https://carbondesignsystem.com/elements/icons/usage",
+      "title": "碳设计体系 图标用法",
+      "page_title": "Icons | Carbon Design System",
+      "domain": "carbondesignsystem.com",
+      "category": "前端规则",
+      "evidence": "组件内图标常用 16 像素，也可用 20、24、32；全产品图标尺寸一致；16 与 20 像素图标与 14、16 像素文字搭配平衡；图标为单色并与文字同样满足 4.5:1",
+      "borrowable": "按钮内 16 像素，菜单 20 像素，单色",
+      "not_copyable": "图标库",
+      "supports": "按钮与菜单图标尺寸",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-18ea6f46-6539-47f2-a30e-1970fad0c495",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-070",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data",
+      "title": "苹果人机界面指南 图表数据",
+      "page_title": "Charting data | Apple Developer Documentation",
+      "domain": "apple.com",
+      "category": "前端规则",
+      "evidence": "保持图表简单，让用户自己选择查看更多细节；不要把尽可能多的数据塞进图表，过多数据会让图表视觉上过载",
+      "borrowable": "一张图一个问题，去掉装饰",
+      "not_copyable": "原文",
+      "supports": "驾驶舱图表",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-891208f6-2312-4976-b678-3cb8b241f347",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-080",
+      "url": "https://www.xiaoshouyi.com/",
+      "title": "销售易首页",
+      "page_title": "Neocrm销售易(仁科互动)-CRM领导品牌-更多500强企业信赖的CRM",
+      "domain": "xiaoshouyi.com",
+      "category": "页面结构",
+      "evidence": "首页按“营销获客、销售管理、客户服务”业务域组织功能，每个业务域下并列智能体与客户360、线索到回款等功能入口",
+      "borrowable": "按业务域组织导航；智能体与业务模块并列而非替代",
+      "not_copyable": "品牌名、宣传文案、插图、配色",
+      "supports": "F-101，F-301",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-8cb33186-18f7-4df0-94e1-d210d8869de4",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-081",
+      "url": "https://www.apollo.io/",
+      "title": "Apollo 首页",
+      "page_title": "The AI GTM System for Go-to-Market Teams | Apollo",
+      "domain": "apollo.io",
+      "category": "页面结构",
+      "evidence": "“single, complete view of every prospect and account”；Buying signals 与 Agents research, build lists 并列为产品层",
+      "borrowable": "企业统一视图：基本信息、采购信号、关系集中在一页",
+      "not_copyable": "品牌、英文文案、版式与插图",
+      "supports": "F-202，F-204",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-0cf490d0-21ad-4c7a-86a8-8ba5ba845c4c",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-082",
+      "url": "https://www.zoominfo.com/products/sales",
+      "title": "ZoomInfo Sales 产品页",
+      "page_title": "ZoomInfo Sales - B2B Sales Prospecting Software",
+      "domain": "zoominfo.com",
+      "category": "页面结构",
+      "evidence": "Prospecting 按属性筛选目标市场；Buyer intent 按购买信号排序优先级；CRM integration 一键导出",
+      "borrowable": "线索按采购信号评分排序；列表支持一键导出",
+      "not_copyable": "品牌、数据规模宣传、页面版式",
+      "supports": "F-301，F-307",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-104eda55-d47f-4d7a-b14c-2aed75438fee",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-083",
+      "url": "https://x.ant.design/docs/spec/introduce-cn",
+      "title": "Ant Design X RICH 设计范式",
+      "page_title": "RICH 设计范式简介 - Ant Design X",
+      "domain": "ant.design",
+      "category": "交互流程",
+      "evidence": "提出 RICH 范式：意图、角色、对话、混合界面四要素，讨论会话交互与图形界面融合",
+      "borrowable": "对话负责发起与追问，结构化结果以产物面板和档案页的图形界面呈现",
+      "not_copyable": "范式命名与配图",
+      "supports": "F-101，F-107",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-8b1a8918-d49b-4878-ab88-8dcf362d5a73",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-084",
+      "url": "https://x.ant.design/components/thought-chain-cn",
+      "title": "Ant Design X 思维链组件",
+      "page_title": "思维链 ThoughtChain - Ant Design X",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "思维链节点 status 支持 loading、success、error、abort；节点可折叠、可点击打开网页",
+      "borrowable": "工具调用卡的执行中、完成、失败、中止四态与折叠交互",
+      "not_copyable": "组件源码与示例文案",
+      "supports": "F-103",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-f74fdf7c-f617-48e1-a79c-6af01f803595",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-085",
+      "url": "https://x.ant.design/components/sender-cn",
+      "title": "Ant Design X 输入框组件",
+      "page_title": "输入框 Sender - Ant Design X",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "输入框支持默认、禁用、加载状态；submitType 区分 Enter 与 Shift+Enter；header 展开面板做文件上传",
+      "borrowable": "发送按钮在生成中变为停止；附件区在输入框上方展开",
+      "not_copyable": "组件源码与示例文案",
+      "supports": "F-101，F-102，F-104",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-2a4e0a94-54ba-4ee2-8d52-a5448929d79b",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-086",
+      "url": "https://ant.design/docs/spec/colors-cn",
+      "title": "Ant Design 色彩",
+      "page_title": "色彩 - Ant Design",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "基础色板 12 色每色 10 阶（如 red-0 至 red-9），系统级与产品级两层色彩体系",
+      "borrowable": "主色取官方色板一列：品牌阶、悬停、按下、浅底四种状态色",
+      "not_copyable": "色板命名与插件推广",
+      "supports": "F-301，F-401",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-03331d39-3caf-497e-8d99-787fa316a00a",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-087",
+      "url": "https://tdesign.tencent.com/design/color",
+      "title": "TDesign 色彩",
+      "page_title": "Color 色彩 - TDesign",
+      "domain": "tencent.com",
+      "category": "组件状态",
+      "evidence": "品牌色 Blue7 #0052d9 对白对比度 6.54:1；功能色成功、错误、告警各 10 阶",
+      "borrowable": "品牌阶以白字对比达标为准；状态色独立成列",
+      "not_copyable": "腾讯蓝品牌名",
+      "supports": "F-301，F-402",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-92c12f14-4bc1-4ea0-8e7f-b08505f66867",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-088",
+      "url": "https://element-plus.org/zh-CN/component/tag.html",
+      "title": "Element Plus 标签",
+      "page_title": "Tag 标签 | Element Plus",
+      "domain": "element-plus.org",
+      "category": "组件状态",
+      "evidence": "标签提供 primary、success、info、warning、danger 类型与 light 浅色效果",
+      "borrowable": "状态标签采用浅底深字的 light 效果",
+      "not_copyable": "示例文案",
+      "supports": "F-301，F-402",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-05a4cc39-ff7f-430a-bf1a-9b3f9ca42315",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-089",
+      "url": "https://www.hubspot.com/products/sales",
+      "title": "HubSpot Sales Hub",
+      "page_title": "AI Sales Software for Pipeline & Closed Deals | HubSpot",
+      "domain": "hubspot.com",
+      "category": "页面结构",
+      "evidence": "销售软件首页以“More selling. Less everything else.”为主张，产品导航分 Products、Solutions、Pricing",
+      "borrowable": "线索跟进与销售动作集中在同一记录页",
+      "not_copyable": "品牌、文案、配色",
+      "supports": "F-301，F-303",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-4e2f8e2b-7bc4-44b1-a06e-702fbf10bf55",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-090",
+      "url": "https://x.ant.design/components/conversations-cn",
+      "title": "Ant Design X 管理对话",
+      "page_title": "管理对话 Conversations - Ant Design X",
+      "domain": "ant.design",
+      "category": "交互流程",
+      "evidence": "会话列表用于切换历史对话、受控选中当前会话，支持新建与分组",
+      "borrowable": "左侧历史对话列表，顶部新建，当前会话高亮",
+      "not_copyable": "组件源码与示例文案",
+      "supports": "F-108",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-ec2a7b78-6eff-45ec-a8ef-683a80eba998",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-091",
+      "url": "https://www.salesforce.com/sales/",
+      "title": "Salesforce Sales Cloud",
+      "page_title": "Sales Software & Solutions Powered by AI | Salesforce",
+      "domain": "salesforce.com",
+      "category": "页面结构",
+      "evidence": "Sales Cloud 主张“每一次客户互动转化为收入”，客户上下文与智能体行动在一条销售流程中",
+      "borrowable": "线索详情汇集需求、联系人、跟进记录",
+      "not_copyable": "品牌、数据宣传、文案",
+      "supports": "F-302，F-304",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-25d9c59f-2cf1-4c01-9284-a327989bb832",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-092",
+      "url": "https://element-plus.org/zh-CN/component/empty.html",
+      "title": "Element Plus 空状态",
+      "page_title": "Empty 空状态 | Element Plus",
+      "domain": "element-plus.org",
+      "category": "组件状态",
+      "evidence": "空状态组件由图片、描述与可选操作按钮组成",
+      "borrowable": "空状态：一句话写对象 + 一个行动",
+      "not_copyable": "默认插图",
+      "supports": "F-201，F-301",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-d28f1d84-5938-45a3-bed6-a419d706b3c7",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-093",
+      "url": "https://x.ant.design/docs/spec/confirm-cn",
+      "title": "Ant Design X 确认",
+      "page_title": "确认 - Ant Design X",
+      "domain": "ant.design",
+      "category": "交互流程",
+      "evidence": "显性确认在错误成本高的操作前暂停，等用户明确回应；隐性确认在回复中复述识别到的关键信息",
+      "borrowable": "需要选择企业或登录时停在交接卡片等用户处理；开始研究时复述识别出的产品与关键词",
+      "not_copyable": "文案与配图",
+      "supports": "F-105，F-101",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-59dc1ffc-d793-450e-bad4-be1b58924480",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-094",
+      "url": "https://ant.design/docs/spec/feedback-cn",
+      "title": "Ant Design 反馈",
+      "page_title": "反馈 - Ant Design",
+      "domain": "ant.design",
+      "category": "交互流程",
+      "evidence": "警告提示不打断操作、停留顶部可关闭；通知用于系统主动推送；徽标数用于聚合提示",
+      "borrowable": "采集工具未就绪时页面顶部常驻提示；任务等待处理时在会话列表加标记",
+      "not_copyable": "文案",
+      "supports": "F-104，F-401",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-fa63eb3c-f6eb-4306-b36c-450b09ba5da4",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "id": "SRC-095",
+      "url": "https://www.nngroup.com/articles/progress-indicators/",
+      "title": "NN/g 进度指示",
+      "page_title": "Progress Indicators Make a Slow System Less Insufferable - NN/G",
+      "domain": "nngroup.com",
+      "category": "交互流程",
+      "evidence": "动态进度指示（完成比例、旋转等待）降低不确定感，用户愿意等待更久；系统状态可见是首要可用性原则",
+      "borrowable": "长时间研究显示当前阶段与已完成步骤、已读公告数",
+      "not_copyable": "文章文字与配图",
+      "supports": "F-103",
+      "surfaces": [
+        "通用"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "http_status": "200",
+      "luzcrawl_task": "luzcrawl-f2fc5de5-3250-4f7d-8b23-82dc81431191",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl"
+    },
+    {
+      "url": "https://ant.design/docs/spec/font-cn",
+      "title": "Ant Design 字体规范",
+      "domain": "ant.design",
+      "category": "前端规则",
+      "evidence": "后台基准字号 14、行高 22，一个系统字号控制在 3–5 种，字重以 400 与 500/600 区分层级",
+      "borrowable": "后台正文与表格 14 像素、行高 22 的密度底线",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-096"
+    },
+    {
+      "url": "https://ant.design/docs/spec/data-format-cn",
+      "title": "Ant Design 数据格式规范",
+      "domain": "ant.design",
+      "category": "前端规则",
+      "evidence": "数字、金额、日期、时间的展示格式：金额两位小数与千分位、日期统一格式、单位与数值分开",
+      "borrowable": "导出与表格的数字、金额、日期格式",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-097"
+    },
+    {
+      "url": "https://arco.design/react/components/table",
+      "title": "Arco Design 表格",
+      "domain": "arco.design",
+      "category": "组件状态",
+      "evidence": "表格支持列对齐、固定列、列设置、筛选与排序、空状态与加载状态",
+      "borrowable": "列设置隐藏空列、表头筛选",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-098"
+    },
+    {
+      "url": "https://tdesign.tencent.com/design/fonts",
+      "title": "TDesign 字体规范",
+      "domain": "tdesign.tencent.com",
+      "category": "前端规则",
+      "evidence": "腾讯后台字阶以 14 为正文基准，按用途规定标题、正文、辅助文字的字号与行高",
+      "borrowable": "后台字阶与辅助文字只用于次要信息",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-099"
+    },
+    {
+      "url": "https://tdesign.tencent.com/vue-next/components/table",
+      "title": "TDesign 表格",
+      "domain": "tdesign.tencent.com",
+      "category": "组件状态",
+      "evidence": "表格的对齐方式、行高尺寸档位、筛选与排序、列配置、空与加载状态",
+      "borrowable": "表格行高档位与列配置",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-100"
+    },
+    {
+      "url": "https://semi.design/zh-CN/show/table",
+      "title": "Semi Design 表格",
+      "domain": "semi.design",
+      "category": "组件状态",
+      "evidence": "表格尺寸（默认、中、小）、列对齐、筛选、排序与分页的组合方式",
+      "borrowable": "紧凑模式行高",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-101"
+    },
+    {
+      "url": "https://carbondesignsystem.com/components/data-table/usage/",
+      "title": "IBM Carbon 数据表格用法",
+      "domain": "carbondesignsystem.com",
+      "category": "组件状态",
+      "evidence": "数据表格行高分多档（紧凑到宽松），表头行与数据行同高，工具栏高度与行高匹配；文字左对齐、数字右对齐",
+      "borrowable": "行高档位、工具栏与行高匹配、金额右对齐",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-102"
+    },
+    {
+      "url": "https://polaris.shopify.com/components/tables/index-table",
+      "title": "Shopify Polaris 索引表格",
+      "domain": "polaris.shopify.com",
+      "category": "页面结构",
+      "evidence": "商家后台列表用状态标签页加筛选加批量操作，数字列右对齐，第一列是可识别的对象名",
+      "borrowable": "状态标签页、第一列放可识别标识",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-103"
+    },
+    {
+      "url": "https://atlassian.design/components/dynamic-table/usage",
+      "title": "Atlassian 动态表格",
+      "domain": "atlassian.design",
+      "category": "组件状态",
+      "evidence": "表格排序、分页、空状态与加载状态的用法与禁止事项",
+      "borrowable": "空状态与加载状态",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "部分",
+      "method": "LuzCrawl",
+      "id": "SRC-104"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/data-tables/",
+      "title": "NN/g 数据表格",
+      "domain": "nngroup.com",
+      "category": "交互流程",
+      "evidence": "数据表格服务四类任务：查找记录、比较数据、查看或编辑单行、对多行操作；文字左对齐、数字右对齐便于比较",
+      "borrowable": "按任务设计表格列、对齐与批量操作",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-105"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/dashboards-preattentive/",
+      "title": "NN/g 驾驶舱与前注意特征",
+      "domain": "nngroup.com",
+      "category": "页面结构",
+      "evidence": "驾驶舱要让人一眼看出异常与变化：用位置、长度、颜色突出重点，避免仪表盘指针图等占空间又难读的图形",
+      "borrowable": "驾驶舱只突出计算后的变化与异常",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-106"
+    },
+    {
+      "url": "https://www.nngroup.com/articles/filters-vs-facets/",
+      "title": "NN/g 筛选与分面",
+      "domain": "nngroup.com",
+      "category": "交互流程",
+      "evidence": "筛选与分面的区别；已生效的筛选要可见、可单独移除，提供清空；选项显示结果数量，避免选出空结果",
+      "borrowable": "已生效筛选标签与清空、0 数量选项处理",
+      "not_copyable": "文档文字、示例图与组件库的视觉风格",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-10-28",
+      "luzcrawl_task": "batch-f38ef88f-24ad-43e0-9ac2-4550f5182afc",
+      "luzcrawl_status": "成功",
+      "method": "LuzCrawl",
+      "id": "SRC-107"
+    },
+    {
+      "url": "https://webstore.iec.ch/en/publication/64315",
+      "title": "IEC 商店 ISO/IEC/IEEE 29148:2018",
+      "domain": "webstore.iec.ch",
+      "category": "前端规则",
+      "evidence": "2018-11-28 发布的第 2 版，范围是产生需求的工程活动所需的过程；标准全文收费，条款文字未取得",
+      "borrowable": "需求工程的现行版本与适用范围",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-108"
+    },
+    {
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p90=circulation_date&p.p91=desc&p.p2=9385",
+      "title": "国家标准全文公开系统 GB/T 9385",
+      "domain": "openstd.samr.gov.cn",
+      "category": "前端规则",
+      "evidence": "列表行：GB/T 9385-2008 计算机软件需求规格说明规范，状态现行",
+      "borrowable": "需求规格说明国标的编号、年份、现行状态",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-109"
+    },
+    {
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p90=circulation_date&p.p91=desc&p.p1=0&p.p2=需求工程",
+      "title": "国家标准全文公开系统 需求工程",
+      "domain": "openstd.samr.gov.cn",
+      "category": "前端规则",
+      "evidence": "列表行：GB/T 45802-2025 系统与软件工程 生存周期过程 需求工程，现行，采标；2025-12-01 起实施",
+      "borrowable": "需求工程国标现行编号",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-110"
+    },
+    {
+      "url": "https://c4model.com/diagrams/notation",
+      "title": "C4 模型 图的记法",
+      "domain": "c4model.com",
+      "category": "前端规则",
+      "evidence": "每张图有标题（类型加范围）和图例；元素写类型、技术和简短说明；每条线是单向关系并写明具体用途，容器间的线写协议；颜色要考虑黑白打印与色盲",
+      "borrowable": "架构图的标题、图例、元素说明、带标注的单向线",
+      "not_copyable": "C4 的具体形状与配色（该模型不规定）",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-111"
+    },
+    {
+      "url": "https://c4model.com/diagrams",
+      "title": "C4 模型 图的层次",
+      "domain": "c4model.com",
+      "category": "前端规则",
+      "evidence": "上下文图与容器图对多数团队已经足够；组件图只在有价值时画；代码图不建议长期维护",
+      "borrowable": "一张图一个抽象层次，先全貌后局部",
+      "not_copyable": "四层图的全部要求",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-112"
+    },
+    {
+      "url": "https://c4model.com/diagrams/deployment",
+      "title": "C4 模型 部署图",
+      "domain": "c4model.com",
+      "category": "前端规则",
+      "evidence": "一张部署图只画一个环境；部署节点加基础设施节点；图标要进图例",
+      "borrowable": "部署图一个环境一张",
+      "not_copyable": "具体图标",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-113"
+    },
+    {
+      "url": "https://www.omg.org/spec/BPMN/2.0.2/PDF",
+      "title": "OMG BPMN 2.0.2 规范",
+      "domain": "www.omg.org",
+      "category": "前端规则",
+      "evidence": "泳池与泳道的定义；顺序流不跨池，消息流连接两个池并画虚线；开始事件可选，有结束事件就须有开始事件；任务是原子活动，排他网关像一个问题、只走一条路径",
+      "borrowable": "泳道图元素语义；跨系统交接用虚线",
+      "not_copyable": "动词加对象等命名写法（规范里没有，只是习惯）",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-114"
+    },
+    {
+      "url": "https://docs.camunda.io/docs/components/best-practices/modeling/naming-bpmn-elements/",
+      "title": "Camunda 业务流程元素命名",
+      "domain": "docs.camunda.io",
+      "category": "前端规则",
+      "evidence": "任务用动词加对象；事件用对象加表示状态的动词；排他网关写成问句，出线标条件",
+      "borrowable": "流程图元素命名习惯（惯例，不是规范）",
+      "not_copyable": "BPMN 规范本身",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-115"
+    },
+    {
+      "url": "https://www.omg.org/spec/UML/2.5.1/PDF",
+      "title": "OMG UML 2.5.1 规范",
+      "domain": "www.omg.org",
+      "category": "前端规则",
+      "evidence": "节点是可部署制品的计算资源；制品是软件开发或运行所用的信息项；通信路径是两个部署目标之间交换信号与消息的关联",
+      "borrowable": "部署图的节点、制品、通信路径",
+      "not_copyable": "UML 全部图种",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-116"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/design-diagrams",
+      "title": "Azure Well-Architected 架构图做法",
+      "domain": "learn.microsoft.com",
+      "category": "前端规则",
+      "evidence": "没有箭头的线含义不清，要画箭头；每个图标、分组、关系都要标注；线型或边框有含义要给图例；一个层次一张图；不只靠颜色区分；上下文图要有明确边界",
+      "borrowable": "架构图的箭头、标注、图例、边界",
+      "not_copyable": "Azure 图标与产品术语",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-117"
+    },
+    {
+      "url": "https://www.agilebusiness.org/?p=1907",
+      "title": "敏捷商业联盟 MoSCoW 优先级",
+      "domain": "www.agilebusiness.org",
+      "category": "前端规则",
+      "evidence": "Must 是项目保证交付的最小可用子集，Should 重要但非必须，Could 想要而次要，Won't 本次不做；Must 的工作量通常不超过六成",
+      "borrowable": "基础功能与可选功能的划分依据",
+      "not_copyable": "具体比例当作硬规则",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-118"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/subpackages.html",
+      "title": "微信小程序 分包加载",
+      "domain": "developers.weixin.qq.com",
+      "category": "前端规则",
+      "evidence": "整个小程序所有分包大小不超过 30M（服务商代开发的不超过 20M）；单个分包或主包不能超过 2M",
+      "borrowable": "代码包大小限制",
+      "not_copyable": "其他口径的数字",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-119"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/PrivacyAuthorize.html",
+      "title": "微信小程序 用户隐私保护指引与授权",
+      "domain": "developers.weixin.qq.com",
+      "category": "前端规则",
+      "evidence": "处理个人信息须补充隐私保护指引；未声明的接口与组件直接禁用；触发隐私接口时平台弹官方弹窗，开发者也可自行设计并用同意按钮承接",
+      "borrowable": "隐私保护指引的页面与流程设计",
+      "not_copyable": "接口调用的实现细节",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-120"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/product/",
+      "title": "微信小程序平台运营规范",
+      "domain": "developers.weixin.qq.com",
+      "category": "交互流程",
+      "evidence": "2.15.1 用户未触发相关功能时不得提前弹窗申请权限、拒绝授权不得停止全部服务、不得要求先输入手机号；2.13.5 弹窗可关闭；2.5.21 与 2.5.1 禁止强制订阅与强制分享；2.14 支付提示、原路退款、不自动跳营销页（页面常改，以当前版本为准）",
+      "borrowable": "授权、订阅、分享、支付的界面底线",
+      "not_copyable": "条文逐字复制",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-121"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/getPhoneNumber.html",
+      "title": "微信小程序 手机号快速验证",
+      "domain": "developers.weixin.qq.com",
+      "category": "前端规则",
+      "evidence": "必须由用户点按钮并同意；仅向已认证的非个人主体开放；可能按次收费；不保证实时验证；不合理索要手机号会被处理",
+      "borrowable": "手机号授权的页面设计",
+      "not_copyable": "费用与额度的具体数字（常变）",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-122"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/userProfile.html",
+      "title": "微信小程序 头像昵称填写",
+      "domain": "developers.weixin.qq.com",
+      "category": "前端规则",
+      "evidence": "用头像选择按钮与昵称输入框让用户自己填；昵称输入有异步安全检测，不通过输入被清空",
+      "borrowable": "头像昵称的填写流程与被清空的处理",
+      "not_copyable": "接口细节",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-123"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/ability/darkmode.html",
+      "title": "微信小程序 深色模式",
+      "domain": "developers.weixin.qq.com",
+      "category": "前端规则",
+      "evidence": "配置里声明适配后才生效，基础库 2.11.0 起",
+      "borrowable": "深色模式的取舍",
+      "not_copyable": "适配实现细节",
+      "surfaces": [
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-124"
+    },
+    {
+      "url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+      "title": "中华人民共和国个人信息保护法（网信办转载）",
+      "domain": "www.cac.gov.cn",
+      "category": "前端规则",
+      "evidence": "第 13 至 17 条处理依据、同意、撤回、不得因拒绝而不提供服务、告知；第 23、24、26 条第三方提供、自动化决策、公共场所设备；第 28 至 31 条敏感信息与未成年人；第 44 至 47、50 条权利与受理；第 55 条影响评估；2021-11-01 施行",
+      "borrowable": "个人信息的产品设计依据",
+      "not_copyable": "条文逐字复制",
+      "surfaces": [
+        "小程序",
+        "后台",
+        "网站"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-125"
+    },
+    {
+      "url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
+      "title": "人脸识别技术应用安全管理办法（国家互联网信息办公室、公安部令第 19 号）",
+      "domain": "www.cac.gov.cn",
+      "category": "前端规则",
+      "evidence": "2025-06-01 施行：第 6 条单独同意，第 8 条存于设备内不得通过互联网对外传输（另有规定或单独同意除外），第 10 条不得作唯一验证方式，第 13 条公共场所要有提示标识且私密空间内部不得安装，第 15 条 10 万人备案",
+      "borrowable": "人脸门禁的同意、替代方式、提示与备案",
+      "not_copyable": "条文逐字复制",
+      "surfaces": [
+        "硬件",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-126"
+    },
+    {
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A0280129495AEBB4E05397BE0A0AB6FE",
+      "title": "国家标准信息公共服务平台 GB/T 35273",
+      "domain": "std.samr.gov.cn",
+      "category": "前端规则",
+      "evidence": "GB/T 35273-2020 现行，2020-10-01 实施；复审结论为修订，修订计划处于征求意见",
+      "borrowable": "国标版本与状态（2025 版尚未发布）",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-127"
+    },
+    {
+      "url": "https://www.cupk.edu.cn/xxglb/cl/2020-08-9/db2.0/01-GBT35273%E2%80%942020.pdf",
+      "title": "GB/T 35273-2020 全文（高校托管副本）",
+      "domain": "www.cupk.edu.cn",
+      "category": "前端规则",
+      "evidence": "5.2 最小必要；5.3 肯定性动作开启功能、不捆绑、不反复询问；5.4 敏感信息明示同意与生物识别单独告知；6.3 原则上不存原始生物识别图像；7.5 个性化展示可区分并可关闭；8.4 撤回；8.5 注销方法简便",
+      "borrowable": "产品设计层面的授权、撤回、注销、个性化规则",
+      "not_copyable": "条文逐字复制（非官方副本，引用前对照正式文本）",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-128"
+    },
+    {
+      "url": "https://www.cac.gov.cn/2019-12/27/c_1578986455686625.htm",
+      "title": "App 违法违规收集使用个人信息行为认定方法",
+      "domain": "www.cac.gov.cn",
+      "category": "前端规则",
+      "evidence": "频繁征求同意干扰使用、默认选择同意隐私政策、一次性要求打开多个权限、拒绝提供业务功能、删除更正设置不合理条件属违规情形",
+      "borrowable": "授权界面的反面清单",
+      "not_copyable": "适用范围（对小程序是否适用未核实）",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-129"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+      "title": "WCAG 2.2 焦点不被遮挡（最低）",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "2.4.11，AA：获得焦点的组件不会被作者创建的内容完全遮住",
+      "borrowable": "吸顶栏与冻结列的焦点处理",
+      "not_copyable": "术语解释",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-130"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "title": "WCAG 2.2 拖动动作",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "2.5.7，AA：依赖拖动的功能要能用单指针不拖动完成；仅键盘支持不满足，两者独立评估",
+      "borrowable": "拖动排序、滑块、列宽的替代操作",
+      "not_copyable": "示例逐字",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-131"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "title": "WCAG 2.2 目标尺寸（最低）",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "2.5.8，AA：至少 24×24 CSS 像素，除间距、等效、行内、用户代理、必要等例外",
+      "borrowable": "点击目标下限",
+      "not_copyable": "例外细节",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-132"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html",
+      "title": "WCAG 2.2 一致的帮助",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "3.2.6，A：帮助入口在各页相对位置一致",
+      "borrowable": "客服与联系方式入口位置",
+      "not_copyable": "术语解释",
+      "surfaces": [
+        "后台",
+        "小程序",
+        "网站"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-133"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+      "title": "WCAG 2.2 冗余输入",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "3.3.7，A：同一流程中已填写的信息自动带入或可选择，安全等例外",
+      "borrowable": "多步表单",
+      "not_copyable": "例外细节",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-134"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+      "title": "WCAG 2.2 无障碍认证（最低）",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "3.3.8，AA：认证步骤不要求认知功能测试，除非有替代、机制（粘贴、密码管理器）、对象识别、个人内容例外",
+      "borrowable": "登录页",
+      "not_copyable": "例外细节",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-135"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "title": "WCAG 2.2 文字间距",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "1.4.12，AA：行高 1.5 倍、段距 2 倍、字距 0.12 倍、词距 0.16 倍时内容与功能不丢失",
+      "borrowable": "固定行高与裁切",
+      "not_copyable": "术语解释",
+      "surfaces": [
+        "后台",
+        "网站"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-136"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "title": "WCAG 2.2 非文本对比度",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "1.4.11，AA：界面组件与图形对相邻颜色至少 3:1",
+      "borrowable": "焦点环与控件边界对比度",
+      "not_copyable": "术语解释",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-137"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "WCAG 2.2 对比度（最低）",
+      "domain": "www.w3.org",
+      "category": "前端规则",
+      "evidence": "1.4.3，AA：文字 4.5:1，大字 3:1，阈值不四舍五入",
+      "borrowable": "文字对比度",
+      "not_copyable": "术语解释",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-138"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/",
+      "title": "W3C ARIA 实践指南 键盘接口",
+      "domain": "www.w3.org",
+      "category": "组件状态",
+      "evidence": "需要保持可发现的禁用控件用 aria-disabled，使读屏用户仍能发现",
+      "borrowable": "禁用控件保持可聚焦并说明原因",
+      "not_copyable": "示例代码",
+      "surfaces": [
+        "后台",
+        "小程序"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-139"
+    },
+    {
+      "url": "https://ant.design/components/skeleton",
+      "title": "Ant Design 骨架屏",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "骨架屏只在首次加载数据时使用",
+      "borrowable": "后台切换范围时保留旧内容",
+      "not_copyable": "组件样式",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-140"
+    },
+    {
+      "url": "https://ant.design/components/modal",
+      "title": "Ant Design 对话框",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "静态确认框默认不可点遮罩关闭，支持 Esc 关闭，默认聚焦确认按钮",
+      "borrowable": "表单与确认浮层点遮罩不关闭",
+      "not_copyable": "组件样式",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-141"
+    },
+    {
+      "url": "https://ant.design/components/pagination",
+      "title": "Ant Design 分页",
+      "domain": "ant.design",
+      "category": "组件状态",
+      "evidence": "默认每页 10 条，可选 10、20、50、100，总数超过 50 时显示每页条数切换",
+      "borrowable": "分页默认值对照（本技能定 20 是项目约定）",
+      "not_copyable": "组件样式",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-142"
+    },
+    {
+      "url": "https://element-plus.org/en-US/component/pagination.html",
+      "title": "Element Plus 分页",
+      "domain": "element-plus.org",
+      "category": "组件状态",
+      "evidence": "默认每页 10 条，可选每页条数 10、20、30、40、50、100",
+      "borrowable": "分页默认值对照",
+      "not_copyable": "组件样式",
+      "surfaces": [
+        "后台"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-143"
+    },
+    {
+      "url": "https://docs.dify.ai/en/api-reference/workflow-runs/stream-workflow-events.md",
+      "title": "Dify 工作流事件流",
+      "domain": "docs.dify.ai",
+      "category": "交互流程",
+      "evidence": "暂停时默认关闭流（continue_on_pause 可保持打开），每约 10 秒一个心跳，可回放节点状态",
+      "borrowable": "等待审批期间事件流的两种处理",
+      "not_copyable": "接口字段",
+      "surfaces": [
+        "智能体"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-144"
+    },
+    {
+      "url": "https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/",
+      "title": "n8n 人在回路工具",
+      "domain": "docs.n8n.io",
+      "category": "交互流程",
+      "evidence": "审批人看到工具名与参数，拒绝则动作取消且通知模型",
+      "borrowable": "审批卡与拒绝结果",
+      "not_copyable": "节点配置",
+      "surfaces": [
+        "智能体"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-145"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/executions/all-executions/",
+      "title": "n8n 执行列表",
+      "domain": "docs.n8n.io",
+      "category": "交互流程",
+      "evidence": "执行状态筛选：失败、运行中、成功、等待；从失败节点重试，需检查重复执行",
+      "borrowable": "失败重试前确认已写入的内容",
+      "not_copyable": "界面样式",
+      "surfaces": [
+        "智能体"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-146"
+    },
+    {
+      "url": "https://docs.ag-ui.com/concepts/events",
+      "title": "AG-UI 事件",
+      "domain": "docs.ag-ui.com",
+      "category": "交互流程",
+      "evidence": "运行开始与结束、步骤、工具调用事件；中断是一次运行的结束结果，恢复开启新的运行",
+      "borrowable": "等待审批在事件流里的建模",
+      "not_copyable": "事件字段名",
+      "surfaces": [
+        "智能体"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-147"
+    },
+    {
+      "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-tool-usage",
+      "title": "Vercel AI SDK 工具调用界面",
+      "domain": "ai-sdk.dev",
+      "category": "组件状态",
+      "evidence": "工具状态：输入流式、输入就绪、等待批准、已响应、输出就绪、输出错误、已拒绝；等待批准时显示批准与拒绝按钮和理由",
+      "borrowable": "工具卡与审批状态的呈现",
+      "not_copyable": "接口命名（随版本变化）",
+      "surfaces": [
+        "智能体"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-148"
+    },
+    {
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Next-Generation-PoE-IEEE-802.3bt-White-Paper-DS00002992A.pdf",
+      "title": "Microchip 802.3bt 白皮书",
+      "domain": "ww1.microchip.com",
+      "category": "前端规则",
+      "evidence": "类型 1 至 4 的供电端与设备端功率：15.4/12.95 W、30/25.5 W、60/51 W、90/71.3 W，100 米信道",
+      "borrowable": "PoE 功率等级",
+      "not_copyable": "营销数字",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-149"
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-5/configuration_guide/int_hw/b_175_int_and_hw_9400_cg/configuring_poe.html",
+      "title": "Cisco Catalyst 9400 PoE 配置",
+      "domain": "www.cisco.com",
+      "category": "前端规则",
+      "evidence": "初始分配取设备要求的最大功率，授予会超出系统预算时拒绝供电",
+      "borrowable": "PoE 预算按等级最大功率预留",
+      "not_copyable": "命令行",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-150"
+    },
+    {
+      "url": "https://documentation.extremenetworks.com/Fabric%20Engine%20v9.1%20User%20Guide/GUID-EDD35ADD-A653-4580-9600-F811AC94B7DE.shtml",
+      "title": "Extreme Fabric Engine PoE 阈值",
+      "domain": "documentation.extremenetworks.com",
+      "category": "前端规则",
+      "evidence": "PoE 功耗超过阈值时记录日志，默认阈值 80%",
+      "borrowable": "80% 余量是行业默认告警值而非 IEEE 要求",
+      "not_copyable": "命令行",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-151"
+    },
+    {
+      "url": "https://www.onvif.org/blog/2021/08/04/do-you-know-your-onvif-profiles/",
+      "title": "ONVIF 档案介绍",
+      "domain": "www.onvif.org",
+      "category": "前端规则",
+      "evidence": "S 取流与控制，T 更先进的流媒体（H.265），G 存储检索回放，M 分析元数据与事件，C 基础门禁控制，A 门禁配置",
+      "borrowable": "采购写明需要的 Profile",
+      "not_copyable": "档案细则",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-152"
+    },
+    {
+      "url": "https://www.chinesestandard.net/PDF.aspx/GBT28181-2022",
+      "title": "GB/T 28181-2022 索引",
+      "domain": "www.chinesestandard.net",
+      "category": "前端规则",
+      "evidence": "2022-12-30 发布，2023-07-01 实施，替代 GB/T 28181-2016，现行",
+      "borrowable": "国标视频联网版本",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-153"
+    },
+    {
+      "url": "https://www.chinesestandard.net/PDF.aspx/GB55029-2022",
+      "title": "GB 55029-2022 安全防范工程通用规范 索引",
+      "domain": "www.chinesestandard.net",
+      "category": "前端规则",
+      "evidence": "2022-03-10 发布，2022-10-01 实施，强制性规范",
+      "borrowable": "安全防范强制性规范的编号与实施日期",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-154"
+    },
+    {
+      "url": "https://www.gb-gbt.com/PDF/Chinese.aspx/GB55029-2022",
+      "title": "GB 55029-2022 条文（转载）",
+      "domain": "www.gb-gbt.com",
+      "category": "前端规则",
+      "evidence": "3.5.3 疏散通道出入口控制点不经凭证识读即可通行；断电开启的出入口控制点备用电源保证执行装置正常工作不少于 48 小时；3.5.2 视频图像保存不少于 30 天",
+      "borrowable": "门锁与存储天数的规范依据（转载，选型前对照正式文本）",
+      "not_copyable": "条文逐字复制（非官方副本）",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-155"
+    },
+    {
+      "url": "https://www.chinesestandard.net/PDF.aspx/GB50116-2013",
+      "title": "GB 50116-2013 火灾自动报警系统设计规范 索引",
+      "domain": "www.chinesestandard.net",
+      "category": "前端规则",
+      "evidence": "2013-09-06 发布，2014-05-01 实施，现行；4.10.3 消防联动控制器应能打开疏散通道上由门禁系统控制的门",
+      "borrowable": "火警联动开门依据",
+      "not_copyable": "标准全文",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-156"
+    },
+    {
+      "url": "https://www.securitysa.com/7524a",
+      "title": "Axis 视频存储估算方法",
+      "domain": "www.securitysa.com",
+      "category": "前端规则",
+      "evidence": "码率 ÷ 8 × 3600 秒得每小时存储量，乘每天小时数和保存天数",
+      "borrowable": "视频存储计算公式",
+      "not_copyable": "厂商营销",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-157"
+    },
+    {
+      "url": "https://www.ti.com/lit/pdf/slla272",
+      "title": "TI RS-485 设计指南",
+      "domain": "www.ti.com",
+      "category": "前端规则",
+      "evidence": "最多 32 个单位负载；两端各一个约 120 欧终端电阻；约 1200 米对应低速和 22 AWG 双绞线",
+      "borrowable": "RS-485 距离、节点与终端电阻",
+      "not_copyable": "电路设计细节",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-158"
+    },
+    {
+      "url": "https://cars.uchicago.edu/software/epics/Modbus_over_serial_line_V1_02.pdf",
+      "title": "Modbus 串行线规范 V1.02（镜像）",
+      "domain": "cars.uchicago.edu",
+      "category": "前端规则",
+      "evidence": "无中继时 32 个设备；9600 波特且 AWG26 或更粗最长 1000 米；终端电阻可取 150 欧；支线不超过 20 米",
+      "borrowable": "Modbus RTU 布线",
+      "not_copyable": "规范全文",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-159"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Wiegand_interface",
+      "title": "维基百科 Wiegand 接口",
+      "domain": "en.wikipedia.org",
+      "category": "前端规则",
+      "evidence": "多数读头厂商给出的最大线缆长度约 150 米（500 英尺）",
+      "borrowable": "韦根距离的参考上限（二手来源）",
+      "not_copyable": "全文",
+      "surfaces": [
+        "硬件"
+      ],
+      "industries": [
+        "通用"
+      ],
+      "captured_at": "2026-11-02",
+      "http_status": "200",
+      "method": "WebFetch",
+      "luzcrawl_status": "知识来源（未留快照）",
+      "id": "SRC-160"
+    }
+  ]
+}

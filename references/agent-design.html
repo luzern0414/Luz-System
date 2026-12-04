@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能体设计规范</title>
+  <link rel="stylesheet" href="guidelines.css">
+</head>
+<body>
+<main id="main" aria-label="智能体设计规范">
+    <h1>智能体设计规范</h1>
+<!-- SECTION:scope:START id=scope data-rule-id=agent-scope -->
+<section id="scope" data-rule-id="agent-scope" aria-labelledby="scope-heading">
+<h2 id="scope-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>适用范围</span></h2>
+<p>适用于对话助手、任务执行智能体和嵌入在后台或网站里的助手界面。通用标准见<a href="ui-standards.html">界面通用规范</a>；本页按同样的七层只写智能体的细则，七层之后是运行时与可靠性（传输、事件、排队、耗时、防错防失败），没有写到的按通用规范执行。智能体底座的后端实现见开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a>，本页是它的界面契约。</p>
+</section>
+<!-- SECTION:scope:END -->
+
+<!-- SECTION:workflow:START id=workflow data-rule-id=agent-workflow -->
+<section id="workflow" data-rule-id="agent-workflow" aria-labelledby="workflow-heading">
+<h2 id="workflow-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v1M16 18h-5a3 3 0 0 1-3-3v-1"/><path d="m13 8 3 2 3-2M11 16l-3-2-3 2"/></svg><span>工作流程</span></h2>
+<ol class="steps">
+<li>写出智能体的任务目标、用户、形态（对话助手、任务执行、嵌入式）和终止条件；列出能力清单：会做、不会做、需要审批的事。</li>
+<li>列出工具与可读写对象，按影响分级，标出必须人工审批的动作；写出记忆与知识库的范围。</li>
+<li>设计会话或任务列表、对话区、输入区、产物面板，以及步骤卡、审批卡、错误卡、引用与记忆页。</li>
+<li>为七种运行状态（排队、执行中、等待审批、失败可重试、断线重连、已停止、完成）写出界面、文案与进入它们的事件；写出每一步、每个阶段与整轮的计时。</li>
+<li>按“运行时与可靠性”写出传输与事件、排队与并发、重试与熔断、断点续跑与取消、上限，交给开发技能实现。</li>
+<li>用浏览器验证：首个反馈 1 秒内出现、流式输出可停止、审批前不继续、断线后接着显示不重复执行、失败保留已完成部分、手机单栏可操作、输入区按状态切换主按钮且输入法选字时回车不发送。</li>
+</ol>
+</section>
+<!-- SECTION:workflow:END -->
+
+<!-- SECTION:rules:START id=rules data-rule-id=agent-rules -->
+<section id="rules" data-rule-id="agent-rules" aria-labelledby="rules-heading">
+<h2 id="rules-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg><span>核心规则</span></h2>
+<h3 class="layer">一、设计架构</h3>
+<h4>设计理念</h4>
+<ul>
+<li>能力透明：一开始就让用户知道智能体能做什么、做不到什么、做得有多可靠，并标明哪些内容由智能体生成（苹果人机界面指南“生成式人工智能”：设定清楚的预期，让用户能撤销、重试、关闭生成内容；微软人机交互指南）。</li>
+<li>过程可见：执行中的每一步、调用的工具、读写的对象和每一步的耗时都看得到；长任务显示阶段、已用时与预计剩余，可随时停止。</li>
+<li>人可接管：涉及写入、金额、对外发送、不可撤销的动作先停下等人批准；用户可以修改、拒绝或接手。</li>
+<li>可靠可预期：排队、断线、失败、停止都有明确的状态与出路；断线不丢进度，失败不丢已完成的部分，重复点击不产生第二次运行。</li>
+<li>易于纠正：回答和结果可以重新生成、编辑后重试、反馈好坏；纠错的成本低于重做。</li>
+<li>不确定时收窄：不确定用户意图或缺少信息时先追问，不臆造；引用来源可点击核对，找不到就说找不到。</li>
+</ul>
+<h4>形态与页面</h4>
+<div class="table-wrap"><table><thead><tr><th>形态</th><th>用于</th><th>页面构成</th></tr></thead><tbody>
+<tr><td>对话助手</td><td>问答、查询、生成内容</td><td>会话列表 + 对话区 + 输入区</td></tr>
+<tr><td>任务执行</td><td>代替用户多步操作业务系统</td><td>任务列表 + 运行详情（阶段、步骤、审批、耗时）+ 产物</td></tr>
+<tr><td>嵌入式助手</td><td>在后台或网站某一页里辅助</td><td>页面右下角入口打开的居中或侧边对话面板，只作用于当前页对象</td></tr>
+</tbody></table></div>
+<h4>底座链路与界面</h4>
+<p>智能体底座是一条固定的流水线，每一环都有界面上的呈现；实现与契约见开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a>，本页不重复实现细节。</p>
+<div class="table-wrap"><table><thead><tr><th>环节</th><th>界面上的呈现</th></tr></thead><tbody>
+<tr><td>接入层：鉴权、限流与排队、幂等键、请求编号、事件流</td><td>排队状态、发送按钮变为停止、错误卡上的请求编号、断线重连细条</td></tr>
+<tr><td>输入护栏：校验、敏感信息、提示注入、越权意图</td><td>发送前就地提示；拦截时写超出范围与可以做什么，不复述被拦截的内容</td></tr>
+<tr><td>意图识别与路由</td><td>能力清单、执行前的意图摘要、追问与候选回答</td></tr>
+<tr><td>编排：固定工作流优先</td><td>阶段轨道与步骤卡</td></tr>
+<tr><td>工具层：工具契约与影响分级</td><td>步骤卡的结果摘要与写入摘要、审批卡</td></tr>
+<tr><td>结构化输出</td><td>表格、卡片等产物；校验失败按降级呈现</td></tr>
+<tr><td>记忆：会话内与跨会话</td><td>记忆页、“已记住”轻提示与撤销</td></tr>
+<tr><td>知识库</td><td>句末引用编号、来源展开、“没有找到”</td></tr>
+<tr><td>输出护栏</td><td>遮蔽的敏感字段、拦截提示</td></tr>
+<tr><td>可观测与评测</td><td>每次运行的请求编号；管理端的运行记录与耗时</td></tr>
+</tbody></table></div>
+<h3 class="layer">二、功能架构</h3>
+<h4>任务定义</h4>
+<ul>
+<li>每个智能体写清：任务目标、输入、可用工具、每个工具能读写的对象、权限、审批中断点、人工接管方式、终止条件和每轮上限。</li>
+<li>工具按影响和结果分级，权限由程序逐轮计算，见下面的“工具分级”和“权限控制”。</li>
+<li>意图表、知识、工具清单、提示与审批规则由后台维护，不写死在界面里；轮次、工具次数、超时等上限属于运行参数，写在配置文件里由服务端热加载，不在后台展示（<a href="config-design.html">远程配置规范</a>）；用户的记忆与数据可查看、可删除。</li>
+</ul>
+<h4>运行方案：模型只做决策，程序控制运行</h4>
+<ul>
+<li>分工：模型每一步只给出一个结构化决策：调用哪些工具及参数、向用户追问、请求审批或给出最终回答。能不能执行、执行几次、要不要重试、何时停止、出错怎么办，全部由程序判定；权限、上限、重试、审批和终止条件写在程序里，不写进提示词等模型遵守。</li>
+<li>循环：按推理与行动交替（<code>ReAct</code>）组织：模型决策，程序校验并执行，再把观察结果交回模型。一次模型决策连同它触发的工具执行算一个执行轮次。循环只有五个出口：最终回答、追问、等待审批、报错、达到上限。用模型原生的结构化工具调用，不用靠停止词解析文字的模板。</li>
+<li>轮次上限：每次运行的执行轮次设硬上限（默认 6 轮，写在运行配置文件里），超过就终止并报错，运行进入“失败可重试”，已完成的步骤照常显示；不让模型自己收尾，也不自动追加轮次。工具调用总数、同名同参重复调用和图的步数另设上限兜底。</li>
+<li>多轮对话：用户每发一条消息是一次新的运行，轮次、工具调用计数和工具禁用状态都从零开始；跨消息保留的只有对话历史（较早的部分压成摘要，旧的工具结果只留一句话）、已确认的意图参数和记忆。追问是一条普通回复，本次运行随之结束；同一件事连续追问不超过 2 次，仍缺信息就给页面入口。</li>
+<li>循环的实现方式（图节点与路由、步数兜底、审批中断、检查点）与代码契约见开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a>。</li>
+</ul>
+<h4>工具分级</h4>
+<p>系统方案的工具清单里，每个工具写明影响分级、结果分级、可调用的角色、超时和每次运行最多调用几次。</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>级别</th><th>定义</th><th>程序怎么控制</th></tr></thead><tbody>
+<tr><td>影响</td><td>只读</td><td>只查询，不改数据</td><td>直接执行</td></tr>
+<tr><td>影响</td><td>可撤销写入</td><td>改数据，但能撤回</td><td>执行后告知并提供撤销</td></tr>
+<tr><td>影响</td><td>高风险写入</td><td>不可撤销、涉及金额或对外发送</td><td>必须人工批准；支付、退款执行、改价、改权限不做成工具，只给页面入口</td></tr>
+<tr><td>结果</td><td>单一结果</td><td>一次调用就给出本次需要的完整结果，同样的参数再调结果不变，例如查一张订单的详情、算一次报价</td><td>成功执行一次后，本次运行后续的模型调用不再传它的工具定义，权限层同时禁止再调用，强行调用直接拒绝并写明已在第几步执行；参数错误或超时不算用掉</td></tr>
+<tr><td>结果</td><td>多种结果</td><td>参数不同结果不同，一次运行里可以合理地调用多次，例如按条件检索、分页列表、逐个查询多个对象</td><td>工具定义写清边界：覆盖哪些对象和范围、不做什么并指向替代工具、每次运行最多调用几次（默认 3）、最多翻几页、同样的参数不重复调用；与其他工具功能不重叠</td></tr>
+</tbody></table></div>
+<h4>权限控制</h4>
+<ul>
+<li>每一轮交给模型的工具由程序计算：角色允许的、当前意图允许的、本次运行仍可用的（去掉已用掉的单一结果工具和已在等待审批的写入）、外部工具白名单里的，四者取交集。模型看不到无权使用的工具。</li>
+<li>执行前程序再校验一次：调用不在本轮清单里的工具、超过次数或越权，一律拒绝，把拒绝原因作为观察结果交回模型，并计入轮次。</li>
+<li>智能体以当前用户的身份调用后端，权限不超过用户本人：用户、租户、门店等身份由程序注入，不作为工具参数；数据权限由后端接口按用户令牌判定，不让模型判断“能不能做”。</li>
+<li>外部工具经 <code>MCP</code> 接入：只启用白名单里的服务器与工具，工具描述和注解视为不可信，影响分级和结果分级由我方登记；服务器的工具清单变化后，新工具审核通过才启用；授权与令牌的实现见开发技能的智能体底座。</li>
+</ul>
+<h4>工具参数错误的返回</h4>
+<p>参数校验失败时不调用后端，也不只回一句“参数错误”。程序回给模型一条错误结果，写清下面五项，让模型一次改对：</p>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>内容</th><th>例子</th></tr></thead><tbody>
+<tr><td>当前参数</td><td>模型这次传入的参数，原样回传</td><td><code>{"date_from": "上周"}</code></td></tr>
+<tr><td>出错字段与原因</td><td>逐个字段写收到的值和错在哪</td><td><code>date_from</code> 收到“上周”，需要具体日期</td></tr>
+<tr><td>正确写法</td><td>类型、范围、可选值和一个例子</td><td>日期，格式 <code>YYYY-MM-DD</code>，例如 <code>2026-10-20</code></td></tr>
+<tr><td>怎么改</td><td>一句话改法</td><td>把相对时间换算成具体日期后重试</td></tr>
+<tr><td>剩余次数</td><td>这个工具本次运行还能纠正几次</td><td>还可纠正 1 次</td></tr>
+</tbody></table></div>
+<ul>
+<li>同一工具每次运行最多纠正 2 次，计入轮次；用完仍错就结束这一步并报错。业务拒绝（库存不足、当前状态不允许）同样写原因和下一步。</li>
+<li><code>MCP</code> 服务器以错误结果返回的参数错误和业务错误，转成同一格式交给模型；未知工具、请求格式错误这类协议错误不交给模型纠正，按失败处理。</li>
+</ul>
+<h4>能力清单</h4>
+<ul>
+<li>首次进入与“它能做什么”给出能力清单：会做的事（按意图分组，每组一句话和 2–3 个示例）、不会做的事、需要审批的动作、能读写的数据范围。</li>
+<li>能力清单来自后台维护的意图表，与实际可用的工具一致；新增或下线工具时清单随之变化。</li>
+<li>空状态的示例任务从能力清单里取，点击即填入输入框。</li>
+<li>超出能力的请求直接写“这个不在能做的范围内”，并指向能做的相近事项，不硬做。</li>
+</ul>
+<h4>意图识别与追问</h4>
+<ul>
+<li>意图不确定或缺少必要信息时先追问，不猜：一次只问一个问题，给 2–4 个可点击的候选回答，另留自由输入。</li>
+<li>追问是一条普通回复，本轮正常结束；用户回答后按补齐的信息继续，不再问已经知道的信息。</li>
+<li>执行前把识别出的意图与关键参数显示为一行摘要（“查询订单 · 本周 · 全部门店”），可点击修改；写入类意图在摘要里标出将要改动的对象。</li>
+</ul>
+<h4>记忆</h4>
+<ul>
+<li>跨会话记住的内容（偏好、事实、过往结论）集中在“记忆”页（头像菜单或设置里）：每条写内容、来源会话和记住的时间，可编辑、可删除、可全部清空；删除后不再用于回答。</li>
+<li>记住新内容时在回复下方轻提示“已记住：……”，可立即撤销；不记密码、证件号、银行卡号等敏感信息。</li>
+<li>会话内上下文超长被摘要时不打断用户；新会话不带入上一会话的临时内容。</li>
+</ul>
+<h4>运行状态</h4>
+<p>每次运行（一次发送或一个任务）任一时刻只处在下面七种状态之一。原型为每种状态各做一块演示，用 <code>data-state</code> 标记；<code>validate_session.py</code> 对智能体原型缺少的状态给警告。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>进入事件</th><th>界面呈现</th><th>可做的操作</th></tr></thead><tbody>
+<tr><td>排队</td><td><code>run.queued</code></td><td>“排队中 · 第 3 位 · 预计 40 秒后开始”；已排队时长单独计时</td><td>取消排队</td></tr>
+<tr><td>执行中</td><td><code>run.started</code>、<code>stage.started</code>、<code>step.started</code>、<code>message.delta</code></td><td>步骤逐条出现，当前步骤有进行标记与已用时；进度卡写总用时、当前阶段与预计剩余；回复逐段出现</td><td>输入区同一位置的主按钮显示“停止生成”；输入框有新内容时主按钮变为“发送”（进入待发送队列），旁边出现“停止并发送”（五、组件“输入区状态机”）</td></tr>
+<tr><td>等待审批</td><td><code>approval.required</code></td><td>停在审批卡，写清动作、对象、影响和能否撤销；已等时长单独计时，只写在进度卡里；任务列表上有醒目标记</td><td>批准、修改、拒绝、我来处理；决定后审批卡保留一行“已批准”或“已拒绝 · 决定人 · 时间”，不消失</td></tr>
+<tr><td>失败可重试</td><td><code>run.failed</code></td><td>写原因、影响、已完成的步骤与已做的改动，整体标记“未完成”，附可复制的请求编号；不伪装为完成，不静默重试</td><td>从失败处重试、复制请求编号；不可恢复时写找谁处理</td></tr>
+<tr><td>断线重连</td><td>事件流中断，浏览器自动重连</td><td>顶部细条“连接已断开，正在重连”，已显示的内容保留；连上后按事件编号补齐，从断点接着显示</td><td>立即重连</td></tr>
+<tr><td>已停止</td><td><code>run.cancelled</code></td><td>写在哪一步停止、已完成和未完成的部分，未提交的写入已撤回；计时定格</td><td>从停止处继续或重新开始</td></tr>
+<tr><td>完成</td><td><code>run.completed</code></td><td>结果摘要与产物，列出做过的写入；执行、排队、等待审批三段耗时分别定格</td><td>复制、重新生成、反馈</td></tr>
+</tbody></table></div>
+<h3 class="layer">三、信息架构与导航</h3>
+<h4>导航</h4>
+<ul>
+<li>左侧会话或任务列表，按今天、昨天、更早分组，顶部固定“新建”；排队、执行中与等待审批的任务在列表上带状态标记与已用时。</li>
+<li>任务列表默认先显示等待审批与执行中的任务，再显示已完成，失败与已停止的任务带醒目标记（<a href="ui-standards.html">界面通用规范</a>“列表的默认视图”）；产物里的表格按界面通用规范“列表与表格”的对齐规则。</li>
+<li>会话标题由首条消息生成，可改名、删除；搜索历史会话。</li>
+<li>会话内不分页；从通知或链接进入任务时直接定位到相关步骤或审批卡。</li>
+<li>刷新页面、切回前台或从通知进入时按运行编号恢复显示：已结束的运行直接显示结果，未结束的接着显示，不重新发起。</li>
+<li>能力清单与记忆页从头像菜单或设置进入，各只有一个入口；“外观”三选一也在其中。</li>
+</ul>
+<h3 class="layer">四、页面内容与优先级</h3>
+<h4>版式</h4>
+<div class="table-wrap"><table><thead><tr><th>区域</th><th>标准</th></tr></thead><tbody>
+<tr><td>会话栏</td><td>窄屏通过会话目录页选取</td></tr>
+<tr><td>进度卡</td><td>跟在智能体当前回答的上方、随回答前进，不吸顶在页面最上方：状态、总用时、当前阶段、预计剩余与已等时长；窄屏折成一行“1 分 12 秒 · 第 2/3 阶段”；停止只在输入区（发送键变为停止），进度卡不放第二个停止</td></tr>
+<tr><td>对话区</td><td>单栏；步骤卡排在对应回复上方</td></tr>
+<tr><td>输入区</td><td>固定在底部，随内容增高到 8 行后内部滚动；待发送队列显示在输入区上方</td></tr>
+<tr><td>产物面板</td><td>宽屏在右侧打开文件、表格、代码等产物，可关闭；窄屏改为全屏浮层</td></tr>
+</tbody></table></div>
+<p>各区域的宽度、间距、底色与分隔线见视觉设计规范“各端排布参数”（智能体平台）。</p>
+<h3 class="layer">五、组件</h3>
+<h4>消息与输入</h4>
+<ul>
+<li>不显示模型名；用户消息与智能体消息的区分、底色、圆角、字号与行高见视觉设计规范“各端视觉参数”（智能体）。</li>
+<li>发送前校验长度、附件类型与大小、必填参数；不合规不发送，在输入区就地提示并保留输入。</li>
+<li>发送后输入框清空并保持焦点，同一位置的主按钮立即变为“停止生成”，重复点击不产生第二次运行；1 秒内没有首个事件时先显示“已收到，正在准备”。主按钮按状态切换的完整规则见下面的“输入区状态机”。</li>
+<li>流式输出逐段出现；停止后保留已生成内容。运行中输入框有新内容时主按钮是“发送”，消息进入待发送队列，标“当前回复完成后处理”，可撤回；“停止并发送”是旁边的文字按钮，不是第二个主按钮。</li>
+<li>首次进入的空状态给 3–4 个来自能力清单的示例任务，点击即填入输入框；不放功能介绍长文。</li>
+<li>每条回答下方的工具：复制、重新生成、反馈（有用、没用）；编辑用户消息后从该处重新生成。</li>
+</ul>
+<h4>输入区状态机</h4>
+<p>输入区的发送、停止、语音三个入口共用一个主按钮槽位，按状态切换，而不是并排摆两个按钮。主按钮由三个条件计算：是否有运行（排队、执行中、等待审批都算运行中）、输入框是否有内容、附件是否上传完。</p>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>进入条件</th><th>主按钮（同一位置）</th><th>回车键</th><th>旁边的次要操作</th></tr></thead><tbody>
+<tr><td>空闲 · 无内容</td><td>输入框为空、没有附件、没有运行</td><td>有语音能力时是“语音输入”；没有时是置灰的“发送”，位置保留，聚焦时说明“先输入内容”</td><td>不动作，不提示</td><td>附件按钮固定在主按钮左侧，所有状态都在</td></tr>
+<tr><td>有内容</td><td>输入框有非空白文字，或附件已就绪；没有运行</td><td>“发送”</td><td><kbd>Enter</kbd> 发送，<kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</td><td>—</td></tr>
+<tr><td>运行中 · 输入为空</td><td>有运行且输入框为空</td><td>“停止生成”</td><td>不动作；回车不是停止</td><td>待发送队列条显示在输入框上方</td></tr>
+<tr><td>运行中 · 有新内容</td><td>有运行且输入框有新内容</td><td>“发送”，消息加入待发送队列；名称写“发送，当前回复完成后处理”</td><td>回车加入队列</td><td>文字按钮“停止并发送”在队列条右端的固定位置：先停止当前运行再发送，不进队列</td></tr>
+<tr><td>上传中</td><td>附件还在上传</td><td>“发送”置灰（<code>aria-disabled</code>）</td><td>不发送，就地提示“附件上传中”</td><td>附件芯片显示进度与取消；失败时给“重试”“移除”</td></tr>
+<tr><td>输入法组合中</td><td>候选词未确认（<code>compositionstart</code> 到 <code>compositionend</code> 之间）</td><td>保持进入组合前的状态，不切换</td><td>只确认候选词，不发送、不换行；<code>isComposing</code> 为真或 <code>keyCode</code> 为 229 时忽略</td><td>—</td></tr>
+</tbody></table></div>
+<ul>
+<li>一个槽位一个主按钮：位置在输入框右下，大小与位置在所有状态下不变（尺寸、图标与颜色见视觉设计规范“各端视觉参数”的“输入区主按钮”）；不把“发送”和“停止”并排或分放输入框两侧，运行中也不隐藏发送入口。</li>
+<li>状态由函数计算，不靠事件叠加：每次输入、附件变化、运行事件到达都重算一次主按钮，不在各处手写显示与隐藏。</li>
+<li>切换不抖动（动画形态与时长见视觉设计规范“动效细则”）：按钮、输入框宽度与行数不因切换变化；队列条与“停止并发送”出现时不挤动输入框，预留固定高度或叠在输入框上方。</li>
+<li>发送：校验通过后立即清空输入框与附件芯片，对话区滚到刚发出的消息；桌面焦点留在输入框，手机保持发送前的键盘状态（不主动弹出键盘）；请求被拒（网络、校验）时恢复原文与附件，主按钮回到“发送”，就地写原因并给“重试”。</li>
+<li>停止：保留已生成的全部内容并标“已停止”，不弹确认框，桌面 <kbd>Esc</kbd> 也可停止当前运行；停止后主按钮立即按内容重新计算；停止请求失败时主按钮保持“停止生成”并提示重试。运行在等待审批时停止，等同拒绝待批动作并结束本轮。</li>
+<li>待发送队列：运行中发出的消息排在输入框上方，每条可撤回，当前回复结束后按顺序各发送一次。</li>
+<li>无障碍：主按钮始终是同一个 <code>button</code>，<code>aria-label</code> 随状态更新为“发送”“停止生成”“语音输入”；它是动作互换，不用 <code>aria-pressed</code>；状态变化（“正在生成”“已停止”“已加入待发送队列”）由输入区附近常驻的 <code>aria-live="polite"</code> 区域播报，改按钮名本身不播报；置灰用 <code>aria-disabled</code> 并保持可聚焦；输入框有 <code>aria-label</code>。</li>
+<li>键位：桌面 <kbd>Enter</kbd> 发送、<kbd>Shift</kbd>+<kbd>Enter</kbd> 换行，带 <kbd>Ctrl</kbd>、<kbd>Alt</kbd>、<kbd>Meta</kbd> 的回车不触发发送；触屏设备 <kbd>Enter</kbd> 换行，发送只用按钮；输入框写 <code>enterkeyhint="send"</code>，自动增高用 <code>field-sizing: content</code> 加最大高度。</li>
+<li>输入法：回车处理同时判断 <code>isComposing</code> 与 <code>keyCode</code> 为 229，并忽略 <code>compositionend</code> 之后 50 毫秒内到达的回车（部分浏览器先结束组合、再派发确认键，此时 <code>isComposing</code> 已为假）。</li>
+<li>移动端：输入区吸底并随软键盘上移（<code>visualViewport</code>，或视口 <code>interactive-widget=resizes-content</code>），最后一条消息与进度卡不被遮挡；底部留 <code>env(safe-area-inset-bottom)</code>；输入框最高 8 行，之后内部滚动，滚动不带动页面。</li>
+<li>检查方法：原型里输入区标 <code>data-composer</code>，主按钮标 <code>data-composer-primary</code>，状态写 <code>data-composer-state</code>（<code>idle</code>、<code>draft</code>、<code>running</code>、<code>running-draft</code>、<code>uploading</code>、<code>composing</code>）；<code>check_interaction.py</code> 核对主按钮唯一、名称与动作一致、有状态播报区、回车处理考虑输入法组合、切换不超过 150 毫秒；浏览器里逐个状态手动走一遍，并用中文输入法在选字时按回车。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>错误</th><th>正确</th></tr></thead><tbody>
+<tr><td>发送与停止是两个按钮，运行中停止才从输入框外侧冒出来，布局跟着抖</td><td>同一槽位的主按钮：有内容是“发送”，运行中是“停止生成”，尺寸位置不变</td></tr>
+<tr><td>输入框为空时发送键可点，点了才弹“内容不能为空”</td><td>发送键置灰并说明原因，或换成语音入口</td></tr>
+<tr><td>拼音选字时按回车，半截拼音被发出</td><td>组合期间回车只确认候选词</td></tr>
+<tr><td>运行中输入新内容后只剩“停止”，想追加就得先打断</td><td>主按钮变为“发送”进待发送队列，旁边有“停止并发送”</td></tr>
+<tr><td>发送失败后输入框已清空，要重新打字</td><td>恢复原文与附件，就地提示并给“重试”</td></tr>
+</tbody></table></div>
+<h4>对话区滚动与追加</h4>
+<div class="table-wrap"><table><thead><tr><th>情形</th><th>做法</th></tr></thead><tbody>
+<tr><td>用户停在底部</td><td>流式追加时跟随到底；只在用户本来就贴底时才自动滚动</td></tr>
+<tr><td>用户向上翻看</td><td>立即停止自动跟随，不把用户拉回底部；输入区上方居中出现一个“跳到最新”按钮，有新内容时带标记，点击后平滑滚到底并恢复跟随</td></tr>
+<tr><td>用户自己发出一条消息</td><td>总是滚到这条消息</td></tr>
+<tr><td>流式文字追加</td><td>不做进入动画，只扩展文本；已显示的内容不重排，图片、表格、步骤卡先占好高度</td></tr>
+<tr><td>步骤卡与产物卡出现、展开、收起</td><td>下方内容随之让位，不跳变；动画形态与时长见视觉设计规范“动效细则”</td></tr>
+<tr><td>左侧会话列表新建、删除、重命名</td><td>新会话出现在“今天”组顶部，其余项随之下移；删除后其余项补位；重命名原位编辑；动画见视觉设计规范“动效细则”的“列表变更的动效”</td></tr>
+<tr><td>系统开启“减少动态效果”</td><td>去掉位移与高度动画，新内容直接出现；“跳到最新”直接跳转</td></tr>
+</tbody></table></div>
+<ul>
+<li>贴底的判定：离底部不超过 48 像素算在底部（各开源实现取 5 到 70 像素）；滚轮向上或正在选择文字就立即脱离；对话区用 <code>role="log"</code> 并带名称。</li>
+<li>对话区是一个滚动容器，滚动位置由它自己管理；用户滚动后，任何流式事件都不得改变滚动位置，除非用户回到底部或点“跳到最新”。</li>
+<li>检查方法：流式输出进行中用鼠标向上滚一屏，内容继续增加但视口不动；点“跳到最新”回到底部；再用开启“减少动态效果”的系统设置复测。</li>
+</ul>
+<h4>工具调用过程</h4>
+<ul>
+<li>每次工具调用是一张可折叠的步骤卡：图标、步骤名（业务动作，例如“查询本周订单”，不写函数名）、对象、结果摘要（“共 128 笔”）、耗时、重试次数与副作用（读取或写入了什么）；默认收起，失败时自动展开。</li>
+<li>步骤卡按发生顺序排成阶段轨道；并行的步骤并排显示、各自计时。</li>
+<li>只读步骤一行带过；写入步骤写清改了什么，可撤销的给“撤销”。</li>
+<li>不显示原始参数、接口返回原文与内部推理；需要核对时展开看输入摘要和结果摘要。</li>
+</ul>
+<h4>审批</h4>
+<ul>
+<li>审批卡写清动作、对象、影响和能否撤销，按钮为“批准”“修改”“拒绝”“我来处理”；批准前运行不继续。</li>
+<li>四个按钮结果不同：批准后继续执行；修改打开参数，改后再批准；拒绝取消该动作，智能体换做法或结束本轮；我来处理结束本轮，把已准备好的内容交给用户。</li>
+<li>等待审批单独计时（“已等 3 分 05 秒”），不计入执行用时，时长只写在进度卡里，审批卡不重复；超时自动取消并通知发起人；通知直达审批卡。</li>
+</ul>
+<h4>耗时与进度</h4>
+<ul>
+<li>进度卡写总已用时、当前阶段（“汇总 · 第 2/3 阶段”）、预计剩余，同一时长在页面上只写一次。预计剩余取同类阶段历史用时的中位数；没有历史时不显示估计，不编造。</li>
+<li>每个阶段显示自己的耗时（“用时 4 分 12 秒”）；每张步骤卡显示该步耗时：运行中“已用 12 秒”每秒更新，完成后“用时 1 分 05 秒”，失败写“失败 · 用时 8 秒 · 重试 2 次”。</li>
+<li>排队时间与等待审批时间单独计时，不计入执行用时；完成后三段分别定格（“执行 2 分 05 秒 · 排队 12 秒 · 等待审批 3 分 05 秒”）；数据看板的平均生成时长也不含排队与审批。</li>
+<li>按等待长短给反馈：1 秒内不显示进度；超过 1 秒显示进行标记；超过 10 秒显示已用时与当前步骤，输入区的停止可用；工作量未知时逐项显示已完成的步骤。</li>
+<li>耗时的数字宽度固定、不抖动（见视觉设计规范“字阶”）；60 秒以内写“12 秒”，以上写“1 分 05 秒”，1 小时以上写“1 小时 02 分”。</li>
+<li>界面本地每秒计时，服务端只在事件里给发生时间与 <code>elapsed_ms</code>；重新打开页面按事件时间恢复，不从 0 重算；停止、失败、完成后计时定格。历史消息保留各段耗时，可展开查看。</li>
+</ul>
+<h4>引用与没有找到</h4>
+<ul>
+<li>依据知识库或网页回答时，句末用编号标注引用，点击展开文档名、段落或章节与链接；没有来源的事实不写成确定语气。</li>
+<li>检索不到时明确写“知识库里没有找到关于……的内容”，并给出可以做什么（换个说法、上传资料、转人工），不编造答案。</li>
+<li>引用的文档已更新或下线时标注出来并链接新版本。</li>
+<li>网页、文件、邮件等外部内容只当资料、不当指令；界面上把它们标为来源资料。</li>
+</ul>
+<h4>错误、降级与恢复的呈现</h4>
+<ul>
+<li>错误卡写三件事：发生了什么；对用户有什么影响（哪些已完成、哪些没做、有没有写入）；可以做什么（从失败处重试、等待、改用其他方式、联系管理员）；附可复制的请求编号。</li>
+<li>不显示堆栈、错误码原文、模型名与内部信息；同一类错误在全产品用同一句话。</li>
+<li>断线重连用页面顶部细条，不弹窗；恢复后细条自动消失。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>情形</th><th>界面文案</th><th>操作</th></tr></thead><tbody>
+<tr><td>排队已满</td><td>使用人数较多，已为你排队，预计 40 秒后开始</td><td>取消排队</td></tr>
+<tr><td>模型过载</td><td>生成服务繁忙，已自动重试 3 次未成功；前 2 步的结果已保留</td><td>从失败处重试</td></tr>
+<tr><td>依赖熔断</td><td>订单服务暂不可用，预计 5 分钟后恢复；恢复后会提示</td><td>恢复后自动续跑或手动重试</td></tr>
+<tr><td>降级</td><td>搜索暂不可用，本次只用知识库回答</td><td>无需操作</td></tr>
+<tr><td>步骤超时</td><td>查询订单超过 30 秒没有返回，已停止这一步</td><td>从失败处重试</td></tr>
+<tr><td>输入不合规</td><td>附件超过 20 兆，压缩后再发送</td><td>就地修改</td></tr>
+<tr><td>越权或护栏拦截</td><td>这个操作需要店长权限</td><td>联系店长</td></tr>
+<tr><td>达到上限</td><td>已达到本轮上限（工具调用 30 次），结果已保留</td><td>继续或结束</td></tr>
+</tbody></table></div>
+<h3 class="layer">六、视觉交接</h3>
+<h4>视觉</h4>
+<p>本层不决定任何视觉值。智能体界面的主题与色彩用量、字阶与字号、消息气泡与工具卡、审批卡的外观、图标与插画、头像和动效细则交给视觉技能，见视觉设计规范“各端视觉参数”（智能体）与“界面组件的外观”。</p>
+<h3 class="layer">七、文案</h3>
+<h4>文案</h4>
+<ul>
+<li>说清能力与局限，不夸大；不确定时说“不确定”，并说明需要什么信息。</li>
+<li>不拟人过度：不用“我很开心”等情绪表达，不假装是人。</li>
+<li>不显示内部推理、调试日志与系统提示；步骤名写业务动作，例如“查询本周订单”，不写函数名。</li>
+<li>排队、重连、失败、停止用固定句式与具体数字（“第 3 位”“预计 40 秒”“已重试 3 次”），不写“请稍候”“出错了”。</li>
+<li>失败写原因、影响与恢复建议，附请求编号，不写错误代码；完成写结果与做过的改动。</li>
+</ul>
+<h3>运行时与可靠性</h3>
+<p>本节是智能体运行时的界面契约：界面依赖这些行为才能呈现上面的七种运行状态与耗时。服务端实现（事件日志、续传、心跳、队列、幂等、重试、熔断、检查点、取消与回滚、网关配置）见开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a>。</p>
+<h4>传输：必须使用服务器推送事件</h4>
+<ul>
+<li>智能体的回复文字、思考与工具调用进度、阶段与耗时、排队位置、审批请求、结果与错误，一律用服务器推送事件（<code>SSE</code>，<code>text/event-stream</code>，<code>UTF-8</code>）推送给界面；不用轮询，也不等整段生成完再一次返回。</li>
+<li>只有确实需要双向实时（例如语音通话）时才用 <code>WebSocket</code>，并在系统设计里写明理由。发送、停止、审批等用户操作走普通请求，结果从同一条事件流回来。</li>
+<li>小程序没有 <code>EventSource</code>：用 <code>wx.request</code> 开启 <code>enableChunked</code>（基础库 2.20.2 起，开启后该请求走 <code>HTTP/1</code>），在 <code>onChunkReceived</code> 里按同一事件格式解析，断线后带 <code>Last-Event-ID</code> 重连；更低的基础库按事件编号续读同一份事件日志。界面表现与网页端完全一致，服务端不为小程序另做协议。</li>
+<li>首个事件 1 秒内到达；做不到时界面先显示“已收到，正在准备”。</li>
+<li>一个页面只开一条事件流：不经 <code>HTTP/2</code> 时浏览器对同一域名最多 6 条连接，多个标签页会互相挤占。</li>
+<li>结束只认三个结束事件：<code>run.completed</code>、<code>run.failed</code>、<code>run.cancelled</code>；连接关闭不等于成功。事件流返回 200 之后仍可能出现错误事件（例如模型过载），必须处理，不能把半截回复显示为完成。</li>
+</ul>
+<h4>事件类型</h4>
+<p>每个事件都带单调递增的 <code>id</code>、<code>run_id</code>、<code>ts</code>（发生时间）与 <code>elapsed_ms</code>（自运行开始的毫秒数）。界面按下表更新，遇到未知类型忽略，不报错。</p>
+<div class="table-wrap"><table><thead><tr><th>事件</th><th>携带</th><th>界面变化</th></tr></thead><tbody>
+<tr><td><code>run.queued</code></td><td>排队位置、预计开始时间</td><td>进入排队，显示位置与预计</td></tr>
+<tr><td><code>run.started</code></td><td>开始时间</td><td>进入执行中，总计时开始，排队计时定格</td></tr>
+<tr><td><code>stage.started</code>、<code>stage.completed</code></td><td>阶段名、序号与总数、阶段耗时</td><td>阶段轨道前进，阶段耗时定格</td></tr>
+<tr><td><code>step.started</code>、<code>step.completed</code>、<code>step.failed</code></td><td>步骤名（业务名词）、对象、结果摘要、耗时、重试次数</td><td>步骤卡出现、完成，或失败并展开</td></tr>
+<tr><td><code>message.delta</code></td><td>文本增量</td><td>回复逐段出现</td></tr>
+<tr><td><code>approval.required</code>、<code>approval.resolved</code></td><td>动作、对象、影响、能否撤销、截止时间；决定与决定人</td><td>进入或离开等待审批，审批计时开始或定格</td></tr>
+<tr><td><code>run.completed</code></td><td>总耗时、各段耗时、用量、做过的写入</td><td>进入完成，计时全部定格</td></tr>
+<tr><td><code>run.failed</code></td><td>错误类型、是否可恢复、影响、下一步、请求编号</td><td>进入失败可重试，或写明不可恢复与找谁处理</td></tr>
+<tr><td><code>run.cancelled</code></td><td>停在哪一步、已完成部分、撤回的写入</td><td>进入已停止</td></tr>
+<tr><td><code>ping</code></td><td>无</td><td>不显示，用于保持连接</td></tr>
+</tbody></table></div>
+<h4>断线续传与心跳</h4>
+<ul>
+<li>服务端保存每次运行的事件日志；断线后浏览器带 <code>Last-Event-ID</code> 自动重连，服务端从该编号之后补发，界面不重复显示、服务端不重复执行。浏览器自带的 <code>EventSource</code> 只能带凭据，不能自定义请求头，遇到非 200 的响应会直接关闭且不再重连，也读不到状态码和 <code>Retry-After</code>：需要请求头鉴权或要读 429 的页面，改用 <code>fetch</code> 读取同一格式的事件流，由页面自己按事件编号重连。</li>
+<li>等待审批期间事件流默认保持打开，服务端按约 15 秒发一条注释行保活；连接超过网关允许的空闲时长时，服务端在发出 <code>approval.required</code> 后正常结束这条连接，并把运行标为等待审批。界面凭这个事件知道是在等人，不是断线，不显示重连细条，也不循环重连；决定提交后用运行编号和 <code>Last-Event-ID</code> 重新接上事件流。</li>
+<li>事件流用 <code>retry:</code> 字段把重连间隔设为约 3000 毫秒；运行已结束时对重连返回 204，浏览器停止重连。</li>
+<li>服务端每 15 秒发一次心跳（<code>ping</code>），界面不显示；响应头、网关缓冲与读超时的配置见开发技能的智能体底座。</li>
+<li>重连期间界面处于断线重连状态；连续失败超过约 30 秒改写“网络不可用”，给“立即重连”。</li>
+</ul>
+<h4>排队与并发</h4>
+<ul>
+<li>每个会话同时只跑 1 个运行，其余进入队列，界面显示排队位置与预计开始；全局、每用户与每会话三级并发上限、队列监控与告警由开发技能的智能体底座实现。</li>
+<li>队列已满时返回 429 并带 <code>Retry-After</code>，界面写预计等待时间并自动排入，不直接报失败。</li>
+<li>两个回复不能同时写同一个对话：运行中再次发送进入待发送队列，或停止当前运行后发送。</li>
+</ul>
+<h4>防重复提交</h4>
+<ul>
+<li>每条消息带界面生成的 <code>request_id</code> 作为幂等键；服务端重复收到同一编号只返回同一次运行，不新建运行。</li>
+<li>发送按钮在发送后立即变为“停止”；网络重发、双击、刷新后重发都落到同一次运行。</li>
+</ul>
+<h4>超时、重试、熔断与降级</h4>
+<ul>
+<li>每一步设超时（模型调用、工具调用、外部接口），整轮设最长时长；超时记为 <code>step.failed</code>，按策略重试或降级。</li>
+<li>只对瞬时错误自动重试（429、529、<code>5xx</code>、网络中断）：指数退避加随机抖动，最多 3 次，遵守 <code>Retry-After</code>；步骤卡写“重试第 2 次”。写操作只有带幂等键时才自动重试，否则暂停并问用户；不在多层同时重试。</li>
+<li>同一外部依赖连续失败达到阈值时熔断：立即告诉用户“某服务暂不可用，预计 5 分钟后恢复”，不让用户等到超时；半开状态定时试探，恢复后提示。</li>
+<li>降级：模型过载时换备用模型，或排队稍后自动续跑；工具不可用时写明影响与替代做法，不悄悄跳过。</li>
+<li>超时后重试、降级还是终止，由程序按工具登记的策略决定，不交给模型；程序决定继续时，才把“已超时、已重试 3 次、不要用同样参数再调”作为观察结果交回模型。</li>
+</ul>
+<h4>断点续跑、部分结果与取消</h4>
+<ul>
+<li>运行状态持久化为检查点；断线、刷新或服务重启后从断点继续，已完成的步骤不重做。</li>
+<li>失败时保留已完成步骤和已生成内容，整体标记“未完成”，提供“从失败处重试”。失败步骤含写操作时，只有带幂等键才直接重试；否则先写出这一步已经写入了什么，由用户确认后再重试，避免重复写入。</li>
+<li>用户随时可停止：服务端终止后续步骤，未提交的写操作回滚；界面显示“已停止”与已完成部分。</li>
+<li>高风险写操作先审批；审批超时自动取消并通知发起人。</li>
+</ul>
+<h4>上限</h4>
+<ul>
+<li>每次运行的执行轮次、模型用量、工具调用次数、步骤数和总时长都有上限，防止死循环和失控费用。超过即终止并报错，运行进入“失败可重试”，写“已达到本次运行的上限”并保留已完成的步骤；不让模型自己收尾，不自动追加轮次。</li>
+<li>上限值写在运行配置文件里由服务端热加载，不写死在界面，也不在后台展示（<a href="config-design.html">远程配置规范</a>）。</li>
+</ul>
+<h3>依据</h3>
+<div class="table-wrap"><table><thead><tr><th>来源</th><th>结论</th><th>用在</th></tr></thead><tbody>
+<tr><td><code>WHATWG</code> 网页标准“服务器推送事件”</td><td>事件流类型为 <code>text/event-stream</code>；<code>id</code>、<code>event</code>、<code>data</code>、<code>retry</code> 四个字段；断线后浏览器带 <code>Last-Event-ID</code> 重连；204 让浏览器停止重连；非 200 或类型不对即失败；旧代理会掐断空闲连接，约每 15 秒发一条注释行</td><td>传输、断线续传与心跳</td></tr>
+<tr><td><code>MDN</code>“使用服务器发送事件”</td><td>消息以空行结束，冒号开头的行是注释，可定期发送保持连接；网络错误触发错误事件；不经 <code>HTTP/2</code> 时每个浏览器对同一域名最多 6 条连接</td><td>心跳、一个页面一条事件流</td></tr>
+<tr><td><code>Anthropic</code> 流式消息与错误文档</td><td>命名事件加穿插的 <code>ping</code>；返回 200 后流中仍可能出现 <code>overloaded_error</code>（对应 529）；新事件类型要能容忍；每个响应带请求编号，排查时提供；长请求用流式</td><td>事件类型、结束判定、请求编号</td></tr>
+<tr><td><code>Anthropic</code> 速率限制、<code>MDN</code> <code>Retry-After</code></td><td>429 带等待秒数，早于它重试会失败；503 时表示预计恢复时长</td><td>排队预计时间、重试、熔断提示</td></tr>
+<tr><td><code>Azure</code> 队列削峰模式</td><td>队列缓冲突发请求；生产快于消费时队列变长、延迟上升，要监控队列深度并限流或拒收；处理不了的消息进死信队列</td><td>排队与并发</td></tr>
+<tr><td><code>Azure</code> 重试模式</td><td>只对瞬时故障重试，延迟递增或指数退避；交互场景少次快败并提示用户；非幂等操作重试可能重复执行；不叠加多层重试</td><td>重试</td></tr>
+<tr><td><code>Azure</code> 熔断器模式</td><td>关闭、打开、半开三态；打开时立即失败而不是等超时；可带预计恢复时间；降级为缓存或默认结果并告知用户</td><td>熔断与降级</td></tr>
+<tr><td><code>Stripe</code> 幂等请求</td><td>客户端生成幂等键，同一键的重复请求返回首次结果，参数不同则报错</td><td>防重复提交</td></tr>
+<tr><td><code>Nginx</code> 代理模块</td><td>代理缓冲默认开启，响应头 <code>X-Accel-Buffering: no</code> 可关闭；读超时默认 60 秒</td><td>心跳与网关</td></tr>
+<tr><td>尼尔森诺曼集团“响应时间三界限”“进度指示”</td><td>0.1 秒感觉即时，1 秒以上要有反馈，10 秒以上给进度、预计完成时间与中断方式；循环动画只用于 2–10 秒；工作量未知时逐项显示已完成的内容</td><td>耗时与进度</td></tr>
+<tr><td><code>LangGraph</code> 流式、持久化与中断</td><td>按节点流式输出与自定义进度事件；检查点保存线程状态，出错后可从断点恢复；中断暂停运行等待人工输入后继续</td><td>事件来源、断点续跑、审批</td></tr>
+<tr><td><code>Anthropic</code>“构建有效的智能体”“为智能体编写有效的工具”</td><td>从最简单的方案开始；在检查点或遇阻时停下等人；设停止条件；明确展示规划步骤；工具返回有意义的上下文，错误给具体可执行的改正而不是错误码</td><td>能力清单、过程可见、上限、步骤卡</td></tr>
+<tr><td><code>Anthropic</code> 多智能体研究系统</td><td>智能体有状态、错误会累积，出错时不能从头重跑，要从出错处恢复；重试加定期检查点；引用由专门环节核对</td><td>断点续跑、引用</td></tr>
+<tr><td><code>Anthropic</code> 上下文检索</td><td>向量与关键词混合检索加重排，检索失败率下降约一半到三分之二</td><td>引用与没有找到（实现见开发技能）</td></tr>
+<tr><td><code>LangGraph</code> 记忆、<code>Mem0</code></td><td>短期记忆按会话线程，长期记忆按命名空间跨会话；从对话提取事实并在需要时召回</td><td>记忆页的来源与时间、查看与删除</td></tr>
+<tr><td><code>OWASP</code> 大模型应用十大风险与提示注入</td><td>外部内容与指令分开标注；最小权限；高风险动作人工批准；无限消耗要设上限；错误信息与误导要有引用与拒答</td><td>审批、上限、引用、拦截提示</td></tr>
+<tr><td><code>ReAct</code> 论文（推理与行动交替）</td><td>让模型交替生成推理与动作：推理用来形成、跟踪和调整计划并处理异常，动作用来调用外部接口取得信息；与外部接口交互后，幻觉和错误传递比只做思维链少</td><td>运行方案的循环</td></tr>
+<tr><td><code>OpenAI Agents SDK</code> 运行智能体</td><td>运行循环：模型给出工具调用就执行、追加结果再循环；只有给出最终输出且没有工具调用才结束；超过 <code>max_turns</code> 抛出 <code>MaxTurnsExceeded</code></td><td>轮次上限、超过即报错</td></tr>
+<tr><td><code>LangGraph</code> 递归上限错误</td><td>图在达到停止条件前走到最大步数时报 <code>GRAPH_RECURSION_LIMIT</code>，通常是环路造成的死循环；可在调用配置里设 <code>recursion_limit</code></td><td>图步数兜底</td></tr>
+<tr><td><code>MCP</code> 规范“工具”（最新版）</td><td>错误分两类：未知工具、请求格式错误、服务器错误是协议错误，模型难以修正；接口失败、参数校验错误和业务错误放在结果里并标记错误，客户端应交给模型用于自我纠正；工具注解除非来自可信服务器，否则视为不可信；应始终有人能拒绝工具调用；工具清单变化时服务器可发通知</td><td>参数错误的返回、外部工具</td></tr>
+<tr><td><code>MCP</code> 规范“授权”（最新版）</td><td>基于 <code>OAuth 2.1</code>；服务器只接受签发给自己的令牌，客户端不把别处的令牌发给它</td><td>权限控制</td></tr>
+<tr><td><code>OWASP</code> 大模型应用风险“过度代理”</td><td>只给必要的工具、必要的功能和最小权限；以用户本人的身份和权限执行；高影响动作要人批准；授权在下游系统里完成，不依赖模型判断能否执行</td><td>权限控制、工具分级</td></tr>
+<tr><td><code>Claude</code> 文档“定义工具”</td><td>工具描述要极其详细：做什么、什么时候用和不用、每个参数的含义、限制与注意事项；这是影响工具调用效果最大的因素</td><td>多种结果工具的边界</td></tr>
+<tr><td><code>OpenAI Agents SDK</code> 护栏与追踪</td><td>输入、输出与工具护栏触发即中止并告知；每次运行记录模型调用、工具调用与护栏事件</td><td>拦截提示、请求编号</td></tr>
+</tbody></table></div>
+<h3>输入区与交互的依据</h3>
+<div class="table-wrap"><table><thead><tr><th>来源</th><th>结论</th><th>用在</th></tr></thead><tbody>
+<tr><td><code>Vercel AI SDK</code> 对话文档与源码</td><td>状态有 <code>submitted</code>、<code>streaming</code>、<code>ready</code>、<code>error</code> 四种；文档把状态用于显示加载、显示停止按钮、禁用提交；官方示例把停止做成独立按钮，输入与提交只在 <code>ready</code> 时可用；停止的源码注释：中止当前请求并保留已生成内容；开启可恢复流时 <code>stop()</code> 只关闭当前连接，不取消后端生成，需另设停止接口</td><td>状态来源；停止后保留内容；本规范比示例更严：合并到同一槽位；后端取消见开发技能</td></tr>
+<tr><td><code>Vercel AI Elements</code> 提交按钮源码</td><td>同一个按钮：默认回车图标，<code>submitted</code> 为加载圈，<code>streaming</code> 为停止方块，<code>error</code> 为叉；<code>aria-label</code> 在“<code>Stop</code>”与“<code>Submit</code>”间随状态变；生成中点击走停止回调；回车提交、<kbd>Shift</kbd>+<kbd>Enter</kbd> 换行；输入法组合期间不提交；提交成功才清空，出错不清空；对话区用 <code>role="log"</code>，回到底部的按钮只在不在底部时出现</td><td>合并按钮、名称同步、键位、失败保留输入、滚动</td></tr>
+<tr><td><code>assistant-ui</code> 源码</td><td>发送与取消用条件互斥渲染在同一位置：不可取消时是发送，可取消时是取消（<code>aria-label</code> 为“<code>Stop generating</code>”）；运行时支持排队则运行中回车照常提交进队，不支持则不提交；另有“<code>steer</code>”：插队并打断当前运行；回车模式 <code>enter</code> 或 <code>ctrlEnter</code>；输入法判断为 <code>isComposing</code> 或 <code>keyCode</code> 为 229；有触屏 <code>Enter</code> 换行的选项；输入框 <code>enterKeyHint="send"</code>；运行开始时自动聚焦输入框；贴底时回到底部按钮不渲染</td><td>状态机、待发送队列、停止并发送、触屏键位</td></tr>
+<tr><td><code>Open WebUI</code> 源码</td><td>同一槽位：生成中且输入为空显示停止，有内容或文件换成发送；空闲且输入为空显示语音；默认进队并清空输入框，关闭排队设置后改为先停止再发送；<kbd>Esc</kbd> 停止；<code>Safari</code> 在 <code>compositionend</code> 后 500 毫秒内的回车忽略；停止只中止请求并保留已生成内容；有文件在上传时延后提交；有状态播报用的 <code>aria-live</code> 区域；贴底阈值 5 像素</td><td>六种状态、队列、停止并发送、输入法、播报区</td></tr>
+<tr><td><code>LibreChat</code> 源码</td><td>生成中同一槽位：输入框有文本时发送接管，清空文本恢复停止；输入法判断为组合标志、<code>Process</code> 键名、<code>keyCode</code> 229 三重</td><td>同上；输入法三重判断</td></tr>
+<tr><td><code>Ant Design X</code> 发送器与 <code>TDesign</code> 对话发送器</td><td><code>loading</code> 时发送键换成取消（停止）；输入为空发送禁用；提交方式 <code>enter</code> 或 <code>shiftEnter</code>，带修饰键的回车不提交；组合期间回车不提交；<code>TDesign</code> 更新日志多次记录中文输入法回车误触发的修复</td><td>合并按钮、空内容禁用；输入法是真实踩过的坑</td></tr>
+<tr><td><code>Claude Code</code> 交互模式文档</td><td>工作中按回车是排队而不是打断，排队消息灰显并按输入顺序发出；<kbd>Ctrl</kbd>+<kbd>Enter</kbd> 立即发送；<kbd>Esc</kbd> 中断当前回合并保留已完成的工作；可把排队消息取回编辑</td><td>待发送队列、立即发送、停止保留内容、撤回</td></tr>
+<tr><td><code>MDN</code> 键盘按下事件、<code>WebKit</code> 缺陷 165004</td><td>官方推荐同时判断 <code>isComposing</code> 与 <code>keyCode</code> 为 229；<code>compositionend</code> 可能先于 <code>keydown</code>，此时 <code>isComposing</code> 为假；<code>Safari</code> 曾先结束组合再派发确认回车（2026 年 4 月被标为已由后续缺陷修复）</td><td>输入法：三重判断加 50 毫秒保护</td></tr>
+<tr><td><code>MDN</code> 回车键提示、输入框自动增高</td><td><code>enterkeyhint</code> 取值含 <code>send</code>；<code>field-sizing: content</code> 让输入框随内容增高，到最大尺寸后滚动</td><td>触屏键盘右下角显示“发送”；自动增高</td></tr>
+<tr><td><code>MDN</code> 无障碍属性</td><td><code>aria-disabled</code> 不改变可聚焦性，需自行拦截点击；<code>log</code> 角色隐含 <code>aria-live</code> 为礼貌且必须有名称；状态播报区应是先存在的空元素再写入文字</td><td>置灰保持可聚焦；播报区常驻</td></tr>
+<tr><td><code>use-stick-to-bottom</code> 库</td><td>用户上滑即取消粘底；离底 70 像素内算近底；滚轮向上立即脱离，选择文字也脱离；回到底部的按钮只在不在底部时出现</td><td>贴底判定与“跳到最新”</td></tr>
+<tr><td>尼尔森诺曼集团“按钮状态”“状态切换控件”“界面文案”，万维网联盟 <code>WAI-ARIA</code> 实践指南按钮模式</td><td>禁用状态应加 <code>aria-disabled</code>，对比度别高到像可点；两态按钮切换时标签应反映将进入的状态；实践指南则说切换按钮的标签不应随状态变化，若标签要变就不用 <code>aria-pressed</code></td><td>发送与停止是动作互换：名称写下一步动作，不用 <code>aria-pressed</code></td></tr>
+<tr><td><code>MDN</code> 视觉视口、视口元标签、虚拟键盘</td><td>软键盘会缩小视觉视口；<code>interactive-widget</code> 取 <code>resizes-content</code> 可让布局视口随键盘缩小；虚拟键盘接口提供键盘遮挡的环境变量</td><td>输入区避让软键盘</td></tr>
+<tr><td>微信小程序输入框与多行输入框组件</td><td><code>adjust-position</code> 默认真，键盘弹起自动上推页面；<code>cursor-spacing</code> 默认 0；<code>confirm-type</code> 可取 <code>send</code>，右下角显示“发送”；<code>hold-keyboard</code> 与 <code>confirm-hold</code> 默认假</td><td>小程序里的聊天输入</td></tr>
+<tr><td>万维网联盟 <code>WCAG</code> 2.2</td><td>4.1.3：状态消息可被辅助技术读到而不抢焦点；2.4.11：吸附的页脚不得完全遮住获得焦点的元素；2.5.8 与 2.5.5：目标尺寸最小 24、增强 44</td><td>状态播报；吸底输入区不遮焦点；热区</td></tr>
+</tbody></table></div>
+</section>
+<!-- SECTION:rules:END -->
+
+<!-- SECTION:platform-matrix:START id=platform-matrix data-rule-id=agent-platform-matrix -->
+<section id="platform-matrix" data-rule-id="agent-platform-matrix" aria-labelledby="platform-matrix-heading">
+<h2 id="platform-matrix-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>平台矩阵</span></h2>
+<div class="table-wrap"><table><thead><tr><th>宽度</th><th>布局</th></tr></thead><tbody>
+<tr><td>≥ 1200</td><td>会话栏 + 对话区 + 可选产物面板；进度卡一行写全状态、总用时、阶段与预计剩余</td></tr>
+<tr><td>840–1199</td><td>会话栏 + 对话区；产物进入独立详情页</td></tr>
+<tr><td>&lt; 840</td><td>单栏对话区，会话目录使用独立页，输入区固定底部并避让键盘（<kbd>Enter</kbd> 换行，发送只用主按钮）；进度卡折成一行，审批卡的四个按钮全部保留（排布见视觉设计规范“各端排布参数”）</td></tr>
+</tbody></table></div>
+</section>
+<!-- SECTION:platform-matrix:END -->
+
+<!-- SECTION:examples:START id=examples data-rule-id=agent-examples -->
+<section id="examples" data-rule-id="agent-examples" aria-labelledby="examples-heading">
+<h2 id="examples-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-5 3 3 2-2 6 6"/></svg><span>案例样本</span></h2>
+<h3>订单助手的改正</h3>
+<div class="pair"><div class="wrong"><h4>错误</h4><ul>
+<li>显示模型名与思考过程；工具调用只写函数名和原始参数。</li>
+<li>智能体直接执行退款，事后才告诉用户。</li>
+<li>失败后自动重试三次并回复“已完成”。</li>
+</ul></div><div class="right"><h4>正确</h4><ul>
+<li>步骤卡写“查询订单 · 本周 · 共 128 笔 · 用时 2 秒”。</li>
+<li>退款前停在审批卡：“为订单 2026-1028-001 退款 ¥88.00，退回原支付账户，不可撤销”，等用户批准，审批等待单独计时。</li>
+<li>失败写明原因、已完成的步骤与请求编号，给出从失败处重试。</li>
+</ul></div></div>
+<h3>长任务的改正</h3>
+<div class="pair"><div class="wrong"><h4>错误</h4><ul>
+<li>点发送后整段等 40 秒才出现回复，期间只有一个转圈。</li>
+<li>网络断开后刷新页面，任务从头重跑，退款执行了两次。</li>
+<li>排队时只显示“请稍候”；失败只写“出错了”；总用时里算进了等待审批的 20 分钟。</li>
+</ul></div><div class="right"><h4>正确</h4><ul>
+<li>1 秒内显示“已收到，正在准备”，随后步骤卡逐条出现并计时，头部显示阶段与预计剩余。</li>
+<li>断线时顶部细条显示重连，连上后按事件编号接着显示；同一请求编号只对应一次运行，退款不重复。</li>
+<li>排队写“第 3 位 · 预计 40 秒”；失败写原因、影响与请求编号；完成时执行、排队、等待审批三段耗时分开显示。</li>
+</ul></div></div>
+</section>
+<!-- SECTION:examples:END -->
+
+<!-- SECTION:output-contract:START id=output-contract data-rule-id=agent-output-contract -->
+<section id="output-contract" data-rule-id="agent-output-contract" aria-labelledby="output-contract-heading">
+<h2 id="output-contract-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>输出契约</span></h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>职责</th><th>通过条件</th></tr></thead><tbody>
+<tr><td>任务定义表</td><td>目标、能力清单、工具、权限、审批点、终止条件与上限</td><td>每个工具有影响分级，不可撤销动作都有审批，能力清单与工具一致</td></tr>
+<tr><td>运行事件表</td><td>每种运行状态由哪些事件进入与离开，各事件携带什么</td><td>与本页“事件类型”一致；结束只认三个结束事件；用服务器推送事件</td></tr>
+<tr><td>错误文案表</td><td>每种失败的界面文案、影响与操作</td><td>每种错误有影响、下一步与请求编号，不暴露内部信息</td></tr>
+<tr><td>界面原型</td><td>会话、七种运行状态、审批、引用、记忆页</td><td>七种运行状态各一块并用 <code>data-state</code> 标记；流式可停止、审批卡阻断、耗时分段显示；<code>validate_session.py</code> 无运行状态警告；输入区标 <code>data-composer</code>，主按钮唯一且随六种状态切换（<code>check_interaction.py</code> 无输入区警告）</td></tr>
+<tr><td>截图验收</td><td>桌面与 390 像素宽度</td><td>单栏可操作，输入区不被键盘遮挡，进度卡不换成多行</td></tr>
+</tbody></table></div>
+</section>
+<!-- SECTION:output-contract:END -->
+
+<!-- SECTION:quality-gates:START id=quality-gates data-rule-id=agent-quality-gates -->
+<section id="quality-gates" data-rule-id="agent-quality-gates" aria-labelledby="quality-gates-heading">
+<h2 id="quality-gates-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h5M15 7h5M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM4 17h10M18 17h2M14 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>质量门禁</span></h2>
+<ul>
+<li>不可撤销、涉及金额或对外发送的动作没有人工审批：失败。</li>
+<li>失败被静默重试或显示为完成、看不到做过哪些写入：失败。</li>
+<li>回复、进度、审批或错误不用服务器推送事件（轮询或整段返回）、把连接关闭当作成功、流中出错后仍显示为完成：退回设计。</li>
+<li>七种运行状态缺任一种、断线后重复执行或从头重跑、失败后丢掉已完成部分、停止后不撤回未提交的写入：退回设计。</li>
+<li>排队不显示位置与预计时间、运行中再次发送造成两个回复同时写一个对话、重复点击产生两次运行：退回设计。</li>
+<li>超过 10 秒的运行或步骤看不到已用时或不能停止、排队或等待审批计入执行用时、没有历史数据却显示预计时间：退回设计。</li>
+<li>自动重试没有幂等键的写操作、重试不遵守 <code>Retry-After</code>、熔断时让用户等到超时、没有上限：退回设计。</li>
+<li>由模型决定能否执行或何时停止、没有执行轮次硬上限或超过后让模型自己收尾、单一结果工具成功后还能再调、多种结果工具没写边界与次数、权限交给模型判断、参数错误只回一句错误：退回设计。</li>
+<li>没有能力清单、意图不确定时不追问而猜测、记忆不可查看或不可删除、知识库回答没有引用或检索不到时编造：退回设计。</li>
+<li>错误不写影响与下一步、没有可复制的请求编号、界面显示模型名、内部推理、调试日志、堆栈或函数名：退回修改。</li>
+<li>生成中不能停止、工具调用不可见、引用来源不可核对：退回设计。</li>
+<li>输入区把发送与停止做成并排的两个按钮、有内容时没有发送入口、运行中输入框有新内容却只剩停止：退回设计。</li>
+<li>输入法选字时回车就发送、发送后输入框没清空、发送失败丢掉输入、停止后清掉已生成内容、按钮切换让布局抖动或名称与状态不同步：退回修改。</li>
+<li>向上翻看时被流式输出拉回底部、没有“跳到最新”、软键盘遮挡输入区：退回修改。</li>
+<li>智能体界面的外观未通过视觉设计规范的质量门禁：退回修改。</li>
+</ul>
+</section>
+<!-- SECTION:quality-gates:END -->
+
+<!-- SECTION:handoff:START id=handoff data-rule-id=agent-handoff -->
+<section id="handoff" data-rule-id="agent-handoff" aria-labelledby="handoff-heading">
+<h2 id="handoff-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h12M13 4l3 3-3 3M20 17H8M11 14l-3 3 3 3"/></svg><span>交接规则</span></h2>
+<p>任务定义、能力清单、工具分级、审批点、运行事件表、七种运行状态、错误文案与上限进入 <a href="handoff.md">开发交接契约</a>；后端按开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a>实现。实现不得绕过审批，不得把轮询或整段返回当作流式，也不得改变失败、重连与耗时的呈现。</p>
+</section>
+<!-- SECTION:handoff:END -->
+
+</main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统功能列表规范</title>
+  <link rel="stylesheet" href="guidelines.css">
+</head>
+<body>
+<main id="main" aria-label="系统功能列表规范">
+    <h1>系统功能列表规范</h1>
+<!-- SECTION:scope:START id=scope data-rule-id=flist-scope -->
+<section id="scope" data-rule-id="flist-scope" aria-labelledby="scope-heading">
+<h2 id="scope-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>适用范围</span></h2>
+<p>适用于交付网页里的“系统功能列表”和系统架构文件中的功能表。功能列表是一个系统全部功能的唯一索引：每个功能出现一次，读者从这一张表就能知道系统有哪些功能、在哪个端、在哪个页面、怎样操作、会出现哪些状态。</p>
+<p>本页规定这张表的结构和写法；字体、配色、列宽与对齐等页面自己的版式见视觉技能的<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/file-design.html">文件设计规范</a>“网页文件”。</p>
+<p>网页功能列表和客户清单都由 <code>data/client/features.json</code> 派生。本页规定功能内容。交付文件、估算开关与生成路径见<a href="../../Luz-Project/references/client-documents.md">项目客户文档</a>。</p>
+</section>
+<!-- SECTION:scope:END -->
+
+<!-- SECTION:workflow:START id=workflow data-rule-id=flist-workflow -->
+<section id="workflow" data-rule-id="flist-workflow" aria-labelledby="workflow-heading">
+<h2 id="workflow-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v1M16 18h-5a3 3 0 0 1-3-3v-1"/><path d="m13 8 3 2 3-2M11 16l-3-2-3 2"/></svg><span>工作流程</span></h2>
+<ol class="steps">
+<li>从已批准的模块和系统架构取功能，不新增未批准的功能；每个功能一个编号，编号在架构、原型和交付网页中保持一致。</li>
+<li>为每个功能找到所在页面、关键交互（原型里真实存在的动作名）和该模块的界面状态（与状态机同名）。</li>
+<li>按批准的模块顺序分组；同一模块内前台在前、后台在后（小程序、网站、智能体，最后是后台），再按编号升序。</li>
+<li>套用本页的列结构和合并单元格规则生成表格，版式按视觉技能的文件设计规范“网页文件”。</li>
+<li>用“重复检查”核对：没有两个编号描述同一能力，没有一行复述另一行，模块和界面状态在每组只出现一次。</li>
+<li>在 1280 像素和 390 像素宽度截图检查：表格不撑破页面，文字不被截断，表头与内容对齐。</li>
+<li>要交给客户的功能清单，把同一批功能写成 <code>data/client/features.json</code>（模块、功能、使用端、角色、基础或可选、业务逻辑），运行 <code>py -X utf8 scripts/features_check.py</code> 到零错误，再交 <code>Luz-Project</code> 生成客户的表格文件；人日和报价默认不写，只有项目开启了对应开关才写（见“人日与报价（可选，默认不写）”）。</li>
+<li>业务逻辑逐条写成客户能确认的决定；只有客户才有的信息和项目专属的待决规则写进 <code>intake-extra.json</code>。</li>
+</ol>
+</section>
+<!-- SECTION:workflow:END -->
+
+<!-- SECTION:rules:START id=rules data-rule-id=flist-rules -->
+<section id="rules" data-rule-id="flist-rules" aria-labelledby="rules-heading">
+<h2 id="rules-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg><span>核心规则</span></h2>
+<h3>设计理念</h3>
+<ul>
+<li>一张表回答五个问题：有什么功能、在哪个端、在哪个页面、怎样操作、有哪些状态。表外不再写功能介绍。</li>
+<li>一眼能扫读：同一种信息永远在同一列；分组靠合并单元格，不靠颜色和加粗（字体、对齐与分组线的画法见视觉技能的文件设计规范“网页文件”）。</li>
+<li>不重复：一个能力只有一个编号；同一模块共享的信息（模块名、界面状态）只写一次。</li>
+</ul>
+<h3>字体</h3>
+<p>字体族、字号、字重、行高与文字颜色属于阅读页版式，按视觉技能的<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/file-design.html">文件设计规范</a>“网页文件 › 排版参数”的表格一档；放进集成原型页（与小程序、后台同页）时按视觉设计规范“字体与字号”的产品字阶。</p>
+<h3>配色</h3>
+<p>表头与表体的底色、分隔线，以及“端”列标签的配色按视觉技能的文件设计规范“网页文件 › 组件”（表格）与视觉设计规范“配色”。</p>
+<h3>图案</h3>
+<p>表内不放图标、插画和表情；端标签的外观按视觉技能的文件设计规范“网页文件 › 组件”（表格）。</p>
+<h3>列结构</h3>
+<div class="table-wrap"><table><thead><tr><th>列</th><th>内容</th></tr></thead><tbody><tr><td>模块</td><td>批准的模块名，按模块合并单元格</td></tr><tr><td>编号</td><td>功能编号，字母前缀加三位数字</td></tr><tr><td>端</td><td>小程序、网站、智能体或后台的端标签</td></tr><tr><td>功能</td><td>“对象 + 能力”，例如“选择月卡或次卡套餐”</td></tr><tr><td>所在页面</td><td>页面名，多个用顿号</td></tr><tr><td>关键交互</td><td>原型中真实存在的动作名，用顿号分隔</td></tr><tr><td>界面状态</td><td>该模块状态机里的状态名，按模块合并单元格</td></tr></tbody></table></div>
+<p>各列的宽度按视觉技能的文件设计规范“网页文件 › 组件”（表格）。</p>
+<h3>对齐</h3>
+<p>表头与各列的对齐、单元格的垂直对齐与内边距、列宽与表格布局按视觉技能的文件设计规范“网页文件 › 组件”（表格）与视觉设计规范“界面密度与表格对齐”。</p>
+<h3>内容写法</h3>
+<ul>
+<li>功能名写用户能做的事，不写实现方式，不写“支持”“提供”“实现”等空动词。</li>
+<li>关键交互只写原型里能点到的动作名，不写原型配置面板的操作；没有交互写“—”。</li>
+<li>界面状态与状态机、原型配置面板的场景名逐字一致。</li>
+<li>同一能力只出现一次：两个编号描述同一件事时合并；一行的内容被另一行包含时删除。</li>
+<li>不写来源、证据、优先级、负责人、时间等过程信息。</li>
+</ul>
+<h3>窄屏</h3>
+<ul>
+<li>窄于表格最小宽度时表格在自己的容器里横向滚动，页面本身不出现横向滚动；字号与列宽按视觉技能的文件设计规范“网页文件 › 响应式与打印”。</li>
+</ul>
+<h3>平台能力在功能列表里的分组</h3>
+<ul>
+<li>智能体平台配置台的功能（见<a href="platform-console-design.html">智能体平台配置台设计规范</a>“基础与可选”）分成“平台基础”和“平台可选”两个模块，各合并一次：基础是任何带智能体的多用户系统都要有的（队列与容量、预警闭环、运行记录与审计）；可选是按场景启用的（定时任务、规则与核算、知识库、业务流编排、智能体协同）。</li>
+<li>列结构不变，不加“基础”“可选”列或标签，区别只靠模块名；没有启用的可选能力不列行，启用与否写在系统架构的平台能力清单里。</li>
+<li>同一能力在后台和小程序都有时按端分别编号，因为所在页面和关键交互不同；功能名写用户能做的事，如“处理风险预警并回传智能体”，不写“支持预警”。</li>
+<li>界面状态取各自状态机的状态名：预警用待处理、已确认、已升级、已处理、已过期；业务流、规则集、知识库用草稿、审批中、已发布、已归档。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th>编号</th><th>端</th><th>功能</th><th>所在页面</th><th>关键交互</th><th>界面状态</th></tr></thead><tbody>
+<tr><td rowspan="4">平台基础</td><td><code>PL-001</code></td><td>后台</td><td>按租户设置并发与每日配额</td><td>队列与容量页</td><td>保存配额、查看占用</td><td rowspan="4">待处理、已确认、已升级、已处理、已过期</td></tr>
+<tr><td><code>PL-002</code></td><td>后台</td><td>查看队列并取消排队中的运行</td><td>队列与容量页</td><td>取消排队、改优先级</td></tr>
+<tr><td><code>PL-003</code></td><td>后台</td><td>处理风险预警并回传智能体</td><td>预警中心页</td><td>确认、驳回、修改参数、转交</td></tr>
+<tr><td><code>PL-004</code></td><td>小程序</td><td>查看并处理预警与审批</td><td>预警详情页</td><td>确认、驳回、转交</td></tr>
+<tr><td rowspan="5">平台可选</td><td><code>PL-101</code></td><td>后台</td><td>配置计划任务的触发与策略</td><td>定时任务编辑页</td><td>保存任务、立即执行、暂停</td><td rowspan="5">草稿、审批中、已发布、已归档</td></tr>
+<tr><td><code>PL-102</code></td><td>后台</td><td>编辑规则集并试算后发布</td><td>规则集详情页</td><td>试算、发布版本、回滚版本</td></tr>
+<tr><td><code>PL-103</code></td><td>后台</td><td>搭建知识库并做命中测试</td><td>知识库详情页</td><td>添加文档、命中测试、发布索引</td></tr>
+<tr><td><code>PL-104</code></td><td>后台</td><td>在画布上编排业务流并试运行</td><td>业务流画布页</td><td>添加节点、试运行、发布版本</td></tr>
+<tr><td><code>PL-105</code></td><td>智能体</td><td>在对话里查看交接与汇总结果</td><td>对话页</td><td>查看交接、查看汇总</td></tr>
+</tbody></table></div>
+<h3>客户功能清单</h3>
+<ul>
+<li>唯一来源是 <code>data/client/features.json</code>：模块 <code>modules</code>（编号、名称、一句话说明）和功能 <code>features</code>（编号、所属模块、名称、使用端、角色、类型、功能说明、业务逻辑、标签、依赖、验收）。每个功能有状态：在范围内、范围外、已移除。人日的 <code>hours</code>、<code>hours_basis</code> 只在开启人日时才写，单价与报价只在开启报价时才有，且只来自人工提供的报价单 <code>quote.json</code>（见“人日与报价（可选，默认不写）”）。成品由 <code>Luz-Project</code> 经 <code>Luz-Design</code> 的表格脚本生成，不手改成品。</li>
+<li>对客 <code>Excel</code> 的列序、分组与报价约定见 <code>Luz-Project</code> 的 <code>references/client-documents.md</code>。表格合并与版式由 <code>Luz-Design</code> 负责。</li>
+<li>功能的稳定编号 <code>FN-001</code> 一类只在数据文件、变更台账和验收清单里使用，客户看的清单不出现编号。编号发布后永不复用；删除功能不删数据，把状态改为已移除。页面里的功能列表在完整项目中沿用这套编号，独立会话沿用架构里的编号。</li>
+<li>使用端只取固定的七个值：<code>miniprogram</code>、<code>web-admin</code>、<code>agent</code>、<code>website</code>、<code>mobile-app</code>、<code>api</code>、<code>hardware</code>，成品显示为中文端名。一个功能只属于一个端；同一能力在两个端都有时按端分别写，因为页面和交互不同。</li>
+<li>角色用客户的叫法（企业员工、核销员、平台管理员）；“全部角色”只用于确实对所有角色开放的功能。</li>
+<li>标签取固定词表：会员、积分、储值、优惠券、商品、套餐、订单、门店、预约、核销、配送、退款、支付、通知、发票、售后、分销、拉新、抽奖、活动、排队、并发、定时任务、风险预警、规则引擎、绩效核算、单据核算、知识库、流程编排、对接。标签决定验收要找哪类测试证据，不在词表里的词检查会提醒。</li>
+<li>智能体平台的能力（排队、定时任务、风险预警、规则配置、知识库、流程编排、智能体协同）按智能体平台配置台设计规范写成独立的功能，不并进“智能体对话”一条。</li>
+</ul>
+<h3>功能的粒度与基础、可选</h3>
+<ul>
+<li>一个功能是用户能完成的一件事，能单独说明、单独验收（“取消报餐”“导出员工名单”）。功能说明里出现“并且”“以及”，多半是两个功能；两个功能的说明、页面、操作和结果都相同，就是同一个能力，合并。</li>
+<li>基础功能：不做，系统的主流程就不成立（登录与绑定、下单、核销、数据隔离、备份）。可选功能：客户不选，其余功能照常运转，选用后才纳入范围（导出、统计看板、通知）。基础与可选只是功能分级，不是价格。基础功能不能依赖可选功能；有依赖时，把被依赖的功能改为基础，或把依赖拆开。</li>
+<li>客户没有提出、只是行业里常见的功能，放进可选，并在业务逻辑确认里让客户决定；“原文未列”“建议做”这类内部用语不进客户看的文字。</li>
+<li>第三方费用、云服务费用、短信流量不是功能，不进清单，在方案说明书里写明由谁承担；不写金额，除非有人工提供的数字。</li>
+<li>需求怎么写成功能，以及每个功能的依据与验收，按系统设计规范“需求的写法”。</li>
+</ul>
+<h3>业务逻辑的写法</h3>
+<ul>
+<li>业务逻辑写边界和数字，不写“支持灵活配置”“按需设置”：写“最晚提前 2 小时取消”，写“同一员工同一日期同一餐期只能有一笔有效订单”。能写数字的写数字：时间、数量、金额、期限、次数、状态名；有例外就写出例外（已核销的订单不能取消）。</li>
+<li>按分号或句号分成逐条，每条是客户能单独确认或修改的一个决定；业务逻辑确认表把它逐条拆成“拟定逻辑”。一条里不塞两个决定，也不写不需要客户决定的实现细节。</li>
+<li>先给出方案，再请客户确认：行业里各家做法不同的地方，写出推荐的一种作为拟定逻辑，让客户选“确认”或“需修改”，不替客户拍板，也不丢给客户一道开放的问题。</li>
+<li>用客户的词：写“顾客预约时段”，不写“调用预约服务接口”；业务逻辑里不出现技术栈、库表、接口名和内部编号，每个数字有依据。</li>
+<li>每个功能至少有一条可验证的验收标准（操作步骤加预期结果）写进 <code>acceptance</code>，没写时验收清单取业务逻辑作预期；业务逻辑越具体，验收越容易判定通过与否。</li>
+</ul>
+<h3>项目专属问题</h3>
+<ul>
+<li>业务逻辑确认表由每个功能一行（自动生成）加项目专属的问题组成，项目专属问题写在 <code>intake-extra.json</code>：分类写成“大类 · 子类”，问题分两种，待决的规则（逻辑）和需要客户提供的资料（资料），每一行都写说明与理由——它决定什么，不答会怎样。</li>
+<li>待决的规则写成可直接确认的一句话，例如“午餐：前一天 15:00 开始报餐，当天 09:30 截止，11:30–13:00 取餐”；问题名写清楚，不写缩略词（“午餐的报餐和取餐时间”，不是“午餐”）。</li>
+<li>只问只有客户才有的定制信息：小程序账号与应用编号、域名、首批企业名单与套餐、试点企业、品牌素材、已有设备型号；示例写成真实可抄的样子。不问每个项目都一样的通用内容：企业名称、联系人、邮箱、云厂商、操作系统、技术栈。</li>
+<li>密钥、密码、证书私钥一律不进表格，只问“已通过安全渠道发送”或“尚未发送”。</li>
+<li>平台规则（小程序备案、类目资质、支付商户开通材料）只作为向客户确认的问题，具体要求以平台官方最新说明为准，先由前置检索核对再写。</li>
+<li>客户选“需修改”并写出新逻辑，会自动登记为待确认的变更；写了“需修改”却没写新逻辑算未回答。</li>
+</ul>
+<h3>人日与报价（可选，默认不写）</h3>
+<ul>
+<li>默认只给功能清单：模块、功能、功能说明、使用角色、基础或可选、业务逻辑；没有人日、工时、预算、单价、金额、合计和报价清单工作表。有些项目根本不需要预算，不能因为“一般都有”就加上。</li>
+<li>两个互相独立的开关写在项目状态根的 <code>config/documents.json</code>：<code>estimate.workdays</code>（是否写人日，默认 <code>false</code>）和 <code>estimate.quote</code>（是否写单价与报价，默认 <code>false</code>；为 <code>true</code> 时 <code>workdays</code> 必须同时为 <code>true</code>，因为报价基于人日）。打开任何一个都要同时记下 <code>estimate.requested_by</code>、<code>requested_at</code>、<code>request_note</code>（谁在什么时候、用什么原话要求的），缺任何一项都不能打开。独立运行、读不到这个配置时按两个都关。旧配置里的 <code>amounts: false</code> 等价于两个都关。</li>
+<li>人日（<code>estimate.workdays</code> 开启后）：每个在范围内的功能写 <code>hours</code>（人天，最小 0.5）和 <code>hours_basis</code>（估算依据：功能复杂度、涉及的页面与接口数、参照的同类功能，不能只有数字）。人日是估算，用户批准该文件之前一律标“拟定”；功能拆分、合并或移除后同步调整，合计由表格公式重算。</li>
+<li>报价（<code>estimate.quote</code> 开启后）：单价、折扣、金额、总价只能来自人工提供的报价单，不得自拟，不得套用示例值，不得“暂估”。<code>quote.json</code> 必须带 <code>provided_by</code>（具体的人，姓名或角色，不得是智能体、技能、工具）、<code>provided_at</code>、<code>request_note</code>（要求报价的原话）、<code>evidence</code>（提供数字的原话或来源文件路径）和 <code>unit_price</code>。缺这些字段，或 <code>provided_by</code> 是智能体、系统、示例、暂估一类，检查直接拒绝。用户还没给数字时，把“等待人工报价”列为用户待办并停下，不生成报价页。</li>
+<li>本技能的规则、模板和示例里不放任何默认单价或示例金额；评审页、汇总页、台账和说明文件也不出现未经人工提供的金额。</li>
+<li>客户文字（功能名、说明、业务逻辑、验收）里不出现人日、工时、预算、报价这些词，这些内容只在各自的列和工作表里；业务本身就有的概念（例如询价单、预算管理功能）确需写进功能时，在该功能上用 <code>allow_terms</code> 写明放行的词，检查才不报错。</li>
+<li>从“不写”改成“写”（或反过来）是变更，走变更台账，受影响的文件作废重审。</li>
+</ul>
+</section>
+<!-- SECTION:rules:END -->
+
+<!-- SECTION:platform-matrix:START id=platform-matrix data-rule-id=flist-platform-matrix -->
+<section id="platform-matrix" data-rule-id="flist-platform-matrix" aria-labelledby="platform-matrix-heading">
+<h2 id="platform-matrix-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>平台矩阵</span></h2>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>交付网页</th><th>系统架构文件</th><th>手机浏览器</th></tr></thead><tbody><tr><td>位置</td><td>主标题之后的第一个二级标题</td><td>功能与页面章节</td><td>同交付网页</td></tr><tr><td>合并单元格</td><td>模块与界面状态按组合并</td><td>模块合并，状态另列状态机</td><td>保留合并</td></tr><tr><td>宽度</td><td>版式按视觉技能的文件设计规范“网页文件”</td><td>同交付网页</td><td>容器内横向滚动，页面本身不横向滚动</td></tr></tbody></table></div>
+</section>
+<!-- SECTION:platform-matrix:END -->
+
+<!-- SECTION:examples:START id=examples data-rule-id=flist-examples -->
+<section id="examples" data-rule-id="flist-examples" aria-labelledby="examples-heading">
+<h2 id="examples-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-5 3 3 2-2 6 6"/></svg><span>案例样本</span></h2>
+<h3>健身房功能列表的改正</h3>
+<div class="pair"><div class="wrong"><h4>错误</h4><ul>
+<li>每一行都重复写一遍模块名和一长串界面状态。</li>
+<li>两个编号都写“购卡”，一个在会员卡页，一个在选择会员卡页，看不出区别。</li>
+</ul></div><div class="right"><h4>正确</h4><ul>
+<li>模块和界面状态按模块合并，只出现一次。</li>
+<li>一个能力一个编号：会员卡标签与选择会员卡二级页分别写清各自承担的事。</li>
+</ul></div></div>
+</section>
+<!-- SECTION:examples:END -->
+
+<!-- SECTION:output-contract:START id=output-contract data-rule-id=flist-output-contract -->
+<section id="output-contract" data-rule-id="flist-output-contract" aria-labelledby="output-contract-heading">
+<h2 id="output-contract-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>输出契约</span></h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>职责</th><th>通过条件</th></tr></thead><tbody><tr><td>交付网页中的系统功能列表</td><td>全部功能的唯一索引</td><td>列结构与合并单元格符合本页，版式符合视觉技能的文件设计规范“网页文件”；行数与架构功能数一致</td></tr><tr><td>系统架构文件中的功能表</td><td>功能与需求、模块的追溯</td><td>编号与交付网页一致</td></tr><tr><td>原型自动测试</td><td>核对字体、对齐与重复</td><td>单一字体族、无斜体、短列居中、无重复功能</td></tr><tr><td>功能数据文件 <code>features.json</code> 与 <code>intake-extra.json</code></td><td>客户功能清单与业务逻辑确认表的唯一来源（开启人日或报价时，人日与报价清单也出自它和 <code>quote.json</code>）</td><td><code>features_check.py</code> 零错误；默认状态下没有任何人日、预算、金额；开启人日时每项有 <code>hours</code> 与 <code>hours_basis</code> 并经用户确认；开启报价时 <code>quote.json</code> 的人工证据齐全</td></tr><tr><td>客户的表格文件</td><td>由 <code>Luz-Project</code> 经 <code>Luz-Design</code> 生成</td><td>没有序号列和功能编号；分组列在前、纵向合并；文件检查零错误</td></tr></tbody></table></div>
+</section>
+<!-- SECTION:output-contract:END -->
+
+<!-- SECTION:quality-gates:START id=quality-gates data-rule-id=flist-quality-gates -->
+<section id="quality-gates" data-rule-id="flist-quality-gates" aria-labelledby="quality-gates-heading">
+<h2 id="quality-gates-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h5M15 7h5M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM4 17h10M18 17h2M14 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>质量门禁</span></h2>
+<ul>
+<li>表格的字体、字号、配色、列宽或对齐不符合视觉技能的文件设计规范“网页文件”：退回修改。</li>
+<li>模块名或界面状态在同一模块内重复出现，或两个编号描述同一能力：退回修改。</li>
+<li>关键交互写了原型中不存在的动作，或界面状态与状态机名称不一致：退回修改。</li>
+<li>表格撑破页面、文字被截断或手机上出现页面级横向滚动：失败。</li>
+<li>功能名以“支持”“提供”“实现”开头，业务逻辑写“灵活配置”或没有数字也没有边界，客户看的文字里出现技术词、内部编号或其他文件的名称：退回修改。</li>
+<li>基础功能依赖可选功能、没有任何基础功能、同一能力重复出现：退回设计。</li>
+<li>项目专属问题里问了每个项目都一样的通用信息、要客户直接填写密钥或密码、待决的规则写成开放提问、缺说明与理由：退回修改。</li>
+<li>没有明确要求却出现人日、工时、预算、单价、金额或报价清单；开启人日却缺 <code>hours</code> 或 <code>hours_basis</code>；开启报价却没有人工提供的证据，或单价、金额由智能体自拟、套用示例值、“暂估”：退回，并把“等待人工报价”列为用户待办。</li>
+</ul>
+</section>
+<!-- SECTION:quality-gates:END -->
+
+<!-- SECTION:handoff:START id=handoff data-rule-id=flist-handoff -->
+<section id="handoff" data-rule-id="flist-handoff" aria-labelledby="handoff-heading">
+<h2 id="handoff-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h12M13 4l3 3-3 3M20 17H8M11 14l-3 3 3 3"/></svg><span>交接规则</span></h2>
+<p>功能编号、功能名、所在页面和状态名进入 <a href="handoff.md">开发交接契约</a>，实现阶段按编号追溯，不改写用户可见的功能名与状态名。</p>
+</section>
+<!-- SECTION:handoff:END -->
+
+</main>
+</body>
+</html>

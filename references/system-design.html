@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统设计规范</title>
+  <link rel="stylesheet" href="guidelines.css">
+</head>
+<body>
+<main id="main" aria-label="系统设计规范">
+    <h1>系统设计规范</h1>
+<!-- SECTION:scope:START id=scope data-rule-id=system-scope -->
+<section id="scope" data-rule-id="system-scope" aria-labelledby="scope-heading">
+<h2 id="scope-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>适用范围</span></h2>
+<p>适用于系统设计：网页管理后台、小程序、智能体、网站的软件设计与现场设备的硬件设计，包括系统架构、系统设计网页文件、可交互原型与硬件选型清单。设计规则按<a href="ui-standards.html">界面通用规范</a>的七层与各分端规范；本页规定系统设计的流程、门禁与交付版式。</p>
+<div class="callout"><strong>系统顺序：</strong>模块表单 → 人工模块批准 → 核对阶段依据 → 完整系统架构 → 人工架构批准 → 系统设计网页文件 → 人工系统批准 → 视觉 → 人工视觉批准 → 交互原型 → 浏览器截图验收。自动脚本、校验器或模型不能代替审批人。</div>
+</section>
+<!-- SECTION:scope:END -->
+
+<!-- SECTION:workflow:START id=workflow data-rule-id=system-workflow -->
+<section id="workflow" data-rule-id="system-workflow" aria-labelledby="workflow-heading">
+<h2 id="workflow-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v1M16 18h-5a3 3 0 0 1-3-3v-1"/><path d="m13 8 3 2 3-2M11 16l-3-2-3 2"/></svg><span>工作流程</span></h2>
+<ol class="steps">
+<li>只有目标或困扰时，先按<a href="#business-discovery">从需求推导业务</a>在对话中给出候选范围。用户已给出或确认系统名和模块后，用这些名字建立正式会话和模块表单。</li>
+<li>生成只含系统名、模块名、复选框和线性矢量图标的模块表单；等待人工选择和批准。</li>
+<li>开始调研前先读经验库目录并检索：可复用的来源直接复制进本会话，已有的功能、组件、交互流程与规则作为起点；只为经验库缺口执行新的浏览器调研。</li>
+<li>按已批准范围执行核对阶段依据，并在内部研究记录中保存可复核快照、任务编号、哈希、证据类别和禁止照搬项。</li>
+<li>只设计批准模块：信息架构、页面框架、导航、行动、权限、状态、文案、日志和恢复。</li>
+<li>先写出完整系统架构，按本页“系统架构清单”覆盖角色权限、边界、功能、页面、导航、组件动作、实体、流程异常、接口事件、状态机、追溯和验收，有智能体时加上运行时与底座；同时写出每个页面的交互契约、每个对象的生命周期、每个状态的进出事件、每条流程的成功终点（“架构的交互字段”）；等待人工架构批准。</li>
+<li>架构批准后才写系统设计网页文件，并按本页“系统设计网页文件的版式”与视觉设计规范自检；系统设计批准后才允许增加视觉模式。</li>
+<li>交付后把本会话的新来源、功能、交互流程、组件、前端规则与调研经验沉淀进经验库，供下一个项目复用。</li>
+</ol>
+</section>
+<!-- SECTION:workflow:END -->
+
+<!-- SECTION:rules:START id=rules data-rule-id=system-rules -->
+<section id="rules" data-rule-id="system-rules" aria-labelledby="rules-heading">
+<h2 id="rules-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg><span>核心规则</span></h2>
+<h3>不可绕过的网页文件门禁</h3>
+<ul>
+<li>系统名只出现一个准确一级标题；每个批准模块只出现一个二级标题，标题严格为“模块名介绍，模块名设计”。</li>
+<li>所有可见文字至少 14 像素；正文桌面 18、手机 16（文件设计规范“排版参数”）；全篇一个字体族，不用斜体。</li>
+<li>系统设计页按阅读文档规则采用浅色与清晰排版。产品界面和原型的主题由已确认需求与所选来源决定，不强制双主题。</li>
+<li>一级标题与二级标题的邻接区域不得出现解释、建议、推荐、备注、标题释义或下一步建议；连同捆绑的矢量图形和表格文字也按邻接内容检查。</li>
+<li>不增加未批准模块、行动、指标、权限、政策、价格或固定可见首字母。数据缺失用中性占位符“—”。</li>
+<li>不出现生成时间、调研来源、采集日期、证据状态、哈希、工具名和文件路径；这些只存在于内部研究记录、批准账本和交付清单。</li>
+</ul>
+<h3>系统设计网页文件的版式</h3>
+<ul>
+<li>结构：一级标题（系统名）→ 每个模块一个二级标题 → 该模块内容。不使用三级标题，模块内用表格首列、流程图和状态图分组。</li>
+<li>二级标题之后直接是该模块的第一张表或第一张图，顺序由模块内容决定，通常覆盖：页面与导航、功能与动作、字段、状态与流转、权限、异常与恢复、日志与审计。</li>
+<li>单栏阅读；宽表在容器内横向滚动，页面本身不出现横向滚动。内容宽度与字号按视觉技能的文件设计规范“网页文件 › 排版参数”。</li>
+<li>流程图与状态图用内嵌线性矢量绘制，状态名用业务名词；画法按视觉技能的文件设计规范“网页文件 › 组件”（流程与关系图）。</li>
+<li>每个模块的表格列结构可以不同，按内容决定；同一种信息在不同模块中保持同一列名和顺序。</li>
+</ul>
+<h3>设计规则的位置</h3>
+<p>系统设计按<a href="ui-standards.html">界面通用规范</a>从设计架构到文案逐层推导：功能分类、内容来源、状态、信息架构、界面文案都在通用规范的第二、三、七层；每个端的细则在对应的分端规范。本页只规定系统设计模式本身：网页文件门禁与版式、原型配置面板、手机上可操作。</p>
+<div class="table-wrap"><table><thead><tr><th>规范</th><th>内容</th></tr></thead><tbody>
+<tr><td><a href="business-function-standards.html">系统功能设计规范</a></td><td>按八类系统查业务功能与后台管理。先确定登录和导航顺序，再逐页检查区域、控件、文字、图标、图片、图表和操作反馈</td></tr>
+<tr><td><a href="ui-standards.html">界面通用规范</a></td><td>七层通用标准与分端差异总表</td></tr>
+<tr><td><a href="admin-design.html">网页管理后台设计规范</a></td><td>菜单与驾驶舱、表格、表单、内容维护闭环、操作成本、宽度适配</td></tr>
+<tr><td><a href="miniprogram-design.html">小程序设计规范</a></td><td>首页与入口、底部标签、页面栈与返回、可配置模块、合规</td></tr>
+<tr><td><a href="agent-design.html">智能体设计规范</a></td><td>任务定义与工具分级、能力清单、追问、记忆与引用、审批与接管、消息与工具调用、七种运行状态与耗时、运行时与可靠性（服务器推送事件、排队、防错防失败）</td></tr>
+<tr><td><a href="platform-console-design.html">智能体平台配置台设计规范</a></td><td>配置台与运行参数的边界、排队与容量、定时任务、风险预警的回传闭环、规则引擎与配置驱动计算、智能体协同、知识库搭建、可视化业务流编排，以及小程序与窄屏的降级</td></tr>
+<tr><td><a href="website-design.html">网站设计规范</a></td><td>页面类型与转化、顶部导航与页脚、断点、区块组件、搜索与性能</td></tr>
+<tr><td><a href="function-list-design.html">系统功能列表规范</a></td><td>交付网页里的功能列表</td></tr>
+<tr><td><a href="commerce-design.html">交易与营销界面规范</a></td><td>点单、电商、会员、营销活动、弹窗与公告、营业状态与一键开停业</td></tr>
+<tr><td><a href="config-design.html">远程配置规范</a></td><td>运行参数与开关的配置文件、热加载、客户端兜底、代码更新</td></tr>
+<tr><td><a href="hardware-design.html">硬件设计规范</a></td><td>业务逻辑到设备映射、接口与协议、连接图、型号价格与渠道、现场条件、硬件经验库</td></tr>
+<tr><td><a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>（视觉技能）</td><td>视觉取值与外观规则：界面组件的外观、各端视觉参数、图标与插画、动效、排版与文字纪律</td></tr>
+<tr><td><a href="https://github.com/luzern0414/Luz-Design/blob/master/references/ui-recipes.html">界面实现参考</a>（视觉技能）</td><td>价格、角标、券面、不规则卡片、联动与浮层效果的画法与写法</td></tr>
+</tbody></table></div>
+<h3 id="business-discovery">从需求推导业务</h3>
+<p>从一件具体的事开始。谁遇到了什么问题，现在怎么做，拿到什么结果才算办完？沿一次实际办理经过找出角色、交接的对象、谁有权改变它，以及下一位怎么得知结果。将用户原话、已有制度或数据、拟定方案、待确认问题分别记下。影响权限、费用、承诺、生效时间或资源占用的未知项，给出可选做法及各自影响，供业务方决定。</p>
+<p>从零开始先保留一条可办理的完整路径。沿途每项能力都问：拿掉它，谁会在哪一步卡住？有答案的纳入首版，其他能力等独立需求出现再加。简单改名可以只有一个角色和一个业务动作，跨角色申请则要走到受理、处理、结果可查及失败可恢复。按下节把已选路径落实到页面和控件。</p>
+<p>按 <code>context.py business-discovery</code> 中的<a href="#module-sheet">逐模块设计与经验</a>和<a href="#entry-pages">从入口推到实际页面</a>走查。模块能查到功能、数据、布局、交互和流程；每个入口能查到不同分支经过几页、每页承载什么、办完回哪里。</p>
+<h3 id="research-evidence">成熟系统与界面取证</h3>
+<p>商业系统在确定方案前，按实际岗位与场景调研成熟系统。为核心任务查入口、办理、结果、返回、跨角色交接及常见异常。优先读官方业务流程、现场设备与平台规则；取能辨认任务的真实界面图，记来源、版本、位置、上下文和适用条件。依据表写本次采用位置。客户事实来自客户材料与确认。</p>
+<div class="table-wrap"><table><thead><tr><th>证据</th><th>记录</th><th>用途</th></tr></thead><tbody>
+<tr><td>厂商流程说明</td><td>原文位置、版本、前提、角色、输入与变化。例如 <a href="https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.html"><code>Odoo</code> 仓库路线</a>按物理库位区分一至三步路线。</td><td>据现场的分区、质检与岗位决定要不要分步骤。</td></tr>
+<tr><td>真实界面图</td><td>写清看见的对象、字段、状态、主动作和返回位置。例如 <a href="https://docs.frappe.io/erpnext/purchase-receipt"><code>ERPNext</code> 采购收货</a>的收货字段与库存流水在不同界面，按单号关联。</td><td>据页面职责选择所需的内容与操作，按实际产品状态说明覆盖范围。</td></tr>
+<tr><td>可操作验证</td><td>记可用账号或公开示例、角色、步骤、状态与结果。如仅有静态图，明确标为界面观察。</td><td>用实测验证点击、返回、授权、失败和状态变化；引用图片与实测结果分别定位。</td></tr>
+<tr><td>项目决定</td><td>记录选用或排除的做法、当前约束、依据及验证方法。</td><td>界面规格、业务规则和验收用例引用同一决定。</td></tr>
+</tbody></table></div>
+<h3 id="page-structure">页面模块与控件</h3>
+<p>业务模块负责一类对象、规则和结果。页面模块是一页中可以单独说明用途与验证的内容组。一个业务模块可以支持多页，同一页也可以引用多个业务模块。每个功能归一个业务模块，跨模块共享编号与结果。把每页按从上到下的阅读顺序列出各组，同时标明本页第一眼要看清的事实或决定。范围先于受控数据，必要条件先于其操作，结果紧随触发处。并列内容在窄屏有明确先后，角色不同可以有不同的首要任务。</p>
+<div class="table-wrap"><table><thead><tr><th>对象</th><th>系统功能说明应写清</th><th>逐项检查</th></tr></thead><tbody>
+<tr><td>页面、标签、入口</td><td>使用者、来源、目的地、默认对象或筛选范围。标签是切换目的地、同页内容还是过滤同一组数据。写出进入后各状态能看到的数据、可做的决定和返回后保留什么。</td><td>从主入口和同标签内已批准的快捷入口进入同一对象，核对权限、数据范围、选中项和回程。</td></tr>
+<tr><td>页面模块、卡片和列表行</td><td>这一组解决什么问题，展示哪个对象的哪些字段，由谁提供。指明只读、整卡进入、选择或局部操作。重复记录描述行模板，列出例外状态与操作。</td><td>区分整卡与内层按钮的作用。无数据、无权限、字段缺失各按实际业务处理。</td></tr>
+<tr><td>按钮与链接</td><td>功能名称、执行者、对象、可用前提、去哪里或改变什么。提交后写生效或待处理、失败后能做什么、如何返回。不可逆操作说明影响；异步或重复提交说明如何知道真实结果。</td><td>有入口就有结果。只读信息无需虚构按钮。跨页跳转能找到目标，原地动作能找到反馈。</td></tr>
+<tr><td>文本框与选项</td><td>字段用途、由谁填写、初值来源、何时必填、有效值及错误条件。选项写真实值域或数据来源、默认项、单选或多选、依赖变化后的处理。注明保存、暂存或放弃的后果。</td><td>实走已填、未填、选项过期与失败重试中适用的分支。已知信息沿用，错误能定位到可纠正的字段。</td></tr>
+<tr><td>文字、数字和图片</td><td>给出用户需要知道的实际文案或字段含义，区分静态文字与动态数据；有数值写口径、单位、缺失含义。业务图片写用途、来源、替代文字含义、可否打开或上传及失败回退。</td><td>零与未知分开，示例数据有标记。纯装饰归视觉，功能设计中不为填满空间增加段落或配图。</td></tr>
+</tbody></table></div>
+<p>每个业务决定至少能说出一个“在什么条件下、谁做什么、最终看见什么”的例子。多个条件决定同一结果时用小决策表，涉及等待或跨人交接时写明当前有效记录、下一位责任人和终点。比如预约改期需门店同意，提交后显示待确认并保留原有效时间；如果规则允许当场改，提交成功即显示新时间。等待时是否预留新档期由业务方确认。这两种承诺不能共用一个含混的成功提示。</p>
+<p>新编界面合同复用功能、页面、组件、动作和流程编号，按<a href="handoff.md#页面结构与控件">页面结构与控件</a>逐项交接。经批准的语义、文案含义、控件功能和上下顺序由系统负责。组件库、颜色、字号、圆角、留白和各宽度的视觉实现交给视觉技能。</p>
+<h3 id="entry-pages">从入口推到实际页面</h3>
+<p>从用户刚要点的那一个入口出发，先写谁在什么位置、带着哪条记录或哪些筛选进入。逐条走完常见路径和会改变办理方式的分支，标出首个落地页、每一步留在原页或进入哪页、用户怎么知道办完、返回到哪里。统计该角色实际见到的不同页面；返回同一详情、展开一组、切换页内标签、弹出确认、显示错误，均沿用原页。另一位角色通过自己的入口接手。</p>
+<div class="table-wrap"><table><thead><tr><th>要决定的事</th><th>根据什么判断</th><th>实际安排</th></tr></thead><tbody>
+<tr><td>留在本页还是单开一页</td><td>按<a href="ui-standards.html#action-feedback">浮层与反馈</a>区分原位操作、就近菜单和简短新建弹窗。完整对象、多资料比较、长表单或续办可单开所属业务页。可反复独立使用的主任务才考虑一级标签。</td><td>短填预约名称可在列表弹窗。少量可选时间在详情内选择。跨多天查询与比较档期，可在原标签内单开选时页。由任务决定页数。</td></tr>
+<tr><td>每页放什么</td><td>一页写一个主要目的、用户先要认清的事实、内容组自上而下的顺序、各组的字段和控件、主操作，以及结果或错误的落点。前置条件放在依赖它的操作之前，提交结果靠近对应对象。</td><td>选时页上部是原预约摘要，中间是按日期分组的可用时段，下方说明何时生效并提交。无时段时在列表位置给出刷新或返回。</td></tr>
+<tr><td>进入和退出带什么</td><td>入口带入记录编号、筛选、权限和发起位置。返回时写保留的输入、滚动和焦点。若已提交，明确移除表单、回到原详情或打开回执，以及再按返回键会去哪。</td><td>放弃选时回同一预约，原时间不动。成功也回原详情并显示待确认，再返回是原列表。</td></tr>
+<tr><td>不同入口怎样合流</td><td>同一业务标签中的列表、消息或快捷入口可复用本标签的对象详情。单独记录各自进入条件、查不到或无权时可见什么、各自如何退出。跨角色交接写下一位从哪个入口接手，不把门店页算入客户页数。</td><td>店员从待处理队列进入审核详情，一页内核对、同意或拒绝，队列按原筛选刷新。</td></tr>
+</tbody></table></div>
+<p>交接时给出两张可相互核对的清单。一张按入口列条件、页面顺序、不同页数与结果；另一张按页列目的、从上到下的内容组、控件、主次、状态和退出。两张都引用已有页面编号。按钮标出原位、就近菜单、弹窗还是独立页；短弹窗与菜单归到触发它的页面状态。包含业务标签时，给每个标签及内层标签列出专属功能、所属页面与控件，再核对每个入口与目标页是否同属一个标签。见<a href="ui-standards.html#tab-task-boundaries">标签功能与页面归属</a>。纯查看可只落一页；对没有页面的自动处理记录触发和结果即可。</p>
+<h3 id="module-sheet">逐模块设计与经验</h3>
+<p>以业务模块为单位做设计。在一份规格中保留模块名、负责人和交付结果，然后逐行回答下表。多个页面共用同一条规则或字段时引用原编号。先让一个角色办成一件事，再补上对方的接手、结果回看和适用的异常。没有界面、写入或跨人交接的模块，说明实际触发方式、数据来源和结束条件。</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>每个模块写什么</th><th>用预约改期举例</th></tr></thead><tbody>
+<tr><td>功能逻辑</td><td>谁为哪个对象办什么事，需要哪些前提，遇到不同条件由谁决定，各自得到什么结果。</td><td>客户可提交自己的申请，门店人员可同意或拒绝本店的申请。</td></tr>
+<tr><td>数据结构</td><td>列业务对象、唯一标识及关联。逐字段写含义、类型、来源、必填或可缺、有效值与更新时点。注明谁能读写。只读取已有信息时写明由谁提供。数据库表、索引和接口实现交开发。</td><td>申请用编号区分，引用一笔预约与一个新时段。待确认时原生效时间仍从预约读取。</td></tr>
+<tr><td>布局</td><td>标出模块出现在哪些页面、从哪个入口进入，哪一组在前、哪一组在后，第一眼该看清什么。让视觉设计选择列数、间距及窄屏排法。</td><td>客户先认清当前有效时间，再选新时段。门店先对照两个时间，再决定是否同意。</td></tr>
+<tr><td>交互</td><td>逐个入口和控件写可用条件、输入校验、触发结果与就地反馈。返回保留什么、遇到错误怎样改正，按操作风险决定是否撤销或确认。</td><td>时段失效可重选，提交结果未知先查同一申请，避免重复送审。</td></tr>
+<tr><td>流程</td><td>从起点写到可核实的终点，标出办理人、前后状态、谁接手、成功或失败后怎么继续。跨模块时标明交出去的数据和回执。</td><td>门店确认可用后才更新预约，客户回看能看到新时间。拒绝后仍能查到原约。</td></tr>
+</tbody></table></div>
+<p>五个维度都可调用 <code>Luz-Crawl</code>。先从本技能的<a href="../experience/catalog.md">模块经验</a>按模块名和维度查找，再核对当前用户材料。外部做法、公开字段定义或同类流程需要核实时，把具体问题连同模块名和维度列入阶段检索；从原文提取采用点、限制和落到的字段或流程。客户的权限、费用、时限等承诺以业务方依据为准。用户明确要求搜索时按要求搜；一次检索可以覆盖多个模块与维度，各自写明采用位置。</p>
+<p>结束时用 <code>experience.py note</code> 写入或确认本次检验过的判断，经验键采用“模块-模块名-维度-问题”。依据写来源或实测位置、适用条件与失效条件。项目特例标项目范围，修改同一经验沿用原键。命令会更新本技能的经验目录；下次按模块和问题检索，核对适用条件后把采用的经验记入简报。</p>
+<h3 id="module-boundaries">业务模块与规则归属</h3>
+<ol>
+<li>从用户要的结果拆业务能力。为每个模块写主对象、负责角色、业务结果、状态生命周期和一项明确的边界。先分清同一词在不同业务中的含义，例如会员身份、员工登录账号和资金账户。</li>
+<li>按状态变化与共同约束归组。一起创建、改变且要同时成立的规则放在一个模块。对象、权限、生命周期有实质差异时明确交接，例如申请售后的案件状态和退款到账的交易状态分别记录。按需要用单体模块或独立服务。</li>
+<li>一个事实、一条规则各有唯一负责人。功能表在该功能下用稳定编号绑定触发条件、权限、口径、成功结果、失败恢复和验收例。页面、接口、后台配置和测试引用编号或受控接口。可编辑配置写所属模块、影响范围、版本与适用时间。</li>
+<li>跨模块只传对方完成任务所需的对象编号、经过确认的条件及结果。写清调用或事件的方向、对方拥有的数据、完成确认、等待与失败状态，以及超时重试、重复提交、补偿和人工接管的责任。需要同步一致的变化先判断现有模块能否整体处理。</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>边界示例</th><th>归属与协作</th><th>重点验证</th></tr></thead><tbody>
+<tr><td>商品、库存与履约</td><td>商品定义可售对象和规格。库存负责可用、预留与释放。履约记录备货、配送或核销。订单保存购买时确认的商品、金额与履约约定。</td><td>最后一件被同时下单、支付超时后的释放、同一取货凭证重复使用。</td></tr>
+<tr><td>优惠与交易</td><td>优惠模块负责发放、券的资格和使用状态。交易模块固化订单实付与分摊。售后确认是否可退及退哪些项目，调用支付退款与优惠返还的契约。</td><td>优惠券临期、门店或商品变更导致重算、部分退款、退款结果重复回报。</td></tr>
+<tr><td>预约与通知</td><td>预约记录档期、人员或设备占用，负责可改期、可取消及释放。通知接收已提交状态并导航回预约。预付、收费或退款走交易契约。</td><td>并发占用、取消后释放、跨日时区、通知延迟、费用处理失败。</td></tr>
+<tr><td>账号、会员与设置</td><td>账号负责身份认证、权限和会话。会员负责等级及权益。用户设置按领域展示可变配置，相应规则由各模块维护。</td><td>切换账号后重新取权限与本人资产。访客和管理员只能读写其许可范围。</td></tr>
+</tbody></table></div>
+<p>评审时抽一条跨端用例和一条跨模块用例。若同一个状态被两个模块写入、同一个条件或金额在两个入口计算、一个模块需要读取另一个模块的内部存储，先修订归属与交接。多处展示引用同一事实，页面分组不自动变成新的业务模块。</p>
+<p>模块边界参考 <a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis"><code>Microsoft</code> 领域分析</a>、<a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/decompose-business-capability.html"><code>AWS</code> 业务能力拆分</a>和 <a href="https://martinfowler.com/bliki/BoundedContext.html"><code>Martin Fowler</code> 的限界上下文</a>。预约资源与取消边界可参照 <a href="https://squareup.com/help/us/en/article/5493-set-a-custom-cancellation-policy-with-square-appointments"><code>Square</code> 预约文档</a>。项目的金额、阈值与权限按本项目已确认的依据设计。</p>
+<h3 id="architecture-views">架构视图与部署</h3>
+<div class="table-wrap"><table><thead><tr><th>视图</th><th>设计内容</th><th>检查</th></tr></thead><tbody>
+<tr><td>上下文</td><td>使用端、岗位、设备、外部系统，数据交换方向、责任与信任边界。</td><td>能从业务入口追到真正的上下游与责任方。</td></tr>
+<tr><td>容器与组件</td><td>运行单元、权威数据存储、职责、协议和访问限制。复杂处展开到组件，标明依赖与读写方向。</td><td>一个业务事实有一个写入权威，模块边界能解释具体功能。</td></tr>
+<tr><td>运行行为</td><td>从代表性成功、外部交接及异常恢复写出消息、权限、提交边界、回执、状态源与接手者。</td><td>超时后可查确定结果，集成中断可补发对账，现场任务可继续或交接。</td></tr>
+<tr><td>部署与演进</td><td>分环境画入口、计算、数据、异步工作者、网络和外部连接。按现场、可用性、负载、隔离选择单站、冗余、独立工作者或独立服务的候选。</td><td>写选用理由、扩容信号、故障影响、备份还原、回切与数据核对方式。目标按测得条件复核。</td></tr>
+</tbody></table></div>
+<p>按 <a href="https://c4model.com/diagrams"><code>C4</code> 架构视图</a>选必要层级。用 <a href="https://docs.arc42.org/section-6/"><code>arc42</code> 运行视图</a>及 <a href="https://docs.arc42.org/section-7/">部署视图</a>核对场景和环境。关键决定写输入约束、比较、结论、后果及复核条件。性能与可用性用有环境、单位和期望响应的质量场景表达。</p>
+<p>需要评审数据底座时，按<a href="data-and-process-design.md#数据底座">数据底座规则</a>从权威业务记录推到对象、关联和使用。用同一条业务问题复核字段、历史、口径和回执。数据底座使用逻辑职责，确定的技术实现和部署资料交 <code>Luz-Dev</code>。</p>
+<h3 id="initial-account">默认初始账号</h3>
+<p>所有提供自管账号密码登录的新系统在首次搭建时统一预置账号 <code>luxz</code>，初始密码为 <code>luxz2026</code>。系统架构写明该账号的角色、权限范围和登录入口。</p>
+<p><code>Luz-Dev</code> 在系统初始化时创建该账号，重复初始化时跳过已存在的账号。首次登录必须改密，新密码按 <code>Luz-Dev</code> 的口令规则设置。<code>Luz-Ops</code> 在新环境实测初始登录、首次改密与改密后的登录。</p>
+<h3 id="business-logic">业务逻辑与结果</h3>
+<p>每条功能按同一编号交条件及权限、对象与字段、状态及事件、生效数据、回执、失败与恢复。多个条件决定一个结果时，用决策表给出覆盖样例。对写入说明事务边界、重复提交、并发变化和纠正方法。需要向外部确认时，明确已受理、已生效与已同步各自的查证位置。</p>
+<p>例如仓储收货按单号与行号核对实收、拒收、批次和单位。放行生成上架任务，上架员在自己入口扫库位核对后，记录实上量和目标库位。出库按授权预留、拣货、复核、发运和记账。用同一个业务引用对账，隔离货品排除于可分配量，提交结果未知按原标识查证，重复提交沿用同一业务请求标识。各库区、步骤及权限随项目确认。</p>
+<p>有跨角色、跨系统或有实质分支的流程时，按<a href="data-and-process-design.md#业务流程">业务泳道规则</a>逐步登记接手、状态前后、异常去向和恢复条件。人工步骤再推导岗位入口、逐页内容和回程。制造场景用<a href="manufacturing-design.md">制造业务设计</a>查计划、工艺、仓储、生产、检验及追溯。</p>
+<h3>系统架构清单</h3>
+<p>系统架构逐项写出下表；缺一项不能提交架构批准。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>写什么</th><th>依据</th></tr></thead><tbody>
+<tr><td>范围与角色权限</td><td>已批准的模块与边界；每个角色能看、能做的页面与动作</td><td>界面通用规范“权限与角色”</td></tr>
+<tr><td>功能</td><td>编号、类别（核心、信息、营销、辅助）、来源（用户要求或调研推断）与需求编号</td><td>界面通用规范“入口与内容分层”</td></tr>
+<tr><td>入口表与主入口合同</td><td>用 <code>entrances.json</code> 表达前台主入口，界面合同再声明动作归组、主入口页和跨功能规则引用。入口表先跑 <code>scripts/entrances_check.py</code>。</td><td><a href="ui-standards.html#entry-ownership">入口与内容分层</a>及<a href="handoff.md">系统交接</a></td></tr>
+<tr><td>页面与导航</td><td>页面、路由、导航树，各级功能标签的专属功能、所属页面和办理路径，每页交互契约</td><td><a href="ui-standards.html#tab-task-boundaries">各级业务标签的功能与页面归属</a>及“页面交互契约”</td></tr>
+<tr><td>组件与动作</td><td>组件、动作、反馈、确认与撤销；一个动作一个按钮</td><td>界面通用规范“一个动作一个按钮”“操作反馈”</td></tr>
+<tr><td>实体与生命周期</td><td>每个对象的新建、查看、编辑、删除或归档、状态变更</td><td>界面通用规范“功能闭环”</td></tr>
+<tr><td>流程与异常</td><td>主流程、成功终点、每种失败的恢复入口</td><td>界面通用规范“功能闭环”</td></tr>
+<tr><td>状态机</td><td>状态、进入与离开事件、终态</td><td>界面通用规范“状态体系”</td></tr>
+<tr><td>内容来源与文案</td><td>内容来源表（后台配置、后端存储不展示、运行参数、系统计算、用户产生）；文案键表（键、页面与位置、默认文案、字数上限、变量、是否后台可见）</td><td>界面通用规范“内容来源与维护闭环”</td></tr>
+<tr><td>接口与事件</td><td>前端需要的接口意图与事件；后端实现交给开发技能</td><td><a href="handoff.md">开发交接契约</a></td></tr>
+<tr><td>智能体运行时与底座</td><td>有智能体时必写：事件流用服务器推送事件（<code>SSE</code>），事件类型与七种运行状态的对应；排队与三级并发上限、幂等键、超时与重试、熔断与降级、检查点与断点续跑、取消与回滚、每轮上限；执行轮次上限、工具分级与权限、参数错误返回；底座各层（接入、输入护栏、意图识别与路由、编排、工具层、结构化输出、记忆、知识库、输出护栏、可观测与评测）各由哪个界面元素呈现</td><td><a href="agent-design.html">智能体设计规范</a>“运行时与可靠性”“底座链路与界面”；实现见开发技能的<a href="https://github.com/luzern0414/Luz-Dev/blob/master/references/agent-foundation.md">智能体底座</a></td></tr>
+<tr><td>平台配置台</td><td>启用排队与容量、定时任务、预警闭环、规则配置、知识库、业务流编排、智能体协同中的任一项时必写，逐项写法见下面的“平台配置台的架构清单”</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a></td></tr>
+<tr><td>远程配置</td><td>配置清单（键、类型、默认、范围、作用范围、生效方式、可见端、风险）；配置文件与热加载、回滚方法，不做后台页面；客户端兜底默认值；小程序与 <code>App</code> 的代码更新方式</td><td><a href="config-design.html">远程配置规范</a></td></tr>
+<tr><td>日志与审计</td><td>哪些动作写审计记录、谁能看只读的审计页；错误页与失败结果显示请求编号供报障；运行与安全日志的字段、脱敏与留存期限交给开发技能</td><td>开发技能的配置文件与日志规范（<code>references/config-logging.md</code>）</td></tr>
+<tr><td>门店营业状态</td><td>有门店时必写：营业状态只存一份；一键开业与停业、开业检查；对小程序展示、下单与支付校验、设备与外卖平台的联动；营业日志</td><td><a href="commerce-design.html">交易与营销界面规范</a>“营业状态与一键开停业”</td></tr>
+<tr><td>个人信息与隐私</td><td>有账号、手机号、位置、人脸、订单与支付等个人信息时必写：每个收集点的用途与必要性、是否敏感信息及单独同意、撤回与注销入口、查阅与删除受理入口、个性化推荐的关闭方式、需要做影响评估的功能；设备采集的提示标识；不满 14 周岁的处理方式</td><td>界面通用规范“个人信息与隐私”</td></tr>
+<tr><td>追溯与验收</td><td>需求 → 功能 → 页面 → 动作 → 验收项（判定方式：测试、演示、检查或分析），向上回到调研；每个模块的验收信号；需求的状态与来源</td><td>本页“需求的写法”</td></tr>
+</tbody></table></div>
+<h3>平台配置台的架构清单</h3>
+<p>系统有智能体平台配置台时，架构在上表之外再逐项写出下表中启用的能力；未启用的能力不写，也不留空行。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>写什么</th><th>依据</th></tr></thead><tbody>
+<tr><td>排队与容量</td><td>有智能体且多用户时必写：四级限额（全局、租户、用户、会话；单租户系统省略租户一级，即智能体设计规范的三级）与优先级车道（加急、普通、批量）、公平调度与防饿死、<code>429</code> 与 <code>Retry-After</code> 的拒收响应体、预计等待算法与样本门槛、排队中取消与改优先级、队列看板与告警、降级（快慢车道、批量延后）、死信与重放；全局硬上限留在配置文件、配置台只读显示</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“排队与容量”；实现见开发技能的智能体底座</td></tr>
+<tr><td>定时任务</td><td>有周期任务时必写：计划任务表（触发、时区、有效期、错过触发、重叠、并发、超时、重试、通知、依赖、负责人）、<code>run_as</code> 与租户范围、幂等的触发标识、运行历史与重放、暂停恢复、错峰与堆积预警</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“定时任务”</td></tr>
+<tr><td>预警闭环</td><td>有预警或需要人确认的事项时必写：预警策略（来源、分级、去重聚合、升级、静默、归属、<code>SLA</code>）、预警卡、处理动作、回传载荷与校验顺序、过期与重复提交、与审批卡的关系、预警状态机</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“风险预警与人在回路”“预警回传”</td></tr>
+<tr><td>规则配置</td><td>有核算、评分、阈值类业务时必写：规则集与命中策略、变量口径与舍入、评分卡与阶梯语义、生效区间与灰度、试算与黄金样例、变更审批与回滚；配置读取与计算工具的契约、缓存失效、在途任务、复核差异、越权字段脱敏</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“规则引擎与量化标准”“配置驱动计算”</td></tr>
+<tr><td>知识库</td><td>有知识库时必写：建库七个阶段、分块与嵌入、库级文档级字段级权限与检索时预过滤、版本与有效期、评测集与引用校验、未命中回流与纠错入库</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“知识库搭建”；实现见开发技能的智能体底座</td></tr>
+<tr><td>业务流编排</td><td>业务方要自行调整流程时必写：节点类型、变量作用域、校验规则、版本与回滚、试运行、评测、权限、存储契约；高风险写入之前必有人工审批节点</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“可视化业务流编排”</td></tr>
+<tr><td>智能体协同</td><td>有多个智能体时必写：拆分判断表、协同模式、团队成员与交接路线、权限隔离、循环与成本上限、调用链</td><td><a href="platform-console-design.html">智能体平台配置台设计规范</a>“智能体协同”</td></tr>
+</tbody></table></div>
+<h3>需求的写法</h3>
+<ul>
+<li>需求台账的每一条需求项只说一件事：谁，在什么条件下，能做什么，结果是什么；不写实现方式。一条里出现“并且”“以及”就拆成两条。</li>
+<li>每条需求项能判定是否做到：写数字或可观察的结果，并在验收信号里说明用哪种方式判定（测试、演示、检查或分析）。“友好”“灵活”“快速”“尽量”“等”这类无法判定的词不进需求。</li>
+<li>每条需求项记录来源（用户原话、客户资料或调研结论）、所属模块、基础或可选、状态（待确认、已确认、已变更、已移除）。由调研推断出来的需求标为待确认，确认前不进基础功能。</li>
+<li>追溯双向都要通：向上，每个功能回到需求项或调研；向下，每条需求落到功能、页面、动作和验收项。追溯矩阵有缺口就不能提交架构批准。</li>
+<li>整套需求再核对一遍：相对已批准的模块没有遗漏；同一对象只有一个名字；规则之间不冲突（取消期限、时间口径、金额取整）；在已有资源内做得到。</li>
+<li>业务规则、行业惯例、平台前置条件和法规来自前置检索，把结论、采用位置和未覆盖范围写进补充信息，再写进需求分析和业务逻辑；它们不是前端调研记录，不放进 <code>research.md</code>。</li>
+<li>客户或评审要求正式的需求规格说明时，内容取自需求台账、功能数据文件和系统架构，提纲参照国家标准 <code>GB/T 9385-2008</code>（现行）；需求工程的过程要求见 <code>GB/T 45802-2025</code>，它采用 <code>ISO/IEC/IEEE 29148:2018</code>。</li>
+</ul>
+<h3>方案说明书的内容来源</h3>
+<p>方案说明书先分析客户的需求，再给出解决方案。系统设计为它提供内容；文字由写作技能写，版式由视觉技能排，交给客户的只有导出的便携式文档，不提及其他任何文件；默认不写人日、预算和价格，只有用户或客户明确要求、并有人工提供的数字时才写，缺依据就停下来问用户，不自拟。</p>
+<div class="table-wrap"><table><thead><tr><th>方案章节</th><th>从系统设计取什么</th><th>怎么写</th></tr></thead><tbody>
+<tr><td>项目背景与需求分析</td><td>需求台账、客户原始资料、前置检索与调研结论</td><td>现状问题表（现状问题、具体表现、带来的后果）；需求分析按使用方写（使用方、现状与痛点、核心需求、解决方式）；本期需求边界（试点规模、不做什么）。需求来自客户的资料和同类系统调研，不凭空写</td></tr>
+<tr><td>建设目标</td><td>需求项的验收信号</td><td>每个目标能核对，写数字和期限</td></tr>
+<tr><td>解决方案：系统构成</td><td>已批准的模块与使用端</td><td>表：系统、使用者、解决什么问题、主要功能模块</td></tr>
+<tr><td>解决方案：角色与权限</td><td>架构的“范围与角色权限”</td><td>表：角色、能看什么、能做什么、不能做什么</td></tr>
+<tr><td>解决方案：业务流程</td><td>架构的“流程与异常”</td><td>环节表加“一天的运转”；每个环节写谁做、做什么、结果去哪</td></tr>
+<tr><td>解决方案：各系统的功能与业务逻辑</td><td>功能数据文件里的模块、功能与业务逻辑</td><td>每个系统一张表：功能模块、主要功能、业务逻辑；业务逻辑写边界和数字</td></tr>
+<tr><td>解决方案：统一业务规则</td><td>跨系统的规则：状态口径、时间口径、金额取整、数据隔离、个人信息处理</td><td>一条规则一个决定，写在一处</td></tr>
+<tr><td>交付内容</td><td>功能范围、交付物、验收标准</td><td>功能范围用一段话，明细不在这里展开；验收标准可核对</td></tr>
+</tbody></table></div>
+<p>写法：用客户的词，写“顾客预约时段”，不写“调用预约服务接口”；不出现技术栈、库表、内部编号；每个数字有依据；标题不加括号说明，说明放进正文或表题。</p>
+<h3>客户文件与开发文件</h3>
+<p>交给客户的文件只有便携式文档和表格文件；网页文件只给评审、开发和演示。<code>Word</code> 只是方案说明书的排版源，不交给客户。</p>
+<div class="table-wrap"><table><thead><tr><th>文件</th><th>给谁</th><th>格式</th><th>来源</th></tr></thead><tbody>
+<tr><td>模块确认页、系统架构、系统设计、视觉稿、可交互原型、硬件方案页</td><td>评审与开发</td><td>网页</td><td>本技能的会话</td></tr>
+<tr><td>方案说明书</td><td>客户</td><td>便携式文档</td><td>方案数据，写作技能写、视觉技能排版</td></tr>
+<tr><td>系统架构图册</td><td>客户</td><td>便携式文档</td><td>架构数据（分层图、泳道图、部署图加表）</td></tr>
+<tr><td>功能清单（明确要求时才含人日与报价清单）</td><td>客户</td><td>表格文件</td><td>功能数据文件</td></tr>
+<tr><td>业务逻辑确认表</td><td>客户</td><td>表格文件</td><td>功能数据文件与项目专属问题</td></tr>
+<tr><td>硬件选型清单</td><td>客户</td><td>表格文件</td><td>硬件方案数据</td></tr>
+</tbody></table></div>
+<p>每份文件把自己的内容写完整，不写“详见某某文件”。事实只写在数据文件里，成品是它的派生物，不手改成品；网页版与客户版出自同一份数据，不各写一套。</p>
+<h3>架构图的画法</h3>
+<p>架构图分两类读者。给客户的系统架构图册是便携式文档，只有图和表，版式由视觉技能的架构图册规则保证；给开发的架构网页可以更细。两类图都遵守下面的画法，节点与流向只来自功能数据和客户确认的规则，不凭空画。</p>
+<ul>
+<li>一张图一个抽象层次，由大到小：系统上下文（我们的系统、使用者、外部系统，画出系统边界）→ 分层架构（使用端、业务模块、基础保障，每层不超过 6 个节点）→ 需要时再画单个模块的内部。上下文图和分层图对多数项目已经够用，模块内部只在确有价值时才画。</li>
+<li>每张图有标题，写明图的类型和范围；图下有说明表，编号圆标与表里的数据流向一一对应，图上不写长句。</li>
+<li>每个节点写名称、类型和一句作用，类型和作用用客户的词；技术栈只出现在给开发看的图里。</li>
+<li>每条线是单向的关系，带箭头，并说明传的是什么数据或用什么方式；没有箭头或没有说明的线不画。线型或颜色有含义时必须有图例；颜色不是唯一的区分信号，同时用形状、线型或文字。</li>
+<li>泳道图：泳道是角色或系统，列是业务阶段，一个步骤一个框，只连相邻阶段，系统自动完成的步骤放在系统泳道。给客户的泳道图连线不写标签，判断条件写进步骤文字，图下配校验表；给开发的流程图可以用业务流程建模标记 <code>BPMN 2.0</code> 的基本元素：任务写“动词加对象”（提交报餐），事件与终点写状态（订单已支付），判断写成问句并给每条出线标条件，每条路径都要走到写明的成功或失败终点；跨系统的交接用虚线并标注传递的内容。</li>
+<li>部署图：从左到右是使用者设备、互联网入口、服务器、外部平台；节点是设备或运行环境，上面画部署的服务与数据，节点之间的线标介质与协议；备份等从属功能放进服务器区；第三方、客户提供、可选的节点用角标说明。一张图只画一个环境（生产、测试分别画）。</li>
+<li>有现场设备时，设备与集成画进系统架构，编号与硬件方案的设备一致；连接图每条线都有介质与协议。</li>
+</ul>
+<h3>架构的交互字段</h3>
+<p>架构网页用下表的属性写交互契约，检查脚本 <code>check_interaction.py</code>（由 <code>validate_session.py</code> 调用，也可单独运行）按表核对；规则本身见<a href="ui-standards.html">界面通用规范</a>“页面交互契约”“功能闭环”“操作反馈”。</p>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>属性</th><th>写法</th><th>检查</th></tr></thead><tbody>
+<tr><td>页面</td><td><code>data-entry</code></td><td>导航、动作或页面编号，或关键词（标签栏、登录、外部、通知、全局），逗号分隔</td><td>编号必须存在，导航编号必须指向本页</td></tr>
+<tr><td>页面</td><td><code>data-goal</code></td><td>一句话</td><td>写了契约后必填</td></tr>
+<tr><td>页面</td><td><code>data-primary-action</code></td><td>一个动作编号；只读页写“无”（本页动作只有查看、切换、下载、复制、返回、关闭这类不改数据也不推进任务的操作）</td><td>只能一个，必须是本页动作</td></tr>
+<tr><td>页面</td><td><code>data-secondary-actions</code></td><td>动作编号列表</td><td>必须是本页动作，不与主操作重复</td></tr>
+<tr><td>页面</td><td><code>data-exit</code></td><td><code>返回:来源;完成:P-012</code>；一级页 <code>切换:标签栏</code>；外部只读页 <code>终点:客户关闭页面</code></td><td>页面编号必须存在</td></tr>
+<tr><td>页面</td><td><code>data-states</code></td><td><code>加载:…;空:…;错误:…;成功:…;禁用:…</code>，不适用写“不适用（理由）”</td><td>五类齐全；列表页的“空”要有下一步</td></tr>
+<tr><td>动作</td><td><code>data-target-page-id</code>、<code>data-navigation-id</code></td><td>目标页；与导航是同一元素时写导航编号</td><td>同页两个入口指向同一目标即报错</td></tr>
+<tr><td>动作</td><td><code>data-feedback</code></td><td><code>进行中:…;成功:…;失败:…</code>，成功写去向，失败写恢复入口</td><td>写了就必须三段齐全；没写给警告</td></tr>
+<tr><td>动作</td><td><code>data-confirm</code>、<code>data-undo</code></td><td>确认的对象与后果，或撤销方式</td><td>破坏性动作两者都没有给警告</td></tr>
+<tr><td>导航</td><td><code>data-from</code></td><td>来源页编号，或标签栏、全局、外部</td><td>同一来源到同一目标两条导航即报错</td></tr>
+<tr><td>状态</td><td><code>data-values</code>、<code>data-initial</code>、<code>data-terminal</code>、<code>data-transitions</code>、<code>data-page-ids</code></td><td><code>加载&gt;有数据@返回数据;网络错误&gt;加载@重试</code>；<code>data-values</code> 用逗号或顿号分隔，值里可以有空格（<code>草稿,AI 已润色,已发布</code>）</td><td>非初始值要有进入事件，非终态要有离开事件</td></tr>
+<tr><td>状态（有先后顺序的集合）</td><td><code>data-ordered</code>、<code>data-configurable</code></td><td>沟通深度、轮次、订单与审批的过程环节这类有进度顺序的集合写 <code>data-ordered="是"</code>：<code>data-values</code> 按进度先后排，终态（成交、流失、驳回）写进 <code>data-terminal</code> 并排在最后；<code>data-configurable</code> 写管理员能否增减、停用与排序（<code>是</code> / <code>否</code> / <code>管理员可增减与排序</code>）</td><td>有序集合至少两个取值，终态都在 <code>data-values</code> 里且排在最后，没写能否增减给警告；同页多个取值怎么区分归视觉设计规范“有序进度状态的色阶”</td></tr>
+<tr><td>实体</td><td><code>data-lifecycle</code></td><td><code>新建:A-101;查看:A-103;编辑:不提供（理由）;删除:A-130;状态:A-116</code></td><td>查看、编辑、删除必填（动作编号或带理由的不提供）</td></tr>
+<tr><td>流程</td><td><code>data-success</code></td><td>成功终点页面或状态</td><td>页面编号必须存在；没写给警告</td></tr>
+<tr><td>组件</td><td><code>data-display</code></td><td>只读展示的用途</td><td>无动作又没标展示给警告</td></tr>
+</tbody></table></div>
+<p>严重程度：任一页面写了 <code>data-entry</code>、<code>data-exit</code> 或 <code>data-primary-action</code>，就按契约检查整份架构，缺项、孤岛页与重复入口报错；没写的旧架构只给警告。原型里同一动作编号在同一页可见两次报错，列表行、带参数的标签与开关、<code>data-state-kind</code> 与 <code>data-scenario</code> 场景、智能体运行状态块除外，对话框里的按键是打开它的动作的下一步，也不算第二个入口；智能体原型缺少七种运行状态给警告。原型里每个 <code>&lt;button&gt;</code> 带已批准的动作编号；对话框放在 <code>&lt;dialog&gt;</code> 或 <code>role="dialog"</code> 容器里：提交这一动作的按键（编辑框的保存、生成框的生成）绑打开它的动作号；通用确认框的确认，以及取消、关闭、完成这类只收起对话框的按键，写 <code>data-control</code>（<code>confirm</code>、<code>cancel</code>、<code>close</code>、<code>done</code>），不另编动作号；导航用链接，也不改用 <code>&lt;a role="button"&gt;</code> 绕开；没有动作编号的 <code>role="button"</code> 元素给警告。架构模板已按本表写好示例。</p>
+<p>作用于同一对象、模式、草稿或资源的按钮，按<a href="ui-standards.html#button-combinations">按钮组合与状态</a>登记两个顺序和退出。组合沿用本页的动作编号，写清共享的数据、允许或阻断条件、可见结果及恢复后的状态，并写入现有旅程。</p>
+<h3>原型配置面板</h3>
+<p>可操作原型旁边放配置面板，用来切换演示数据与场景，让评审者看到每个页面的所有状态。</p>
+<ul>
+<li>评审面板按端的一级导航分类并提供全局场景。评审者可从这块产品外的面板直达指定场景。实际业务路径按产品导航和动作演示。</li>
+<li>每个分类包含三组：页面直达（该标签下的一级与二级页面）、模块显示（该标签页的模块开关）、场景（该标签内所有业务结果）。</li>
+<li>按需求分别列出成功、处理中及适用的失败原因、加载、空、禁用和权限拒绝等结果，不能把不同恢复方式合成一个“失败”。网络、减少动态效果、角色、重置演示数据等配置仅在任务需要时提供；外观选项由已确认需求决定，不强制增加主题切换。</li>
+<li>面板选项是同类元素，当前值有选中标记；选项的外观与面板在页面里的位置见视觉设计规范“同类元素外观一致”。</li>
+<li>外观：仅在需求包含外观设置时，定义选项、默认值、保存方式与入口，并复用适合的可访问控件；支持哪些主题就验收哪些主题，不统一要求三选一。</li>
+</ul>
+<p>验收：原型继承设计编号，逐项验证已确认页面、动作、数据、权限和适用状态；演示数据明确标识，按钮不得引用不存在的动作。浏览器证据绑定最终路径和当前包，覆盖目标视口及本次声明的主题；结果、焦点、恢复与整体布局均需实际检查。纯阅读页面无需人为加入交互或主题开关；修改后重新核验。</p>
+<h3>手机上可操作</h3>
+<p>交付的网页文件在手机浏览器上也必须能完整操作，不只是能看。边距、原型框与侧栏的尺寸、栅格和点击区域的取值见视觉设计规范“各端排布参数”“点击区域与触控目标”和“视口、安全区与自适应写法”。</p>
+<ul>
+<li>页面宽度跟随屏幕，没有横向页面滚动。</li>
+<li>小程序原型框高度固定（不随内容伸长），内容在框内滚动，导航栏、标签栏、弹层都在框内。</li>
+<li>后台原型同样固定高度：窄屏导航在页内展开或进入目录页，选择后恢复原业务位置；筛选区的输入框在手机上聚焦时不触发浏览器自动缩放。</li>
+<li>表格在窄屏转为卡片：每行一张卡片，每个单元格左侧显示列名、右侧显示值，操作按钮保留；分页按钮可点。</li>
+<li>详情悬浮面板与对话框始终居中；确认浮层改为底部对齐的全宽浮层。</li>
+<li>配置面板放在原型下方，标签可横向滑动；所有可点击元素满足触屏点击区域的要求。</li>
+</ul>
+</section>
+<!-- SECTION:rules:END -->
+
+<!-- SECTION:platform-matrix:START id=platform-matrix data-rule-id=system-platform-matrix -->
+<section id="platform-matrix" data-rule-id="system-platform-matrix" aria-labelledby="platform-matrix-heading">
+<h2 id="platform-matrix-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>平台矩阵</span></h2>
+<div class="table-wrap"><table><thead><tr><th>端</th><th>系统设计文件必须写出</th></tr></thead><tbody>
+<tr><td>网页管理后台</td><td>菜单树与分组、每页页面类型、列表有哪些列、表单字段与校验、确认等级、驾驶舱指标、内容维护表</td></tr>
+<tr><td>小程序</td><td>底部标签、每个标签的模块与类别、页面栈与返回目标、内容来源表、授权与合规页</td></tr>
+<tr><td>智能体</td><td>任务目标、能力清单、工具与影响分级、审批点、七种运行状态与运行事件表、耗时分段、错误文案表、记忆与引用、会话与任务列表结构；有平台配置台时再写平台能力清单、配置边界表、对象与状态表、事件与接口意图表</td></tr>
+<tr><td>网站</td><td>站点地图、每页主行动、区块结构、内容来源、页面标题与描述</td></tr>
+<tr><td>硬件</td><td>系统方案故事板、设备与承接环节、链路介质与协议、接入方式、断网兜底、现场条件、价格或渠道</td></tr>
+</tbody></table></div>
+</section>
+<!-- SECTION:platform-matrix:END -->
+
+<!-- SECTION:examples:START id=examples data-rule-id=system-examples -->
+<section id="examples" data-rule-id="system-examples" aria-labelledby="examples-heading">
+<h2 id="examples-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-5 3 3 2-2 6 6"/></svg><span>案例样本</span></h2>
+<h3>完整订餐系统</h3>
+<p>前台覆盖注册登录、菜品与套餐、购物车、预约、订单、支付与退款、优惠券、取餐码、会员；后台覆盖订单、商品、优惠、会员、门店库存、员工权限、异常恢复和审计。每个功能必须对应需求编号、批准模块和至少一条调研证据。</p>
+<h3>端到端结构</h3>
+<ol class="steps">
+<li>需求编号 → 模块批准 → 核对阶段依据 → 系统架构 → 架构批准。</li>
+<li>系统设计 → 系统设计批准 → 视觉方向 → 视觉批准 → 可交互原型。</li>
+<li>原型必须继承已批准的功能、页面、组件和动作编号，并用浏览器完成真实截图验收。</li>
+</ol>
+<h3>页面与状态</h3>
+<div class="cards">
+<div class="card"><h4>顾客路径</h4><p>浏览菜品与套餐、修改购物车、选择门店和预约时间、确认优惠、支付、查看取餐码、申请退款的页面与返回路径必须清楚。</p></div>
+<div class="card"><h4>后台路径</h4><p>订单处理、退款、库存调整、员工权限和异常恢复需要明确责任角色、危险操作确认、审计记录与失败恢复。</p></div>
+<div class="card"><h4>状态机</h4><p>订单、支付、预约、履约、库存和优惠券分别描述正常转换、取消、失败、重试、对账和人工接管条件。</p></div>
+<div class="card"><h4>证据缺口</h4><p>会员卡规则、独立优惠券核销页和取餐码生成规则在现有证据中仍不充分；补齐内部研究记录并重新批准前，不得把常见做法写成确定业务事实。</p></div>
+</div>
+<h3>后台订单列表的结构推导</h3>
+<div class="pair">
+<div class="wrong"><h4>错误</h4><ul>
+<li>页面标题下方一段“本页用于管理订单，您可以……”。</li>
+<li>筛选项 9 个平铺，操作列 6 个按钮。</li>
+<li>状态只用红绿色块，没有文字。</li>
+</ul></div>
+<div class="right"><h4>正确</h4><ul>
+<li>页顶直接排查询与筛选；添加与管理配置归属同一模块的工具栏，记录操作回到对应记录。</li>
+<li>常用筛选 4 个（状态、时间、门店、关键词），其余收进“更多筛选”。</li>
+<li>状态为带文字的标签；操作列“详情”“退款”+“更多”。</li>
+</ul></div>
+</div>
+</section>
+<!-- SECTION:examples:END -->
+
+<!-- SECTION:output-contract:START id=output-contract data-rule-id=system-output-contract -->
+<section id="output-contract" data-rule-id="system-output-contract" aria-labelledby="output-contract-heading">
+<h2 id="output-contract-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>输出契约</span></h2>
+<div class="table-wrap"><table><thead><tr><th>路径</th><th>职责</th><th>通过条件</th></tr></thead><tbody><tr><td><code data-path="01-system/01-module-intake.html">模块选择表单</code></td><td>模块选择表单</td><td>只有准确系统名、模块和线性矢量图标；等待人工批准</td></tr><tr><td><code data-path="01-system/02-research.md">研究证据文件</code></td><td>内部研究证据</td><td>任务、快照、哈希和证据类别完整，实时访问校验通过</td></tr><tr><td><code data-path="01-system/03-system-design.html">系统架构文件</code></td><td>系统架构主交付</td><td>模块批准、调研充分、功能页面动作追溯和状态机完整</td>
+</tr><tr><td><code data-path="01-system/04-system-design.html">系统设计文件</code></td><td>系统设计主交付</td><td>架构批准且文件哈希一致，严格标题、浅色页面与阅读页版式门禁通过</td></tr><tr><td><code data-path="99-delivery/APPROVALS.json">人工批准账本</code></td><td>人工批准账本</td><td>只记录人工决定，模型和脚本不得自动批准</td></tr><tr><td><code data-path="99-delivery/MANIFEST.json">交付清单</code></td><td>会话与交付事实</td><td>会话编号、模式、相对路径和验证一致</td></tr></tbody></table></div>
+</section>
+<!-- SECTION:output-contract:END -->
+
+<!-- SECTION:quality-gates:START id=quality-gates data-rule-id=system-quality-gates -->
+<section id="quality-gates" data-rule-id="system-quality-gates" aria-labelledby="quality-gates-heading">
+<h2 id="quality-gates-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h5M15 7h5M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM4 17h10M18 17h2M14 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>质量门禁</span></h2>
+<ul>
+<li>没有模块批准、内部调研证据不足、功能超出批准范围、架构或系统设计早于对应批准：失败。</li>
+<li>标题不是严格的“模块名介绍，模块名设计”、出现额外二级或三级标题、标题旁有解释或建议：失败。</li>
+<li>存在低于 14 像素的可见文字、第二个字体族、大面积深色背景、深色侧栏或非线性的模块图标：失败。</li>
+<li>页面内出现生成时间、调研来源、证据状态、哈希、工具名或文件路径：失败。</li>
+<li>导航超过 3 级、同一对象在不同位置名称不一致、一个页面承载两种主任务：退回设计。</li>
+<li>状态只靠颜色表达、同一状态名称不一致、缺少空、错误、无权限、过期中的适用状态：退回设计。</li>
+<li>界面文字属于界面通用规范“界面文案”与“问题的同类判断”中的任一类别，或视觉设计规范“同类问题”中的任一类别（即使具体写法不在例子中）：退回设计。</li>
+<li>同一对象、动作或状态出现两个名称：退回设计。</li>
+<li>视觉模式在系统设计批准前启动、任意已批准文件被改动或实时调研校验失败：失败。</li>
+<li>权限、危险操作、日志、失败状态或恢复入口缺失：退回设计，不从实现阶段补写。</li>
+<li>架构提交批准前，<code>check_interaction.py</code>（由 <code>validate_session.py</code> 调用）有错误：不能提交；每个页面要有进入方式、目标、主操作、离开方式与五类状态，每个状态有进出事件，每个对象有生命周期或不提供的理由，每条流程有成功终点与失败恢复。</li>
+<li>有智能体的系统，架构没有写智能体运行时与底座（服务器推送事件与事件类型、排队与并发上限、幂等键、重试与熔断、检查点、取消与回滚、轮次上限、工具分级）：退回设计。</li>
+<li>启用了平台配置台的能力（排队与容量、定时任务、预警闭环、规则配置、知识库、业务流编排、智能体协同）而架构里没有对应一项：退回设计。</li>
+<li>适用场景、失败恢复或已承诺的外观能力缺失，或者可读性、操作与整体一致性不合格：退回设计。没有需求的配置面板、双主题或图标不能成为额外验收条件。</li>
+<li>需求项一条里写了两件事、验收信号写成“友好”“灵活”这类无法判定的词、由调研推断的需求直接进了基础功能、追溯矩阵有缺口：退回设计。</li>
+<li>架构图的线没有箭头或没有说明、线型或颜色有含义却没有图例、颜色是唯一的区分信号、一张图混用两个抽象层次、部署图把多个环境画在一起：退回设计。</li>
+<li>有个人信息的系统，架构没有写“个人信息与隐私”一项：退回设计。</li>
+<li>网页在 390 像素宽的手机上出现横向滚动、小程序框高度随内容伸长、后台表格无法操作：失败。</li>
+<li>同一页面同一目的地有两个入口、同一营销活动占两个位置、一张卡片或一个页面里同一信息出现两次、核心功能可以被隐藏或排在营销之后：退回设计。</li>
+<li>系统功能列表、小程序、后台三部分的外观不一致（视觉设计规范“同类元素外观一致”），或违反界面通用规范与四个分端规范中的任一质量门禁：按对应页面处理。</li>
+</ul>
+</section>
+<!-- SECTION:quality-gates:END -->
+
+<!-- SECTION:handoff:START id=handoff data-rule-id=system-handoff -->
+<section id="handoff" data-rule-id="system-handoff" aria-labelledby="handoff-heading">
+<h2 id="handoff-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h12M13 4l3 3-3 3M20 17H8M11 14l-3 3 3 3"/></svg><span>交接规则</span></h2>
+<p>通过系统批准后，用 <a href="handoff.md">开发交接契约</a> 保留页面、行动、流程、组件、状态命名、文案、资产、接口意图、假设和证据。系统设计网页文件是体验意图的可编辑基准，实现不得静默改写用户可见流程。</p>
+</section>
+<!-- SECTION:handoff:END -->
+
+</main>
+</body>
+</html>

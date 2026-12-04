@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小程序设计规范</title>
+  <link rel="stylesheet" href="guidelines.css">
+</head>
+<body>
+<main id="main" aria-label="小程序设计规范">
+    <h1>小程序设计规范</h1>
+<!-- SECTION:scope:START id=scope data-rule-id=miniprogram-scope -->
+<section id="scope" data-rule-id="miniprogram-scope" aria-labelledby="scope-heading">
+<h2 id="scope-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg><span>适用范围</span></h2>
+<p>适用于微信等平台的小程序与交付网页中的小程序原型。通用标准见<a href="ui-standards.html">界面通用规范</a>；本页按同样的七层只写小程序的细则，没有写到的按通用规范执行。</p>
+</section>
+<!-- SECTION:scope:END -->
+
+<!-- SECTION:workflow:START id=workflow data-rule-id=miniprogram-workflow -->
+<section id="workflow" data-rule-id="miniprogram-workflow" aria-labelledby="workflow-heading">
+<h2 id="workflow-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h5a3 3 0 0 1 3 3v1M16 18h-5a3 3 0 0 1-3-3v-1"/><path d="m13 8 3 2 3-2M11 16l-3-2-3 2"/></svg><span>工作流程</span></h2>
+<ol class="steps">
+<li>列出用户来这个小程序主要完成的任务，按界面通用规范“入口与内容分层”把每个功能分为核心、信息、营销、辅助。</li>
+<li>由核心功能决定底部标签（2–5 个）：每个核心任务一个标签，首页承载门店或品牌、实时信息与营销。</li>
+<li>为每个标签列出模块并标注类别；核心模块固定，信息与营销模块可配置；每处内容找到后台维护入口。</li>
+<li>为每个二级页写出“来源 → 当前页 → 返回目标 → 完成目标”。</li>
+<li>外观交给视觉技能，按<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端排布参数”“各端视觉参数”出图，再做可交互原型；自动测试标签隔离、返回来源、入口唯一、卡片内不重复。</li>
+</ol>
+</section>
+<!-- SECTION:workflow:END -->
+
+<!-- SECTION:rules:START id=rules data-rule-id=miniprogram-rules -->
+<section id="rules" data-rule-id="miniprogram-rules" aria-labelledby="rules-heading">
+<h2 id="rules-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-5"/></svg><span>核心规则</span></h2>
+<h3 class="layer">一、设计架构</h3>
+<h4>设计理念</h4>
+<ul>
+<li>即用即走：用户打开就能完成主任务，核心任务不超过 3 次点击。</li>
+<li>一个标签一个目的：每个底部标签只承载一类任务，标签之间互不干扰。</li>
+<li>核心在前、营销在后：首屏先回答“这家店现在怎样、我能做什么”，再展示活动。</li>
+<li>来去清楚：用户随时知道在哪、能去哪、怎么回去。</li>
+<li>丰富而不杂乱：每样东西只出现一次；配图、图标与品牌的承载方式见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“界面配图与丰富度”。</li>
+</ul>
+<h4>页面类型</h4>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>构成</th></tr></thead><tbody>
+<tr><td>首页（一级）</td><td>品牌或门店（核心，固定）→ 实时信息 → 营销</td></tr>
+<tr><td>标签页（一级）</td><td>一个核心任务的完整入口，例如会员卡、入场、我的</td></tr>
+<tr><td>二级页</td><td>详情、列表、表单，左上角返回，隐藏标签栏</td></tr>
+<tr><td>结果页</td><td>支付、核验、领取的结果，写结果、原因与下一步，“完成”回到发起处</td></tr>
+</tbody></table></div>
+<h3 class="layer">二、功能架构</h3>
+<h4>首页与入口</h4>
+<p>用<a href="ui-standards.html#entry-ownership">入口与内容分层</a>确认首页、一级标签、「我的」与设置的责任。小程序在规则表写明登录前后、门店状态和进行中业务对入口的影响。下游页面按当前对象和权限进入具体办理流程。</p>
+<h4>可配置模块</h4>
+<ul>
+<li>每个标签页由模块组成，每个模块标注类别（核心、信息、营销）；核心模块固定显示，只能调整顺序；信息与营销模块可以隐藏和排序。</li>
+<li>隐藏即不渲染、不占位：下方模块平滑上移；重新显示时原位展开。</li>
+<li>模块配置与全部运营内容由后台维护，小程序只读，不写死；模块编排草稿与发布分开，发布失败保留草稿。</li>
+</ul>
+<h4>文案与展示下发</h4>
+<ul>
+<li>页面上的提示、空状态、引导、须知、规则说明、弹窗与确认文字、按钮旁说明、营销副文案都按文案键从后端取，安装包只带同一份默认值兜底；模块顺序、显示隐藏与展示开关同样从后端取。</li>
+<li>启动时先用本地缓存再拉取；每次页面显示（<code>onShow</code>）带内容版本检查，有新版本就刷新本页文字。文字修改在后台保存即生效，不用发版。</li>
+<li>拉取失败、缺键或值非法时用默认文案，不显示空白或键名；变量在端上替换；超长文字截断加省略号，不撑破版面。</li>
+<li>通用控件词与法规固定文字也有文案键，存在后端但不在后台展示，由开发维护。</li>
+</ul>
+<h4>平台限制与能力</h4>
+<ul>
+<li>代码包：主包和每个分包各不超过 2<code>M</code>，所有分包合计不超过 30<code>M</code>，服务商代开发的小程序合计不超过 20<code>M</code>（框架文档“使用分包”，以平台当前版本为准）。首页和核心流程放主包，低频页面放分包，图片放服务器，不打进包。</li>
+<li>右上角胶囊按钮的内容不可自定义，只能选浅色或深色两种样式，页面内容避让它；二级页左上角提供返回；标签栏见“版式参数”。</li>
+<li>浮层和弹窗必须可以关闭，不得模仿系统通知或警告诱导点击（运营规范 <code>2.13.5</code>、<code>2.13.6</code>）。</li>
+<li>反馈：图标型轻提示只用于简短的成功，约 1.5 秒自动消失；错误要明确告知，用原位提示或对话框；加载时间长的要给取消和进度；一个页面同时只用一个加载动画；错误状态不让用户“莫名其妙又无处可去”，每个错误页给下一步。</li>
+<li>外观按需求确定。已确认需要切换主题时，将入口归到「设置 → 外观」，声明平台适配、默认状态及保存行为。视觉取值按<a href="../../Luz-Design/references/visual-design.html">视觉设计规范</a>。</li>
+<li>触控目标的尺寸见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“点击区域与触控目标”（官方只给了物理尺寸，没有像素值）。</li>
+<li>字号跟随用户的微信字体大小（苹果系统七档、安卓系统八档，关怀模式 1.4 倍）：用户调大时文字、图形元素与按钮整套放大，放不下就折行靠左，文字尽量完整显示；按钮文字不折行，按钮随文字变宽。实现读取 <code>wx.getAppBaseInfo()</code> 的 <code>fontSizeScaleFactor</code>，启动与每次页面显示都取，档位数值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“微信小程序”的字号档位。</li>
+</ul>
+<h4>合规</h4>
+<ul>
+<li>页面要有：用户协议、隐私政策、敏感信息单独同意、购买须知、隐私设置（撤回授权、个性化推荐、注销）、联系客服。个人信息的产品设计规则（最小必要、用户主动、单独同意、撤回与注销）按界面通用规范“个人信息与隐私”。协议与政策的文字由文字技能起草（<code>D:\Codes\Luz-Writing\references\09-academic-and-professional.md</code> 的“协议与政策文本”），商户确认，建议律师审核；版本发布与同意记录由开发技能实现（<code>Luz-Dev</code>）。</li>
+<li>授权在用户用到功能时才请求，不在启动时一次性申请；用户拒绝后其余功能照常可用，不以退出或关闭的方式停止全部服务，也不要求先输入手机号等个人信息才能使用（微信小程序平台运营规范 <code>2.15.1</code>，以平台当前版本为准）。</li>
+<li>隐私保护指引：凡处理个人信息，须在小程序管理后台补充用户隐私保护指引并声明用到的信息；未声明的相关接口与组件会被平台直接禁用。用户第一次触发隐私接口时，平台弹出官方弹窗，也可以自己设计提示并用同意按钮承接；每个收集点就近写明用途。</li>
+<li>手机号用手机号快速验证组件，必须由用户点按钮并同意，仅向已认证的非个人主体开放，可能按次收费，也不保证实时验证，设计前核对平台当前说明；手机号不作为使用前提。头像与昵称用头像选择按钮和昵称输入框让用户自己填，昵称输入会被异步安全检测，检测不过输入会被清空，页面要处理这种情况。</li>
+<li>订阅消息由用户点击触发请求，用户可选“总是保持以上选择，不再询问”，之后不再弹窗；长期订阅仅向政务民生、医疗、交通、金融、教育等线下公共服务开放。订阅和分享都不能作为继续下一步的条件，也不用奖励诱导（运营规范 <code>2.5.21</code>、<code>2.5.1</code>）。</li>
+<li>支付前页面上有明确提示；退款原路退回，不强制退到余额、储值、积分或代金券；支付成功后不自动跳转到营销页面；虚拟商品须走平台的虚拟支付，不引导到别处付款（运营规范 <code>2.14</code> 各条）。</li>
+</ul>
+<h3 class="layer">三、信息架构与导航</h3>
+<h4>导航、页面栈与返回</h4>
+<div class="table-wrap"><table><thead><tr><th>规则</th><th>做法</th><th>反例（不限于）</th></tr></thead><tbody>
+<tr><td>标签只由标签栏切换</td><td>用户用原生或统一标签栏切换。业务按钮、卡片、结果页和事件只能在当前栈办理。其他模块资料通过本栈摘要、选择器或只读详情查阅。</td><td>首页入口跳到会员卡标签；支付成功后切到入场标签</td></tr>
+<tr><td>标签有独立任务</td><td>各标签列起点、办理、结果与回程。切换前保存约定的状态，回来按平台能力恢复对象、筛选、滚动及草稿。</td><td>切回后选项与草稿丢失，需重复办理</td></tr>
+<tr><td>二级页都有返回</td><td>二级及以下页面左上角有返回按钮，任何底色上清晰可见；二级页隐藏底部标签栏</td><td>返回按钮与图片同色看不见</td></tr>
+<tr><td>返回到来源</td><td>返回回到本栈中打开当前页的页面。独立通知落地按合同返回所属栈的安全入口。</td><td>结算内查阅券详情，返回却到了「我的」</td></tr>
+<tr><td>流程完成回到发起处</td><td>“完成”回到发起流程的页面；结果页替换最后一步</td><td>支付成功后返回又回到确认订单</td></tr>
+<tr><td>栈深有上限</td><td>页面栈最多 10 层，满时以替换方式打开</td><td>反复点击叠出十几层同一页面</td></tr>
+<tr><td>列表先显示要办的</td><td>按<a href="ui-standards.html">界面通用规范</a>“列表的默认视图”：“我的订单”默认“进行中”（待使用、待取餐），已完成在后，已取消、已退款排最后；“我的券”默认“可使用”</td><td>打开“我的订单”先看到“全部”，最上面是已取消的订单</td></tr>
+</tbody></table></div>
+<p>微信 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.switchTab.html"><code>wx.switchTab</code></a> 会关闭其他非标签页面。通过 <a href="https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.navigateTo.html"><code>wx.navigateTo</code></a> 打开栈内非标签页，并按产品需求保存可恢复上下文。各标签的完整路径按<a href="ui-standards.html#tab-task-boundaries">各级业务标签的功能与页面归属</a>设计，真机核对原生返回。</p>
+<h4>分类与多级目录</h4>
+<p>小程序的导航层级仍不超过 3 级（底部标签、二级页、详情），页面栈最多 10 层。数值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“导航与多级目录的数值”。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>标准</th></tr></thead><tbody>
+<tr><td>左右联动分类</td><td>左侧一级分类栏，右侧按二级分类分段排列内容。点左侧一项，右侧滚动到对应分段顶部；右侧滚动时，左侧高亮跟着当前分段变化（节流，不抖动）；分类多于一屏时左侧栏自己滚动，并把当前项滚入可见位置</td></tr>
+<tr><td>当前项</td><td>左侧当前项高亮；样式见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“导航与多级目录的数值”</td></tr>
+<tr><td>二级分类</td><td>分类下的子类用右侧顶部的横向滚动标签条（<code>chips</code>），一屏可见不超过 5–6 个，当前项高亮；点标签条是在本分类内筛选，不跳页；子类多于 8 个时改为左右联动里的分段标题，不做第三栏</td></tr>
+<tr><td>层级上限</td><td>分类深于二级时，第三级做成筛选或排序，不再开第三栏；超过 30 个分类时顶部放搜索框</td></tr>
+<tr><td>记忆</td><td>从商品详情返回时，左侧选中项与右侧滚动位置保持原样；再次点击当前标签滚动到页面起始处</td></tr>
+<tr><td>二级入口</td><td>小程序次要入口用所属栈的二级页。跨标签引用用当前办理所需的只读信息或选择器。</td></tr>
+<tr><td>检查</td><td>分类数分别取 6、15、40 看左侧栏是否滚动并保持当前项可见；点击与滚动两个方向联动都核对；返回后位置不丢</td></tr>
+</tbody></table></div>
+<h3 class="layer">四、页面内容与优先级</h3>
+<h4>版式参数</h4>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>标准</th></tr></thead><tbody>
+<tr><td>导航栏</td><td>避让右上角胶囊；一级页显示门店或页面名，二级页左侧返回按钮</td></tr>
+<tr><td>底部标签栏</td><td>2–5 个，官方建议不超过 4 个以保证点击区域；一个页面只出现一组；只在一级页显示</td></tr>
+<tr><td>底部操作栏</td><td>一个主行动 + 最多一个次行动</td></tr>
+</tbody></table></div>
+<ul>
+<li>画布、边距、卡片间距、导航栏与标签栏的高度、安全区和同组图片的宽高比见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端排布参数”“同类元素外观一致”。</li>
+</ul>
+<h3 class="layer">五、组件</h3>
+<h4>组件参数</h4>
+<div class="table-wrap"><table><thead><tr><th>组件</th><th>标准</th></tr></thead><tbody>
+<tr><td>按钮</td><td>一张卡片只有一个主按钮；一屏只有一个主行动按钮</td></tr>
+<tr><td>图标按钮</td><td>电话、导航等操作用线性图标加下方的文字说明</td></tr>
+<tr><td>入口块</td><td>线性图标加下方标签，整块可点</td></tr>
+<tr><td>业务填写</td><td>在当前业务打开独立页，返回恢复原列表、筛选和焦点</td></tr>
+<tr><td>拍照与传图</td><td>拍照与相册照片不限制大小：前端只接收并上传原图，压缩统一由后台完成，不让用户自己处理</td></tr>
+</tbody></table></div>
+<ul>
+<li>按钮、图标按钮、入口块、弹层、标签与券的尺寸和样子见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“界面组件的外观”“各端视觉参数”。</li>
+</ul>
+<h4>金刚区（宫格入口）</h4>
+<p>金刚区是首页或标签页上的图标宫格入口，只在有 4 个以上不同业务需要分发时使用。入口数量由业务决定；列数、行数、间距和图块样式由入口数量、最长文案字数和屏宽推导，不套固定的“5 列 2 行”或“4 列”，推导公式与数值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“金刚区与宫格入口”。</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>标准</th></tr></thead><tbody>
+<tr><td>何时用</td><td>有 4 个以上不同业务需要分发、且这些业务没有标签和模块时才用（“首页与入口”）；少于 4 个用大卡片或按钮组，不凑宫格</td></tr>
+<tr><td>一屏容量</td><td>超过一屏容量时横向分页滚动并有页指示；最多 3 页，再多就把低频入口并进“全部”入口页</td></tr>
+<tr><td>文案</td><td>最长 5 个汉字；放不下就改写文案，不用省略号、不换行；同一屏文案字数尽量接近</td></tr>
+<tr><td>点击</td><td>整格（图标块加文案）可点；按压态 0.1 秒内出现（点击区域与按压态的样子见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“金刚区与宫格入口”）</td></tr>
+<tr><td>角标</td><td>可带红点或数字角标；超过 99 显示 99+</td></tr>
+<tr><td>运营配置</td><td>入口的顺序、显隐、图标与跳转由后台配置，隐藏后下方模块上移；入口数变化时版式重新推导，分页随之增减</td></tr>
+<tr><td>图标</td><td>一物一图，同一对象各处同一图标；入口图标的做法和风格见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“金刚区与宫格入口”</td></tr>
+<tr><td>检查</td><td>在 320、375、414 宽度各截一张；把入口数改成 4、6、7、9、10、11 各看一遍：量格宽、看文案是否折行、末行是否孤立、分页指示点是否出现</td></tr>
+</tbody></table></div>
+<h4>切换与反馈</h4>
+<ul>
+<li>小程序没有悬停：可点元素的反馈是按压态（<code>hover-class</code>），0.1 秒内出现，外观见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“动效细则”；所有悬停才出现的内容改为常显或收进“更多”。</li>
+<li>标签页（订单状态、内容分类）既可点击标签切换，也可左右滑动内容切换；每个标签保留自己的滚动位置与已加载批次。</li>
+<li>开关、分段控件、收藏与关注的写法同界面通用规范“切换类控件”：开关不做乐观更新，收藏与点赞可做，失败回滚并在原位写明原因（图标型轻提示只用于简短的成功，不用于错误）；位置与尺寸在切换前后不变。</li>
+<li>列表变更：追加加载的新批次不播入场动画；下拉刷新后回到第一批；删除一项折叠上移并给撤销；不在滚动中途改变已显示内容的位置（界面通用规范“列表变更与动画”）。</li>
+<li>尊重系统“减少动态效果”：位移与缩放改为淡入或直接切换。动效数值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“动效细则”。</li>
+</ul>
+<h4>列表加载</h4>
+<ul>
+<li>列表不用页码：滚动到底自动加载下一批（每批 20 条），底部依次显示“加载中”“没有更多了”；加载失败在底部显示“加载失败，点击重试”，不清空已加载的内容；长列表提供“回到顶部”；下拉刷新回到第一批。通用规则见<a href="ui-standards.html">界面通用规范</a>“分页与加载更多”。</li>
+</ul>
+<h4>交互与动效</h4>
+<ul>
+<li>页面切换（进入二级页、返回、切换标签）的形态和时长见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端视觉参数”“动效细则”；尊重系统“减少动态效果”。</li>
+<li>点击反馈 0.1 秒内出现；庆祝动效只给中奖与支付成功；模块收起、数字滚动的形态和时长见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“动效细则”。</li>
+<li>修复动作放在出问题的状态上（例如“人脸 未录入 · 去录入”），失败提示只写原因和怎么办，不再重复按钮。</li>
+</ul>
+<h4>状态</h4>
+<ul>
+<li>每个页面处理加载（骨架）、空、失败与重试、弱网、断网、过期；支付、人脸、核验等结果逐一列出原因。</li>
+</ul>
+<h3 class="layer">六、视觉交接</h3>
+<h4>配色</h4>
+<ul>
+<li>本层不决定任何视觉值：配色（主色、辅色、主题、品牌主卡）、图标与图形、字体与字号都交给视觉技能，取值见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端视觉参数”“配色”。</li>
+</ul>
+<h4>图标与图形</h4>
+<ul>
+<li>控件图标（底部标签、导航栏、按钮、列表行）的图形、线宽与选中样式，入口图标的做法，配图与插画的风格，见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端视觉参数”“图形：一套线性图标”“界面配图与丰富度”。</li>
+<li>需要配图的对象：门店、商品、环境；空状态、结果页、首页问候配插画；不用表情符号代替图标。</li>
+</ul>
+<h4>字体与字号</h4>
+<ul>
+<li>字号、行高与字重见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“七级字体角色”“小程序字阶”，与后台、系统功能列表共用同一组字阶；随用户微信字体大小缩放的功能要求见“二、功能架构”的“平台限制与能力”。</li>
+</ul>
+<h3 class="layer">七、文案</h3>
+<h4>文案</h4>
+<ul>
+<li>短句、口语，先说结果；按钮写动作，例如“去录入”“立即购买”。</li>
+<li>公告只写门店运营消息，不复述下方活动；授权说明写清用途与可撤回。</li>
+</ul>
+</section>
+<!-- SECTION:rules:END -->
+
+<!-- SECTION:platform-matrix:START id=platform-matrix data-rule-id=miniprogram-platform-matrix -->
+<section id="platform-matrix" data-rule-id="miniprogram-platform-matrix" aria-labelledby="platform-matrix-heading">
+<h2 id="platform-matrix-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>平台矩阵</span></h2>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>交付网页原型</th><th>真机小程序</th></tr></thead><tbody>
+<tr><td>返回</td><td>导航栏返回按钮</td><td>导航栏返回、右滑返回、安卓返回键</td></tr>
+<tr><td>手机浏览器打开</td><td>手机框占满宽度、高度固定，可完整操作</td><td>—</td></tr>
+</tbody></table></div>
+<p>画布尺寸与字体见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“各端排布参数”“各端视觉参数”。</p>
+</section>
+<!-- SECTION:platform-matrix:END -->
+
+<!-- SECTION:examples:START id=examples data-rule-id=miniprogram-examples -->
+<section id="examples" data-rule-id="miniprogram-examples" aria-labelledby="examples-heading">
+<h2 id="examples-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-5 3 3 2-2 6 6"/></svg><span>案例样本</span></h2>
+<h3>健身房首页的改正</h3>
+<div class="pair"><div class="wrong"><h4>错误</h4><ul>
+<li>宫格放新人礼券、每日抽奖、门店相册、设施服务、联系客服；下方又有新人券卡、抽奖卡、轮播图、门店环境模块，同一业务 3–4 个入口。</li>
+<li>首页再放热门会员卡横滑和会员卡状态，与会员卡标签重复。</li>
+</ul></div><div class="right"><h4>正确</h4><ul>
+<li>示例的主要服务有购卡与入场。已有一级入口就保留在原处，首页补充门店状态和回到当前业务的快捷链接。已持有的权益由「我的」接收。</li>
+<li>购卡与会员卡状态只在会员卡标签，刷脸只在入场标签。</li>
+</ul></div></div>
+<p>入口图标、头部与按钮的视觉错误见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“问题的同类判断”。</p>
+</section>
+<!-- SECTION:examples:END -->
+
+<!-- SECTION:output-contract:START id=output-contract data-rule-id=miniprogram-output-contract -->
+<section id="output-contract" data-rule-id="miniprogram-output-contract" aria-labelledby="output-contract-heading">
+<h2 id="output-contract-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>输出契约</span></h2>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>职责</th><th>通过条件</th></tr></thead><tbody>
+<tr><td>交付网页的小程序原型</td><td>可操作的手机框与配置面板</td><td>标签隔离、返回来源、入口唯一的自动测试全部通过；字体、字阶、同类等高等外观项按<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“检查脚本的认定”核对</td></tr>
+<tr><td>原型配置面板</td><td>按标签分类的页面直达、模块开关与场景</td><td>场景逐一列出结果，核心模块开关锁定</td></tr>
+<tr><td>截图验收</td><td>桌面与 390 像素宽度</td><td>无横向滚动，框高固定，文字不截断</td></tr>
+</tbody></table></div>
+</section>
+<!-- SECTION:output-contract:END -->
+
+<!-- SECTION:quality-gates:START id=quality-gates data-rule-id=miniprogram-quality-gates -->
+<section id="quality-gates" data-rule-id="miniprogram-quality-gates" aria-labelledby="quality-gates-heading">
+<h2 id="quality-gates-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h5M15 7h5M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM4 17h10M18 17h2M14 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>质量门禁</span></h2>
+<ul>
+<li>首页放了已有标签的核心功能入口、同一页面同一目的地有两个入口、同一活动占两个位置：退回设计。</li>
+<li>运营内容写死在小程序里，后台没有对应的维护入口：退回设计。</li>
+<li>页面内入口切换底部标签、二级页没有返回、返回或“完成”没有回到打开它的页面：退回设计。</li>
+<li>核心模块可以被隐藏或排在营销之后、首屏营销模块超过 2 个、活动结束后仍留空卡：退回设计。</li>
+<li>一张卡片里同一信息出现两次、一张卡片有两个主按钮：退回修改。</li>
+<li>一屏多个主行动按钮、营销按钮与主按钮同等强调：退回修改。</li>
+<li>视觉方面的门禁（配色与主题、控件图标、渐变与阴影、字体与字阶、头像、同组图片）见<a href="https://github.com/luzern0414/Luz-Design/blob/master/references/visual-design.html">视觉设计规范</a>“质量门禁”。</li>
+</ul>
+</section>
+<!-- SECTION:quality-gates:END -->
+
+<!-- SECTION:handoff:START id=handoff data-rule-id=miniprogram-handoff -->
+<section id="handoff" data-rule-id="miniprogram-handoff" aria-labelledby="handoff-heading">
+<h2 id="handoff-heading" class="section-heading"><svg class="icon-linear section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h12M13 4l3 3-3 3M20 17H8M11 14l-3 3 3 3"/></svg><span>交接规则</span></h2>
+<p>标签结构、模块类别、页面栈规则、场景名与组件清单进入 <a href="handoff.md">开发交接契约</a>，视觉项由视觉技能的设计令牌文件交给开发；实现不得把二级页改成标签页，也不得新增重复入口。</p>
+</section>
+<!-- SECTION:handoff:END -->
+
+</main>
+</body>
+</html>
