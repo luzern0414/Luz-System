@@ -503,13 +503,6 @@
           "page": "system-design.html",
           "title": "系统设计规范",
           "path": [
-            "工作流程"
-          ]
-        },
-        {
-          "page": "system-design.html",
-          "title": "系统设计规范",
-          "path": [
             "核心规则",
             "不可绕过的网页文件门禁"
           ]
@@ -567,7 +560,18 @@
           "path": [
             "核心规则",
             "二、功能架构",
-            "入口与内容分层"
+            "入口与内容分层",
+            "功能类型的默认入口位置"
+          ]
+        },
+        {
+          "page": "ui-standards.html",
+          "title": "界面通用规范",
+          "path": [
+            "核心规则",
+            "二、功能架构",
+            "入口与内容分层",
+            "各级业务标签的功能与页面归属"
           ]
         },
         {
@@ -617,7 +621,7 @@
         }
       ],
       "tools": [
-        "商业项目的 scope 由 System 调 Crawl 真实搜索，两份 PDF 同批。design 由 System 主持，Dev 和 Design 协作四份 HTML。第二批确认后 Design 带用户走 demo，第三次确认后再生成四份基线文件。见 WORKFLOW.md 商业项目。",
+        "商业项目的 scope 由 System 调 Crawl 真实搜索，两份 PDF 同批。design 由 System 主持，Dev 和 Design 协作四份 HTML。第二批确认后 Design 带用户走 demo，第三次确认后再生成四份基线文件。流程见 WORKFLOW.md 商业项目和系统设计规范的工作流程，功能说明另读 project-function-spec。",
         "范围与页面尚需推导时同读 business-discovery。数据架构与追溯读 data-foundation，跨岗流程和分支读 business-process，制造项目同读 manufacturing。System 确认业务、数据、框架与界面功能，产品实现交 Luz-Dev。各阶段按 WORKFLOW.md 及系统设计规范的输出契约。",
         "先读 ../Luz-Design/references/component-reuse.md；System 合同用 ui_requirements.py 检查，新前端由 Design 用 frontend.py init/seal/review/check 核实证据，已登记的旧包按原合同检查。",
         "System 定义已确认的页面、动作、权限、数据、状态和组件能力。Design 优先沿用现有框架和成熟组件，本地缺口交 Crawl 查官方来源。布局与业务连接按需实现，复杂控件确需自研时记录来源、理由和针对性验证。用户限定来源或变更超出已确认范围时先征得确认，显式 source-locked 遵守约定的可改内容。",
@@ -1017,10 +1021,11 @@
     "page-layout-reference": {
       "title": "业务导航与逐页布局",
       "summary": "按登录、岗位导航、办理和回执排内容，逐页从上到下列区域、控件、素材和反馈",
-      "keywords": ["页面布局", "侧栏顺序", "组件类型", "商品图集", "图表", "图标", "图片", "动效", "登录页面"],
+      "keywords": ["页面布局", "侧栏顺序", "固定左栏", "常驻侧栏", "组件类型", "商品图集", "图表", "图标", "图片", "动效", "登录页面"],
       "sections": [
         {"page": "business-function-standards.html", "title": "系统功能设计规范", "path": ["账号登录"]},
         {"page": "business-function-standards.html", "title": "系统功能设计规范", "path": ["首页与导航"]},
+        {"page": "ui-standards.html", "title": "界面通用规范", "path": ["核心规则", "三、信息架构与导航", "导航与返回"]},
         {"page": "business-function-standards.html", "title": "系统功能设计规范", "path": ["控件、样式与动效"]},
         {"page": "business-function-standards.html", "title": "系统功能设计规范", "path": ["商品详情与购买资格"]},
         {"page": "business-function-standards.html", "title": "系统功能设计规范", "path": ["订单管理"]},
@@ -1656,13 +1661,25 @@
           "path": [
             "核心规则",
             "二、功能架构",
-            "入口与内容分层"
+            "入口与内容分层",
+            "什么时候设标签或打开独立页面"
+          ]
+        },
+        {
+          "page": "ui-standards.html",
+          "title": "界面通用规范",
+          "path": [
+            "核心规则",
+            "二、功能架构",
+            "入口与内容分层",
+            "不重复表达"
           ]
         }
       ],
       "tools": [
         "先读 ../Luz-Design/references/component-reuse.md；System 合同用 ui_requirements.py 检查，新前端由 Design 用 frontend.py init/seal/review/check 核实证据，已登记的旧包按原合同检查。",
         "System 定义已确认的页面、动作、权限、数据、状态和组件能力。Design 优先沿用现有框架和成熟组件，本地缺口交 Crawl 查官方来源。布局与业务连接按需实现，复杂控件确需自研时记录来源、理由和针对性验证。用户限定来源或变更超出已确认范围时先征得确认，显式 source-locked 遵守约定的可改内容。",
+        "设计一级入口或跨端导航时同读 login-navigation-ownership。",
         "动手前用 Luz-Crawl 查参考组件库（Ant Design、TDesign、Arco、Element Plus 的 Form、Modal、Switch、Upload、DatePicker）的默认值与状态，写明跟随哪一家",
         "小程序里展示的每项运营内容都在后台有增删改排序；数据只存一份",
         "视觉读 Luz-Design 的规则卡 `interface-visual`（以及按需 `interface-components`、`interface-layout`、`interface-pattern`、`interface-motion`、`interface-icons`）：`py -X utf8 D:\\Codes\\Luz-Design\\scripts\\context.py <kind>`；本卡不决定颜色、字号、圆角阴影、图标图形、配图、栅格间距、动画时长",
@@ -1835,13 +1852,6 @@
           "page": "commerce-design.html",
           "title": "交易与营销界面规范",
           "path": [
-            "工作流程"
-          ]
-        },
-        {
-          "page": "commerce-design.html",
-          "title": "交易与营销界面规范",
-          "path": [
             "核心规则"
           ]
         },
@@ -1871,15 +1881,6 @@
           "title": "界面通用规范",
           "path": [
             "核心规则",
-            "五、组件",
-            "浮层与反馈"
-          ]
-        },
-        {
-          "page": "ui-standards.html",
-          "title": "界面通用规范",
-          "path": [
-            "核心规则",
             "二、功能架构",
             "个人信息与隐私"
           ]
@@ -1893,6 +1894,7 @@
         "商品图、入口图标、活动主视觉与弹窗主视觉的风格和生成由 Luz-Design 决定（规则卡 `image-assets`：`py -X utf8 D:\\Codes\\Luz-Design\\scripts\\context.py image-assets`）；本卡只规定哪些对象要有图、缺图时怎么办",
         "组件从 Luz-Design 模板库按编号取：`py -X utf8 D:\\Codes\\Luz-Design\\scripts\\template_registry.py list --kind app --query 商品`（商品卡、优惠券、悬浮购物车条、结算栏、订单摘要卡等），`show <编号>` 给出组件代码；换成会话主题色后按需取用，商品图换成实拍或生成的抠图",
         "原型的模拟数据要像真的：售价、划线价与说明、规格加价、售罄、限购、费用与优惠明细；用 `data-state-kind` 或 `data-scenario` 演示每种异常",
+        "交易项目按 commerce-design.html 的工作流程准备，涉及原位操作、确认面和返程时同读 interaction。",
         "调研前先查经验库：`py -X utf8 scripts/experience.py search 点单`（已采的调研来源记在经验 commerce-config-research-sources）",
         "视觉读 Luz-Design 的规则卡 `interface-visual`（以及按需 `interface-components`、`interface-layout`、`interface-pattern`、`interface-motion`、`interface-icons`、`interface-recipes`）：`py -X utf8 D:\\Codes\\Luz-Design\\scripts\\context.py <kind>`；本卡不决定颜色、字号、圆角阴影、图标图形、配图、栅格间距、动画时长"
       ],
@@ -2831,7 +2833,18 @@
           "path": [
             "核心规则",
             "二、功能架构",
-            "入口与内容分层"
+            "入口与内容分层",
+            "功能类型的默认入口位置"
+          ]
+        },
+        {
+          "page": "ui-standards.html",
+          "title": "界面通用规范",
+          "path": [
+            "核心规则",
+            "二、功能架构",
+            "入口与内容分层",
+            "什么时候设标签或打开独立页面"
           ]
         },
         {
@@ -2922,14 +2935,6 @@
           ]
         },
         {
-          "page": "system-design.html",
-          "title": "系统设计规范",
-          "path": [
-            "核心规则",
-            "架构的交互字段"
-          ]
-        },
-        {
           "page": "ui-standards.html",
           "title": "界面通用规范",
           "path": [
@@ -2943,7 +2948,7 @@
         "先读 ../Luz-Design/references/component-reuse.md；System 合同用 ui_requirements.py 检查，新前端由 Design 用 frontend.py init/seal/review/check 核实证据，已登记的旧包按原合同检查。",
         "System 定义已确认的页面、动作、权限、数据、状态和组件能力。Design 优先沿用现有框架和成熟组件，本地缺口交 Crawl 查官方来源。布局与业务连接按需实现，复杂控件确需自研时记录来源、理由和针对性验证。用户限定来源或变更超出已确认范围时先征得确认，显式 source-locked 遵守约定的可改内容。",
         "对每个页面列出全部功能与按钮：先按“一个动作一个按钮”去重，再逐个写入口、反馈、结果、返回；对象写生命周期，状态写进出事件，流程写成功终点与失败恢复",
-        "架构的交互字段照 Luz-Design 架构模板（`templates/documents/reading/system-architecture.html`）里的示例写；只读自查 `py -X utf8 scripts/check_interaction.py <会话目录>`（`validate_session.py` 也会调用）",
+        "架构的交互字段同读 system-design，并照 Luz-Design 架构模板（`templates/documents/reading/system-architecture.html`）里的示例写；只读自查 `py -X utf8 scripts/check_interaction.py <会话目录>`（`validate_session.py` 也会调用）",
         "原型验收逐个操作走一遍“触发 → 反馈 → 结果 → 返回”，记录在 `raw/99-delivery/`",
         "视觉读 Luz-Design 的规则卡 `interface-visual`（以及按需 `interface-components`、`interface-layout`、`interface-pattern`、`interface-motion`、`interface-icons`）：`py -X utf8 D:\\Codes\\Luz-Design\\scripts\\context.py <kind>`；本卡不决定颜色、字号、圆角阴影、图标图形、配图、栅格间距、动画时长"
       ],
